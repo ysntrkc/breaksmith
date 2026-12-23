@@ -34,9 +34,22 @@ jobs:
         if (-not ($log -match 'loading default break ideas')) { throw 'Breaksmith did not finish starting' }
         if ($log -match '\[error\]') { throw 'Breaksmith logged an error' }
         Stop-Process -Name Breaksmith
+    - name: Report sizes
+      shell: pwsh
+      run: |
+        Get-ChildItem dist/*.exe | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
+        'Installed app: {0:N1} MB' -f ((Get-ChildItem dist/win-unpacked -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
     - name: Upload installer
       uses: actions/upload-artifact@v6
       with:
-        name: breaksmith-windows
-        path: dist/*.exe
+        name: breaksmith-setup
+        path: dist/*Setup*.exe
+        if-no-files-found: error
+        retention-days: 30
+    - name: Upload portable version
+      uses: actions/upload-artifact@v6
+      with:
+        name: breaksmith-portable
+        path: dist/*Portable*.exe
+        if-no-files-found: error
         retention-days: 30
