@@ -95,7 +95,11 @@ function exposeStretchly () {
     openPreferences: () => ipcRenderer.send('open-preferences'),
     playSound: (name) => ipcRenderer.send('play-sound', name),
     showDebug: () => ipcRenderer.invoke('show-debug'),
-    updateTray: () => ipcRenderer.send('update-tray')
+    updateTray: () => ipcRenderer.send('update-tray'),
+    getDisplays: () => ipcRenderer.invoke('get-displays'),
+    onDisplaysChanged: (callback) => ipcRenderer.on('displays-changed', (_event, displays) => callback(displays)),
+    canImportStretchly: () => ipcRenderer.invoke('can-import-stretchly'),
+    importStretchly: () => ipcRenderer.invoke('import-stretchly')
   })
 }
 
@@ -112,6 +116,7 @@ function exposeUtils () {
     formatElapsedDuration: async (milliseconds, locale) => {
       return utils.formatElapsedDuration(milliseconds, locale, i18n, humanizeDuration)
     },
+    formatDuration: (milliseconds, locale) => utils.formatDuration(milliseconds, locale, humanizeDuration),
     formatUnitAndValue: (unit, value) => {
       return utils.formatUnitAndValue(unit, value, i18n)
     },

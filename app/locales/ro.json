@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Aplicația care-ți aduce aminte să iei o pauză",
+    "toolTipHeader": "Breaksmith - Aplicația care-ți aduce aminte să iei o pauză",
     "resumingBreaks": "Reluarea pauzelor",
     "downloadLatestVersion": "Descarcă noua versiune",
     "skipToTheNext": "Sari la următoarea",
@@ -9,7 +9,7 @@
     "untilMorning": "Pânā dimineaţă",
     "indefinitely": "Nelimitat",
     "resetBreaks": "Resetează pauzele",
-    "quitStretchly": "Ieși din Stretchly",
+    "quitStretchly": "Ieși din Breaksmith",
     "preferences": "Preferințe",
     "syncPreferences": "Sincronizează preferințele",
     "cancel": "Anulează",
@@ -58,24 +58,24 @@
       "dot": ".",
       "checkNewVersion": "Verificați automat actualizările aplicației",
       "janH": "Jan Hovancik",
-      "learnMore": "Pentru a afla mai multe despre funcțiile Stretchly, vizualizați un tutorial, descărcați cea mai recentă versiune sau contactați-ne pentru asistență, "
+      "learnMore": "Pentru a afla mai multe despre funcțiile Breaksmith, vizualizați un tutorial, descărcați cea mai recentă versiune sau contactați-ne pentru asistență, "
     },
     "heart": {
-      "loveStretchly": "Îți place Stretchly?",
-      "supportStretchly": "Susțineți Stretchly",
+      "loveStretchly": "Îți place Breaksmith?",
+      "supportStretchly": "Susțineți Breaksmith",
       "desc1": "Este dovedit științific că luarea pauzelor regulate atunci când utilizați un computer este important pentru bunăstare fizică și mentală.",
-      "desc2": "Stretchly este gratuit. Dar vă puteți oferi sprijinul donând și ajutându-ne să continuăm să îmbunătățim Stretchly și să lansăm alte programe gratuite."
+      "desc2": "Breaksmith este gratuit. Dar vă puteți oferi sprijinul donând și ajutându-ne să continuăm să îmbunătățim Breaksmith și să lansăm alte programe gratuite."
     },
-    "title": "Preferințele Stretchly",
+    "title": "Preferințele Breaksmith",
     "nav": {
       "settings": "Setări",
       "schedule": "Program",
       "theme": "Temă",
       "about": "Despre",
-      "heart": "Iubește Stretchly"
+      "heart": "Iubește Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Porniți Stretchly automat când vă conectați",
+      "openAtLogin": "Porniți Breaksmith automat când vă conectați",
       "showBreaksIn": "Arată pauzele in:",
       "window": "Fereastră",
       "fullscreen": "Ecran complet",
@@ -114,7 +114,7 @@
     "viewTutorial": "Vezi tutorialul",
     "openPreferences": "Deschide preferințele",
     "getStarted": "Start",
-    "title": "Bun venit la Stretchly"
+    "title": "Bun venit la Breaksmith"
   },
   "advancedPreferences": {
     "title": "Preferințe avansate",
@@ -171,7 +171,7 @@
     "dark": "Întunecat",
     "system": "Rețea",
     "showTrayIcon": "Afișează pictograma meniului",
-    "toShowTrayIcon": "Afișează pictograma Stretchly in bara de meniu",
+    "toShowTrayIcon": "Afișează pictograma Breaksmith in bara de meniu",
     "currentTimeInBreaks": "Timpul actual",
     "showCurrentTimeInBreaks": "Arată timpul actual in fereastra de pauză"
   },

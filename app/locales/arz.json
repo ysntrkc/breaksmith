@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - تطبيق تذكير وقت الراحة",
+    "toolTipHeader": "Breaksmith - تطبيق تذكير وقت الراحة",
     "miniBreakIn": "استراحة قصيرة خلال $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "استراحة طويلة خلال$t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "استئناف الاستراحات",
@@ -11,7 +11,7 @@
   },
   "preferences": {
     "heart": {
-      "supportStretchly": "ادعم Stretchly"
+      "supportStretchly": "ادعم Breaksmith"
     }
   }
 }

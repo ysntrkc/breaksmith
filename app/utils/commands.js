@@ -39,7 +39,7 @@ const allCommands = {
     description: 'Show this help message'
   },
   version: {
-    description: 'Show current Stretchly version'
+    description: 'Show current Breaksmith version'
   },
   logs: {
     description: 'Show location of logs file'
@@ -83,55 +83,55 @@ const allCommands = {
 }
 
 const allExamples = [{
-  cmd: 'stretchly pause',
+  cmd: 'breaksmith pause',
   description: 'Pause breaks indefinitely'
 },
 {
-  cmd: 'stretchly pause -d 60',
+  cmd: 'breaksmith pause -d 60',
   description: 'Pause breaks for one hour'
 },
 {
-  cmd: 'stretchly pause -d 1h',
+  cmd: 'breaksmith pause -d 1h',
   description: 'Pause breaks for one hour'
 },
 {
-  cmd: 'stretchly pause -d 1h20m',
+  cmd: 'breaksmith pause -d 1h20m',
   description: 'Pause breaks for one hour and twenty minutes'
 },
 {
-  cmd: 'stretchly postpone',
+  cmd: 'breaksmith postpone',
   description: 'Postpone the currently running break using existing preferences'
 },
 {
-  cmd: 'stretchly skip',
+  cmd: 'breaksmith skip',
   description: 'Skip the currently running break using existing preferences'
 },
 {
-  cmd: 'stretchly finish',
+  cmd: 'breaksmith finish',
   description: 'Finish the break after its countdown in Manual Finish mode'
 },
 {
-  cmd: 'stretchly mini -T "Stretch up!"',
+  cmd: 'breaksmith mini -T "Stretch up!"',
   description: 'Start a Mini break, with the title "Stretch up!"'
 },
 {
-  cmd: 'stretchly long -T "Stretch up!" --noskip',
+  cmd: 'breaksmith long -T "Stretch up!" --noskip',
   description: 'Set the next break\'s title to "Stretch up!"'
 },
 {
-  cmd: 'stretchly long -T "Stretch up!" -t "Go stretch!"',
+  cmd: 'breaksmith long -T "Stretch up!" -t "Go stretch!"',
   description: 'Start a long break, with the title "Stretch up!" and text "Go stretch!"'
 },
 {
-  cmd: 'stretchly long -w 20m -T "Stretch up!"',
+  cmd: 'breaksmith long -w 20m -T "Stretch up!"',
   description: 'Wait 20 minutes, then start a long break with the title set to "Stretch up!"'
 },
 {
-  cmd: 'stretchly last',
+  cmd: 'breaksmith last',
   description: 'Start the last break again, with the same idea'
 },
 {
-  cmd: 'stretchly preferences',
+  cmd: 'breaksmith preferences',
   description: 'Open Preferences window'
 }]
 
@@ -259,7 +259,7 @@ class Command {
   }
 
   ver () {
-    console.log(`Stretchly version ${this.version}`)
+    console.log(`Breaksmith version ${this.version}`)
   }
 
   logs () {
@@ -269,14 +269,14 @@ class Command {
   cmdHelp () {
     let i = 0
     const options = '[options]'
-    let part = `Usage: stretchly <command> ${options}\n\nCommands:`
+    let part = `Usage: breaksmith <command> ${options}\n\nCommands:`
 
     const cmds = Object.keys(this.supported).map(key => `${key}${this.supported[key].options === undefined ? '' : ` ${options}`}`)
     const longuest = cmds.reduce((acc, cur) => acc > cur.length ? acc : cur.length, 0)
 
     part = Object.keys(this.supported).reduce((acc, key) => {
       const padding = longuest - cmds[i].length
-      const line = `stretchly ${cmds[i]}${' '.repeat(padding)} ${this.supported[key].description}`
+      const line = `breaksmith ${cmds[i]}${' '.repeat(padding)} ${this.supported[key].description}`
       i++
       return `${acc}\n\t${line}`
     }, part)

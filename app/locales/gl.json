@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - A aplicación para lembrar acougar",
+    "toolTipHeader": "Breaksmith - A aplicación para lembrar acougar",
     "miniBreakIn": "Repouso pequeno en $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Repouso longo en $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "A retomar os descansos",
@@ -13,7 +13,7 @@
     "untilMorning": "Ata mañá",
     "indefinitely": "Indefinidamente",
     "resetBreaks": "Restituír repousos",
-    "quitStretchly": "Saír de Stretchly",
+    "quitStretchly": "Saír de Breaksmith",
     "restoreDefaults": "Restituír opcións por defecto",
     "warning": "Isto vai restituír as opcións por defecto da aplicación e perderás as que teñas configuradas.",
     "continue": "Continuar",
@@ -29,16 +29,16 @@
     "finish": "Rematar este repouso"
   },
   "preferences": {
-    "title": "Configuración de Stretchly",
+    "title": "Configuración de Breaksmith",
     "nav": {
       "settings": "Configuración",
       "schedule": "Horario",
       "theme": "Tema",
       "about": "Sobre",
-      "heart": "Encántame Stretchly"
+      "heart": "Encántame Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Abrir Stretchly automáticamente ao iniciar sesión",
+      "openAtLogin": "Abrir Breaksmith automáticamente ao iniciar sesión",
       "showBreaksIn": "Amosar descansos:",
       "window": "Nunha ventá",
       "fullscreen": "A pantalla completa",
@@ -97,7 +97,7 @@
       "version": "Versión ",
       "latestVersion": "Última versión ",
       "checkNewVersion": "Comprobar actualizacións de maneira automática",
-      "learnMore": "Para aprender acerca das funcións de Stretchly, ver un titorial, descargar a última versión ou contactar connosco para obter axuda, ",
+      "learnMore": "Para aprender acerca das funcións de Breaksmith, ver un titorial, descargar a última versión ou contactar connosco para obter axuda, ",
       "ourWebsite": "visita a nosa web",
       "dot": ".",
       "developedBy": "Desenvolto por",
@@ -105,10 +105,10 @@
       "designedBy": "Deseño da icona e da interfaz de usuario por Colin Shanley"
     },
     "heart": {
-      "loveStretchly": "¿Engaioloute Stretchly?",
+      "loveStretchly": "¿Engaioloute Breaksmith?",
       "desc1": "Comprobouse con método científico que acougar con regularidade cando usas un computador é importante para o benestar físico e mental.",
-      "desc2": "Stretchly é gratuito. Podes apoiar o proxecto donando e axudándonos a continuar mellorando Stretchly e lanzando outro software gratuíto.",
-      "supportStretchly": "Apoiar Stretchly"
+      "desc2": "Breaksmith é gratuito. Podes apoiar o proxecto donando e axudándonos a continuar mellorando Breaksmith e lanzando outro software gratuíto.",
+      "supportStretchly": "Apoiar Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "currentTimeInBreaks": "Tempo actual",
     "showCurrentTimeInBreaks": "Amosar a hora local na ventá dos acougos",
     "showTrayIcon": "Amosar icona na bandexa do sistema",
-    "toShowTrayIcon": "Amosar a icona de Stretchly na bandexa do sistema"
+    "toShowTrayIcon": "Amosar a icona de Breaksmith na bandexa do sistema"
   },
   "utils": {
     "remaining": "quedan {{count}}",
@@ -191,7 +191,7 @@
     "newVersionAvailable": "Nova versión dispoñíbel!"
   },
   "welcome": {
-    "title": "Benvido a Stretchly",
+    "title": "Benvido a Breaksmith",
     "breakTimeReminderApp": "A aplicación para lembrar acougar",
     "viewTutorial": "Ver titorial",
     "openPreferences": "Configurar",

@@ -29,16 +29,16 @@
       "showIdeas": "הצגת הצעות לתרגילים בזמן ההפסקות",
       "fullscreen": "על כל המסך",
       "window": "בתוך חלון",
-      "openAtLogin": "הפעלת Stretchly באופן אוטומטי בעת הכניסה"
+      "openAtLogin": "הפעלת Breaksmith באופן אוטומטי בעת הכניסה"
     },
     "nav": {
-      "heart": "תמיכה ב־Stretchly",
+      "heart": "תמיכה ב־Breaksmith",
       "about": "על אודות",
       "theme": "ערכת נושא",
       "schedule": "תזמונים",
       "settings": "הגדרות"
     },
-    "title": "ההעדפות של Stretchly",
+    "title": "ההעדפות של Breaksmith",
     "about": {
       "dot": ".",
       "developedBy": "פותח על ידי",
@@ -46,16 +46,16 @@
       "tagline": "היישום שמזכיר לך לקחת הפסקה",
       "version": "גרסה ",
       "ourWebsite": "אפשר לבקר באתר שלנו",
-      "learnMore": "כדי ללמוד עוד על התכונות של Stretchly, לצפות בהדרכה, להוריד את הגרסה העדכנית או ליצור איתנו קשר לקבלת תמיכה, ",
+      "learnMore": "כדי ללמוד עוד על התכונות של Breaksmith, לצפות בהדרכה, להוריד את הגרסה העדכנית או ליצור איתנו קשר לקבלת תמיכה, ",
       "latestVersion": "גרסה אחרונה ",
       "janH": "יאן הוֹבַנְציק",
       "checkNewVersion": "לבדוק אוטומטית אם יש עדכונים ליישום"
     },
     "heart": {
-      "loveStretchly": "אהבת את Stretchly?",
+      "loveStretchly": "אהבת את Breaksmith?",
       "desc1": "לקיחת הפסקות קצובות מהשימוש במחשב הוכחה מדעית כחשובה לבריאות הגופנית והנפשית.",
-      "supportStretchly": "תמיכה ב־Stretchly",
-      "desc2": "‏Stretchly היא תוכנה חופשית. עם זאת, כן אפשר לתרום בשביל להביע תמיכה, וכך גם לעזור לנו לשפר את Stretchly ולפתח עוד תוכנה חופשית."
+      "supportStretchly": "תמיכה ב־Breaksmith",
+      "desc2": "‏Breaksmith היא תוכנה חופשית. עם זאת, כן אפשר לתרום בשביל להביע תמיכה, וכך גם לעזור לנו לשפר את Breaksmith ולפתח עוד תוכנה חופשית."
     },
     "theme": {
       "transparentMode": "לאפשר שקיפות",
@@ -96,7 +96,7 @@
     "continue": "אישור",
     "warning": "פעולה זו תחזיר את ההגדרות לברירת המחדל וכל ההגדרות ששינית יבוטלו.",
     "restoreDefaults": "איפוס ההגדרות",
-    "quitStretchly": "יציאה מ־Stretchly",
+    "quitStretchly": "יציאה מ־Breaksmith",
     "resetBreaks": "איפוס ההפסקות",
     "indefinitely": "לתמיד",
     "untilMorning": "עד הבוקר",
@@ -109,7 +109,7 @@
     "longBreakIn": "הפסקה ארוכה בעוד $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "הפסקה קצרה בעוד $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "חידוש ההפסקות",
-    "toolTipHeader": "‏Stretchly - היישום שמזכיר לך לקחת הפסקה"
+    "toolTipHeader": "‏Breaksmith - היישום שמזכיר לך לקחת הפסקה"
   },
   "advancedPreferences": {
     "0": "הצג הראשון",
@@ -168,7 +168,7 @@
     "currentTimeInBreaks": "השעה הנוכחית",
     "showCurrentTimeInBreaks": "הצגת השעה המקומית הנוכחית בחלון ההפסקה",
     "showTrayIcon": "הצגת סמל בשורת המערכת",
-    "toShowTrayIcon": "הצגת הסמל של Stretchly בשורת המערכת"
+    "toShowTrayIcon": "הצגת הסמל של Breaksmith בשורת המערכת"
   },
   "statusMessages": {
     "resuming": "מתחדש",
@@ -187,7 +187,7 @@
     "openPreferences": "פתיחת ההעדפות",
     "viewTutorial": "הצגת מדריך",
     "breakTimeReminderApp": "היישום שמזכיר לך לקחת הפסקה",
-    "title": "ברוך בואך אל Stretchly"
+    "title": "ברוך בואך אל Breaksmith"
   },
   "process": {
     "newVersionAvailable": "גרסה חדשה זמינה!"

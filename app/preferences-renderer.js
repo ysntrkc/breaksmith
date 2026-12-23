@@ -2,6 +2,8 @@ import VersionChecker from './utils/versionChecker.js'
 import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
+import { durationSettings, snapToStep, nextStep } from './utils/durationSettings.js'
+
 import './platform.js'
 
 const versionChecker = new VersionChecker()
@@ -108,7 +110,74 @@ window.onload = async (e) => {
     }
   })
 
+  async function renderMonitorChoice (settings) {
+    const select = document.querySelector('#breakMonitor')
+    const choice = settings.allScreens ? 'all' : String(settings.screen)
+    const unplugged = await window.i18next.t('preferences.settings.monitorUnplugged')
+    select.querySelectorAll('[data-display]').forEach(option => option.remove())
+
+    const addOption = (value, text) => {
+      const option = document.createElement('option')
+      option.value = value
+      option.textContent = text
+      option.dataset.display = ''
+      select.add(option)
+    }
+    if (displays.length > 2) {
+      displays.filter(({ primary }) => !primary).forEach(({ key, label, width, height }) =>
+        addOption(key, `${label} (${width}×${height})`))
+    }
+    if (![...select.options].some(({ value }) => value === choice)) {
+      const display = displays.find(({ key }) => key === choice)
+      if (display) {
+        addOption(choice, `${display.label} (${display.width}×${display.height})`)
+      } else {
+        addOption(choice, choice.startsWith('id:') ? `${choice.slice(3)} (${unplugged})` : `#${Number(choice) + 1}`)
+      }
+    }
+    select.value = choice
+  }
+
+  function renderDuration (stepper, settings) {
+    const name = stepper.dataset.duration
+    const setting = durationSettings[name]
+    const input = stepper.querySelector('input')
+    const output = stepper.closest('div').querySelector('output')
+    const unitName = formatUnit(setting.unit, settings.language)
+    let savedValue = settings[name] / setting.milliseconds
+
+    const show = value => {
+      output.textContent = value >= 60
+        ? `${unitName} (${window.utils.formatDuration(value * setting.milliseconds, settings.language)})`
+        : unitName
+      document.querySelector('#longBreakEvery').closest('div').querySelector('output')
+        .textContent = formatLongBreakInterval()
+    }
+    const save = value => {
+      input.value = value
+      show(value)
+      if (value !== savedValue) {
+        savedValue = value
+        window.settings.saveSetting(name, value * setting.milliseconds)
+      }
+    }
+
+    Object.assign(input, { min: setting.min, max: setting.max, step: setting.step, value: savedValue })
+    show(savedValue)
+    input.oninput = () => show(input.valueAsNumber || savedValue)
+    input.onchange = () => save(Number.isNaN(input.valueAsNumber) ? savedValue : snapToStep(setting, input.valueAsNumber))
+    stepper.querySelectorAll('button').forEach(button => {
+      button.onclick = () => save(nextStep(setting, savedValue, Number(button.dataset.direction)))
+    })
+  }
+
+  function formatUnit (unit, locale) {
+    return new Intl.NumberFormat([locale, 'en'], { style: 'unit', unit, unitDisplay: 'long' })
+      .formatToParts(5).find(({ type }) => type === 'unit').value
+  }
+
   function renderSettings (settings, attachEvents = false) {
+    shownSettings = settings
     document.querySelector('#checkNewVersion').closest('div').classList.toggle('hidden', settings.disableAppUpdateFeatures)
     if (!settings.disableAppUpdateFeatures && !versionCheckStarted) {
       versionCheckStarted = true
@@ -178,26 +247,22 @@ window.onload = async (e) => {
       }
     }
 
-    document.querySelectorAll('input[type="range"]').forEach(async range => {
+    renderMonitorChoice(settings)
+
+    document.querySelectorAll('[data-duration]').forEach(stepper => renderDuration(stepper, settings))
+
+    document.querySelectorAll('input[type="range"]').forEach(range => {
       const divisor = range.dataset.divisor
       const output = range.closest('div').querySelector('output')
       range.value = settings[range.name] / divisor
-      const unit = output.dataset.unit
-      output.innerHTML = await window.utils.formatUnitAndValue(unit, range.value)
-      document.querySelector('#longBreakEvery').closest('div').querySelector('output')
-        .innerHTML = await window.i18next.t('utils.minutes', { count: parseInt(longBreakIntervalMinutes()) })
+      const showValue = () => { output.textContent = formatLongBreakInterval() }
+      showValue()
       if (attachEvents) {
-        range.onchange = async event => {
-          output.innerHTML = await window.utils.formatUnitAndValue(unit, range.value)
-          document.querySelector('#longBreakEvery').closest('div').querySelector('output')
-            .innerHTML = await window.i18next.t('utils.minutes', { count: parseInt(longBreakIntervalMinutes()) })
+        range.onchange = () => {
+          showValue()
           window.settings.saveSetting(range.name, range.value * divisor)
         }
-        range.oninput = async event => {
-          output.innerHTML = await window.utils.formatUnitAndValue(unit, range.value)
-          document.querySelector('#longBreakEvery').closest('div').querySelector('output')
-            .innerHTML = await window.i18next.t('utils.minutes', { count: parseInt(longBreakIntervalMinutes()) })
-        }
+        range.oninput = showValue
       }
     })
 
@@ -238,8 +303,20 @@ window.onload = async (e) => {
     }
   })
 
-  document.querySelector('[name="supportStretchly"]').onclick = () => {
-    window.electronApi.openExternal('https://hovancik.net/stretchly/sponsor')
+  let displays = await window.stretchly.getDisplays()
+  let shownSettings = null
+  window.stretchly.onDisplaysChanged(newDisplays => {
+    displays = newDisplays
+    renderMonitorChoice(shownSettings)
+  })
+  document.querySelector('#breakMonitor').onchange = (event) => {
+    const choice = event.target.value
+    shownSettings.allScreens = choice === 'all'
+    window.settings.saveSetting('allScreens', shownSettings.allScreens)
+    if (choice !== 'all') {
+      shownSettings.screen = choice
+      window.settings.saveSetting('screen', choice)
+    }
   }
 
   const initialSettings = await window.settings.currentSettings()
@@ -271,9 +348,11 @@ window.onload = async (e) => {
     }
   }
 
-  function longBreakIntervalMinutes () {
-    const miniBreakInterval = document.querySelector('#miniBreakEvery').value * 1
-    const longBreakInterval = document.querySelector('#longBreakEvery').value * 1
-    return miniBreakInterval * (longBreakInterval + 1)
+  function formatLongBreakInterval () {
+    const { milliseconds } = durationSettings.miniBreakInterval
+    const miniBreakInterval = document.querySelector('#miniBreakEvery').valueAsNumber || 0
+    const longBreakInterval = document.querySelector('#longBreakEvery').valueAsNumber
+    return window.utils.formatDuration(
+      miniBreakInterval * (longBreakInterval + 1) * milliseconds, shownSettings.language)
   }
 }

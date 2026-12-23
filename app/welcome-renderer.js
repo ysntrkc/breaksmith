@@ -75,13 +75,22 @@ window.onload = async (event) => {
 
   setTimeout(() => setSameWidths(), 100)
 
+  document.querySelector('[data-location="import"]').classList
+    .toggle('hidden', !await window.stretchly.canImportStretchly())
+
   document.querySelectorAll('button').forEach(button => {
     if (!eventsAttached) {
-      button.onclick = () => {
+      button.onclick = async () => {
+        if (button.getAttribute('data-location') === 'import') {
+          if (await window.stretchly.importStretchly() === false) {
+            window.alert(await window.i18next.t('welcome.importFailed'))
+          }
+          return
+        }
         window.settings.saveSetting('isFirstRun', false)
         switch (button.getAttribute('data-location')) {
           case 'tutorial':
-            window.electronApi.openExternal('https://hovancik.net/stretchly/about')
+            window.electronApi.openExternal('https://github.com/ysntrkc/breaksmith#readme')
             break
           case 'preferences':
             window.stretchly.openPreferences()

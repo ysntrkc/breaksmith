@@ -4,7 +4,7 @@
     "resetBreaks": "休憩をリセット",
     "warning": "デフォルト設定に戻すと、すべてのユーザ設定は削除されます。",
     "toMiniBreak": "短い休憩",
-    "toolTipHeader": "Stretchly - 休憩時間リマインダアプリ",
+    "toolTipHeader": "Breaksmith - 休憩時間リマインダアプリ",
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} })後に長い休憩をしましょう",
     "resumingBreaks": "休憩を再開します",
     "downloadLatestVersion": "最新版をダウンロード",
@@ -14,7 +14,7 @@
     "pause": "休憩を一時停止",
     "untilMorning": "朝まで",
     "indefinitely": "無期限",
-    "quitStretchly": "Stretchlyを終了",
+    "quitStretchly": "Breaksmithを終了",
     "restoreDefaults": "デフォルトに戻す",
     "continue": "続ける",
     "cancel": "キャンセル",
@@ -47,12 +47,12 @@
       "schedule": "スケジュール",
       "theme": "テーマ",
       "about": "概要",
-      "heart": "Stretchlyを支援"
+      "heart": "Breaksmithを支援"
     },
     "settings": {
       "window": "ウィンドウ",
       "monitorIdleTime": "システムのアイドル時間を監視する (アイドル時に休憩を一時停止する)",
-      "openAtLogin": "Stretchlyをログイン時に自動起動する",
+      "openAtLogin": "Breaksmithをログイン時に自動起動する",
       "showBreaksIn": "休憩画面の表示:",
       "fullscreen": "全画面",
       "showIdeas": "休憩中のエクササイズのヒントを表示する",
@@ -90,7 +90,7 @@
       "tagline": "休憩時間通知アプリ",
       "version": "バージョン ",
       "latestVersion": "最新版 ",
-      "learnMore": "Stretchlyの機能についてより知りたい場合には、チュートリアルを読むか、最新版をダウンロードするか、もしくは我々にサポートのご連絡をお寄せ下さい。 ",
+      "learnMore": "Breaksmithの機能についてより知りたい場合には、チュートリアルを読むか、最新版をダウンロードするか、もしくは我々にサポートのご連絡をお寄せ下さい。 ",
       "ourWebsite": "ウェブサイトはこちら",
       "dot": "。",
       "developedBy": "開発元",
@@ -98,12 +98,12 @@
       "designedBy": "アイコンとUIデザイン: Colin Shanley"
     },
     "heart": {
-      "loveStretchly": "Stretchlyを気に入っていただけましたか？",
+      "loveStretchly": "Breaksmithを気に入っていただけましたか？",
       "desc1": "コンピュータに向かう際には、定期的に休憩を取ると身体的・精神的によいことが科学的に証明されています。",
-      "desc2": "Stretchlyは無料で利用可能です。しかし、我々がStretchlyや他のフリーソフトウェアをよりよいものにし続けるためにも、ご寄付を頂けると幸いです。",
-      "supportStretchly": "Stretchly を支援"
+      "desc2": "Breaksmithは無料で利用可能です。しかし、我々がBreaksmithや他のフリーソフトウェアをよりよいものにし続けるためにも、ご寄付を頂けると幸いです。",
+      "supportStretchly": "Breaksmith を支援"
     },
-    "title": "Stretchlyの設定"
+    "title": "Breaksmithの設定"
   },
   "advancedPreferences": {
     "newVersionNotification": "アプリの更新がある場合に通知する",
@@ -162,7 +162,7 @@
     "currentTimeInBreaks": "現在時刻",
     "showCurrentTimeInBreaks": "現在のローカル時刻を休憩画面に表示する",
     "showTrayIcon": "トレイアイコンを表示する",
-    "toShowTrayIcon": "Stretchlyアイコンをトレイに表示する",
+    "toShowTrayIcon": "Breaksmithアイコンをトレイに表示する",
     "useKioskModeTitle": "キオスクモード:",
     "useKioskModeInfo": "macOSのみ。有効にすると、全画面の休憩画面がシステムのアニメーションとともに専用の操作スペースで開きます。無効にすると、アニメーションなしで現在の操作スペースの画面全体に表示されます。",
     "useKioskMode": "休憩画面の全画面表示にキオスクモードを使用する"
@@ -188,7 +188,7 @@
     "newVersionAvailable": "アプリに更新があります！"
   },
   "welcome": {
-    "title": "Stretchlyにようこそ",
+    "title": "Breaksmithにようこそ",
     "breakTimeReminderApp": "休憩時間通知アプリ",
     "viewTutorial": "チュートリアルを見る",
     "openPreferences": "設定画面を開く",

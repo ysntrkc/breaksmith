@@ -210,15 +210,15 @@
       "checkNewVersion": "Rakenduse uuenduste automaatne kontroll",
       "version": "Versioon ",
       "latestVersion": "Uusim versioon ",
-      "learnMore": "Et rohkem teada saada Stretchly funktsioonidest, vaata õpetust, laadi alla uusim versioon või võta meiega ühendust toe saamiseks, ",
+      "learnMore": "Et rohkem teada saada Breaksmith funktsioonidest, vaata õpetust, laadi alla uusim versioon või võta meiega ühendust toe saamiseks, ",
       "janH": "Jan Hovancik"
     },
-    "title": "Stretchly Seaded",
+    "title": "Breaksmith Seaded",
     "heart": {
-      "supportStretchly": "Toeta Stretchlyt",
+      "supportStretchly": "Toeta Breaksmitht",
       "desc1": "On teaduslikult tõestatud, et arvutit kasutades on regulaarsed pausid olulised nii sinu füüsilise kui ka vaimse heaolu jaoks.",
-      "loveStretchly": "Kas armastad oma Stretchlyt?",
-      "desc2": "Stretchly on tasuta. Kuid sa saad toetada meie arendust, tehes annetuse ja aidates meil jätkata Stretchly täiustamist ning välja anda teisi tasuta tarkvaratooteid."
+      "loveStretchly": "Kas armastad oma Breaksmitht?",
+      "desc2": "Breaksmith on tasuta. Kuid sa saad toetada meie arendust, tehes annetuse ja aidates meil jätkata Breaksmith täiustamist ning välja anda teisi tasuta tarkvaratooteid."
     },
     "settings": {
       "language": "Vali keel:",
@@ -227,7 +227,7 @@
       "allScreens": "Kuvab pause kõigil ekraanidel",
       "restoreDefaults": "Taasta vaikeseadistused",
       "monitorIdleTime": "Jälgib süsteemi passiivset aega (pausid on peatatud, kui süsteem on passiivne)",
-      "openAtLogin": "Käivita Stretchly automaatselt sisselogimisel",
+      "openAtLogin": "Käivita Breaksmith automaatselt sisselogimisel",
       "showIdeas": "Näita pauside ajal harjutuste soovitusi",
       "fullscreen": "Täisekraanil",
       "showBreaksIn": "Pause näidatakse:"
@@ -235,7 +235,7 @@
     "nav": {
       "theme": "Kujundus",
       "schedule": "Ajakava",
-      "heart": "Armastan Stretchlyt",
+      "heart": "Armastan Breaksmitht",
       "settings": "Seadistused",
       "about": "Info"
     }
@@ -260,7 +260,7 @@
     "dark": "Tume",
     "2": "Kolmas monitor",
     "longBreaks": "Pikad pausid:",
-    "toShowTrayIcon": "Kuva Stretchly ikoon süsteemisalves",
+    "toShowTrayIcon": "Kuva Breaksmith ikoon süsteemisalves",
     "naturalBreaksInfo": "Kui peamistes eelistustes on süsteemi passiivsuse jälgimine lubatud, saate määrata, mis aja möödudes pausid peatada.",
     "3": "Neljas monitor",
     "showWelcomeWindow": "Kuva tervitusaken järgmisel käivitamisel",
@@ -479,8 +479,8 @@
     "cancel": "Katkesta",
     "toMiniBreak": "Lühike paus",
     "advancedPreferences": "Täpsemad seaded",
-    "quitStretchly": "Sulge Stretchly",
-    "toolTipHeader": "Stretchly - Puhkehetkede meeldetuletusrakendus",
+    "quitStretchly": "Sulge Breaksmith",
+    "toolTipHeader": "Breaksmith - Puhkehetkede meeldetuletusrakendus",
     "longBreakIn": "Pika pausini on jäänud $t(utils.seconds, {'count': {{seconds}} })",
     "resetBreaks": "Lähtesta pausid",
     "resumingBreaks": "Pauside jätkamine",
@@ -505,7 +505,7 @@
   },
   "welcome": {
     "getStarted": "Alusta",
-    "title": "Teretulemast Stretchlysse",
+    "title": "Teretulemast Breaksmithsse",
     "viewTutorial": "Vaata õpetust",
     "breakTimeReminderApp": "Puhkepauside meeldetuletuse rakendus",
     "openPreferences": "Ava seaded"

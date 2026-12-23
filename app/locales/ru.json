@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly — напоминания о перерывах",
+    "toolTipHeader": "Breaksmith — напоминания о перерывах",
     "miniBreakIn": "Мини-перерыв через $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Длинный перерыв через $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Продолжаем перерывы",
@@ -13,7 +13,7 @@
     "untilMorning": "до утра",
     "indefinitely": "на неопределённый срок",
     "resetBreaks": "Сбросить перерывы",
-    "quitStretchly": "Выход из Stretchly",
+    "quitStretchly": "Выход из Breaksmith",
     "restoreDefaults": "Восстановить настройки по умолчанию",
     "warning": "Это действие вернёт настройки к первоначальным, ваши настройки будут утеряны.",
     "continue": "Продолжить",
@@ -29,7 +29,7 @@
     "finish": "Завершить этот перерыв"
   },
   "preferences": {
-    "title": "Настройки Stretchly",
+    "title": "Настройки Breaksmith",
     "nav": {
       "settings": "Настройки",
       "schedule": "Расписание",
@@ -38,7 +38,7 @@
       "heart": "Поддержка"
     },
     "settings": {
-      "openAtLogin": "Запускать Stretchly автоматически при входе в систему",
+      "openAtLogin": "Запускать Breaksmith автоматически при входе в систему",
       "showBreaksIn": "Показывать перерывы:",
       "window": "в окне",
       "fullscreen": "на весь экран",
@@ -96,7 +96,7 @@
       "tagline": "напоминания о перерывах",
       "version": "Версия ",
       "latestVersion": "Последняя версия ",
-      "learnMore": "Чтобы узнать больше о функционале Stretchly, пройдите обучение, скачайте последнюю версию или свяжитесь с нами для получения поддержки, ",
+      "learnMore": "Чтобы узнать больше о функционале Breaksmith, пройдите обучение, скачайте последнюю версию или свяжитесь с нами для получения поддержки, ",
       "ourWebsite": "посетив наш сайт",
       "dot": ".",
       "developedBy": "Разработано",
@@ -105,10 +105,10 @@
       "checkNewVersion": "Автоматически проверять обновления приложения"
     },
     "heart": {
-      "loveStretchly": "Нравится Stretchly?",
+      "loveStretchly": "Нравится Breaksmith?",
       "desc1": "Научно доказано, что делать регулярные перерывы от компьютера важно для поддержания физического и психического здоровья.",
-      "desc2": "Stretchly бесплатен. Но вы можете поддержать проект, сделав пожертвование, чтоб помочь нам улучшать Stretchly и выпускать другие бесплатные программы.",
-      "supportStretchly": "Поддержать Stretchly"
+      "desc2": "Breaksmith бесплатен. Но вы можете поддержать проект, сделав пожертвование, чтоб помочь нам улучшать Breaksmith и выпускать другие бесплатные программы.",
+      "supportStretchly": "Поддержать Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "currentTimeInBreaks": "Текущее время",
     "showCurrentTimeInBreaks": "Показать текущее местное время в окне перерыва",
     "showTrayIcon": "Отображение значка в трее",
-    "toShowTrayIcon": "Показывать значок Stretchly в трее"
+    "toShowTrayIcon": "Показывать значок Breaksmith в трее"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -197,7 +197,7 @@
     "newVersionAvailable": "Доступна новая версия!"
   },
   "welcome": {
-    "title": "Добро пожаловать в Stretchly",
+    "title": "Добро пожаловать в Breaksmith",
     "breakTimeReminderApp": "напоминания о перерывах",
     "viewTutorial": "Пройти обучение",
     "openPreferences": "Открыть настройки",

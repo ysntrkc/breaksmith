@@ -1,23 +1,11 @@
-# Contributing to *Stretchly*
+# Contributing
 
-Have you read Code of Conduct? When contributing, you are expected to comply with it, including treating everyone with respect: https://github.com/hovancik/stretchly/blob/master/CODE_OF_CONDUCT.md
+Breaksmith is a fork of Stretchly (https://github.com/hovancik/stretchly). Read [README.md](README.md) first.
 
-## Pull Requests
-PRs are welcome, but before implementing a feature, please, **open an Issue first, so we can be sure that no one else is working on it and that the changes will be accepted. It is important do discuss changes before implementing them (Why should we add it? How should it work? How should it look? Where will it be? ...).** Failing to do so might get your PR closed.
-
-Once you are sure that the maintainer of *Stretchly* will accept your proposed changes, feel free to open PR once you start working on it, so anyone can review and comment on your code.
-
-Other things to keep in mind:
-- use `node` version from `package.json`
-- write tests if possible
-- add yourself to [README](https://github.com/hovancik/stretchly#contributors)
-- add your changes to [CHANGELOG](https://github.com/hovancik/stretchly/blob/master/CHANGELOG.md)
-- tick a checkbox when adding something from [TODOs](https://github.com/hovancik/stretchly#todos-and-ideas)
-- do not edit version number
-- keep the [code style](http://standardjs.com/)
-- edit screenshots in [README](https://github.com/hovancik/stretchly/blob/master/README.md) if needed
-- be nice and have fun ;]
-
-When you are ready with your code, make sure to follow steps in PULL_REQUEST_TEMPLATE.
-
-Thanks for your interest in making *Stretchly* better!
+- Use JavaScript ESM and StandardJS (two spaces, no semicolons). Prefer small changes that reuse existing code.
+- Keep upstream merges easy: leave internal names such as `window.stretchly`, `exposeStretchly` and the `Stretchly:` log prefix as they are. Anything a user sees says Breaksmith.
+- Windows is the main target. Do not break macOS or Linux on purpose.
+- For scheduling or settings changes, trace timing, captured settings, cancellation and reinitialization first.
+- New interface texts go into every selectable language in `app/locales`; `test/translations.js` checks this.
+- Run `npm run lint` and `npm test`. Add user-facing changes to `CHANGELOG.md`.
+- Keep `LICENSE-STRETCHLY` and the credits in `THIRD-PARTY-NOTICES.md`.

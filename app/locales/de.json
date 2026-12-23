@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly – Die Pausen-Erinnerungs-App",
+    "toolTipHeader": "Breaksmith – Die Pausen-Erinnerungs-App",
     "miniBreakIn": "Mini-Pause in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lange Pause in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Pausen fortsetzen",
@@ -13,7 +13,7 @@
     "untilMorning": "Bis zum Morgen",
     "indefinitely": "Unbegrenzt",
     "resetBreaks": "Pausen zurücksetzen",
-    "quitStretchly": "Stretchly beenden",
+    "quitStretchly": "Breaksmith beenden",
     "restoreDefaults": "Standardeinstellungen wiederherstellen",
     "warning": "Dadurch werden die Anwendungsstandardeinstellungen wiederhergestellt und alle deine Einstellungen gehen verloren.",
     "continue": "Fortsetzen",
@@ -29,16 +29,16 @@
     "finish": "Beende diese Pause"
   },
   "preferences": {
-    "title": "Stretchly-Einstellungen",
+    "title": "Breaksmith-Einstellungen",
     "nav": {
       "settings": "Einstellungen",
       "schedule": "Zeitplanung",
       "theme": "Aussehen",
       "about": "Über",
-      "heart": "Stretchly gefällt mir"
+      "heart": "Breaksmith gefällt mir"
     },
     "settings": {
-      "openAtLogin": "Stretchly automatisch bei der Anmeldung starten",
+      "openAtLogin": "Breaksmith automatisch bei der Anmeldung starten",
       "showBreaksIn": "Pausen anzeigen in:",
       "window": "Fenster",
       "fullscreen": "Vollbild",
@@ -92,7 +92,7 @@
       "tagline": "Die Pausen-Erinnerungs-App",
       "version": "Version ",
       "latestVersion": "Neueste Version ",
-      "learnMore": "Um mehr über die Funktionen von Stretchly zu erfahren, unser Tutorial anzuschauen, die neueste Version herunterzuladen oder uns für Support zu kontaktieren, ",
+      "learnMore": "Um mehr über die Funktionen von Breaksmith zu erfahren, unser Tutorial anzuschauen, die neueste Version herunterzuladen oder uns für Support zu kontaktieren, ",
       "ourWebsite": "besuche unsere Website",
       "dot": ".",
       "developedBy": "Entwickelt von",
@@ -101,10 +101,10 @@
       "checkNewVersion": "Automatisch nach App-Updates suchen"
     },
     "heart": {
-      "loveStretchly": "Gefällt dir Stretchly?",
+      "loveStretchly": "Gefällt dir Breaksmith?",
       "desc1": "Es ist wissenschaftlich erwiesen, dass regelmäßige Pausen bei der Arbeit am Computer wichtig für dein körperliches und geistiges Wohlbefinden sind.",
-      "desc2": "Stretchly ist kostenlos. Aber du kannst uns unterstützen, indem du spendest und uns hilfst, Stretchly weiter zu verbessern und andere freie Software zu veröffentlichen.",
-      "supportStretchly": "Stretchly unterstützen"
+      "desc2": "Breaksmith ist kostenlos. Aber du kannst uns unterstützen, indem du spendest und uns hilfst, Breaksmith weiter zu verbessern und andere freie Software zu veröffentlichen.",
+      "supportStretchly": "Breaksmith unterstützen"
     }
   },
   "advancedPreferences": {
@@ -164,7 +164,7 @@
     "showCurrentTimeInBreaks": "Zeige die aktuelle Uhrzeit im Pausenfenster",
     "currentTimeInBreaks": "Aktuelle Uhrzeit",
     "showTrayIcon": "Menüleistensymbol anzeigen",
-    "toShowTrayIcon": "Stretchly-Symbol in Menüleiste anzeigen"
+    "toShowTrayIcon": "Breaksmith-Symbol in Menüleiste anzeigen"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -187,7 +187,7 @@
     "newVersionAvailable": "Neue Version ist verfügbar!"
   },
   "welcome": {
-    "title": "Willkommen bei Stretchly",
+    "title": "Willkommen bei Breaksmith",
     "breakTimeReminderApp": "Die App zur Pausenerinnerung",
     "viewTutorial": "Tutorial anzeigen",
     "openPreferences": "Einstellungen öffnen",

@@ -1,7 +1,7 @@
 {
   "main": {
     "longBreakIn": "Egwyl hir mewn $t(utils.seconds, {'count': {{seconds}} })",
-    "toolTipHeader": "Stretchly - Yr app atgoffa am saib",
+    "toolTipHeader": "Breaksmith - Yr app atgoffa am saib",
     "miniBreakIn": "Egwyl byr mewn $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Ailgychwyn seibiau",
     "downloadLatestVersion": "Lawrlwythwch y fersiwn ddiweddaraf",
@@ -12,7 +12,7 @@
   },
   "preferences": {
     "heart": {
-      "supportStretchly": "Cefnogi Stretchly"
+      "supportStretchly": "Cefnogi Breaksmith"
     }
   }
 }

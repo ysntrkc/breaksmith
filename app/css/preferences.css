@@ -8,7 +8,7 @@ body > div > :last-child {
   box-shadow: var(--box-shadow);
   display: grid;
   grid-gap: 16px;
-  grid-template: 56px/ minmax(57px, min-content) minmax(57px, min-content) minmax(57px, min-content) minmax(57px, min-content) auto;
+  grid-template: 56px/ repeat(4, minmax(57px, min-content));
   padding: 0 16px;
   position: fixed;
   width: calc(100% - 16px);
@@ -38,10 +38,6 @@ body > div > :last-child {
 
 .navigation a {
   text-decoration: none
-}
-
-.navigation > :nth-child(5) {
-  justify-self: end;
 }
 
 .navigation > a > div > img {
@@ -273,7 +269,7 @@ body[dir=rtl] .sounds > img {
   display: grid;
   font-size: 13px;
   grid-gap: 16px 0;
-  grid-template: auto auto/ 25% auto 25%;
+  grid-template: auto auto/ 20% auto 20%;
   letter-spacing: 0px;
   padding-top: 108px;
   text-align: center;
@@ -362,29 +358,34 @@ body[dir=rtl] .about > :nth-child(4) > div {
   margin: auto 20px;
 }
 
-.heart {
-  display: grid;
-  font-size: 18px;
-  grid-gap: 15px 18px;
-  grid-template: auto / 6px 128px auto 14px;
-  letter-spacing: 0;
-  padding-top: 108px;
+.stepper {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 8px 0 13px;
+  vertical-align: middle;
 }
 
-.heart > div {
-  grid-column: 3;
+body[dir=rtl] .stepper {
+  margin: 0 13px 0 8px;
 }
 
-.heart > :nth-child(1) {
-  grid-column: 2;
-  grid-row: 1/4;
+.stepper button {
+  min-width: 26px;
+  padding: 2px 0;
 }
 
-.heart > div > img {
-  height: 128px;
-  width: 128px;
+.stepper input {
+  background: var(--select-bg);
+  border: var(--select-border);
+  border-radius: 3px;
+  box-shadow: var(--select-shadow);
+  color: var(--select-color);
+  font-size: 13px;
+  padding: 2px 4px;
+  text-align: center;
+  width: 52px;
 }
 
-.heart > :nth-child(2) > span {
-  font-size: 36px;
+.stepper input::-webkit-inner-spin-button {
+  appearance: none;
 }

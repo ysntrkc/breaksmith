@@ -44,10 +44,10 @@
       "trayIconStyleProgress": "Progres menuju istirahat"
     },
     "heart": {
-      "supportStretchly": "Dukung Stretchly",
-      "desc2": "Stretchly gratis. Namun Anda dapat memberikan dukungan dengan berdonasi dan membantu kami terus meningkatkan Stretchly serta merilis perangkat lunak gratis lainnya.",
+      "supportStretchly": "Dukung Breaksmith",
+      "desc2": "Breaksmith gratis. Namun Anda dapat memberikan dukungan dengan berdonasi dan membantu kami terus meningkatkan Breaksmith serta merilis perangkat lunak gratis lainnya.",
       "desc1": "Beristirahat secara teratur saat menggunakan komputer terbukti secara ilmiah penting bagi kesehatan fisik dan mental Anda.",
-      "loveStretchly": "Suka Stretchly Anda?"
+      "loveStretchly": "Suka Breaksmith Anda?"
     },
     "about": {
       "designedBy": "Desain ikon dan antarmuka oleh Colin Shanley",
@@ -55,7 +55,7 @@
       "developedBy": "Dikembangkan oleh",
       "dot": ".",
       "ourWebsite": "kunjungi situs web kami",
-      "learnMore": "Untuk mengetahui lebih lanjut tentang fitur Stretchly, melihat tutorial, mengunduh versi terbaru, atau menghubungi kami untuk dukungan, ",
+      "learnMore": "Untuk mengetahui lebih lanjut tentang fitur Breaksmith, melihat tutorial, mengunduh versi terbaru, atau menghubungi kami untuk dukungan, ",
       "latestVersion": "Versi terbaru ",
       "version": "Versi ",
       "tagline": "Aplikasi pengingat waktu istirahat",
@@ -71,16 +71,16 @@
       "fullscreen": "Layar penuh",
       "window": "Jendela",
       "showBreaksIn": "Tampilkan istirahat di:",
-      "openAtLogin": "Jalankan Stretchly secara otomatis saat masuk"
+      "openAtLogin": "Jalankan Breaksmith secara otomatis saat masuk"
     },
     "nav": {
-      "heart": "Suka Stretchly",
+      "heart": "Suka Breaksmith",
       "about": "Tentang",
       "theme": "Tema",
       "schedule": "Jadwal",
       "settings": "Pengaturan"
     },
-    "title": "Preferensi Stretchly"
+    "title": "Preferensi Breaksmith"
   },
   "statusMessages": {
     "resuming": "Melanjutkan",
@@ -98,7 +98,7 @@
     "openPreferences": "Buka Preferensi",
     "viewTutorial": "Lihat Tutorial",
     "breakTimeReminderApp": "Aplikasi pengingat waktu istirahat",
-    "title": "Selamat datang di Stretchly"
+    "title": "Selamat datang di Breaksmith"
   },
   "process": {
     "newVersionAvailable": "Versi baru tersedia!"
@@ -177,7 +177,7 @@
     "currentTimeInBreaks": "Waktu saat ini",
     "showCurrentTimeInBreaks": "Tampilkan waktu lokal saat ini di jendela istirahat",
     "showTrayIcon": "Tampilkan ikon tray",
-    "toShowTrayIcon": "Tampilkan ikon Stretchly di tray"
+    "toShowTrayIcon": "Tampilkan ikon Breaksmith di tray"
   },
   "main": {
     "syncPreferences": "Sinkronisasi Preferensi",
@@ -187,7 +187,7 @@
     "continue": "Lanjutkan",
     "warning": "Ini akan memulihkan pengaturan awal aplikasi dan semua pengaturan Anda akan hilang.",
     "restoreDefaults": "Pulihkan pengaturan awal",
-    "quitStretchly": "Keluar dari Stretchly",
+    "quitStretchly": "Keluar dari Breaksmith",
     "resetBreaks": "Atur ulang istirahat",
     "indefinitely": "Tanpa batas waktu",
     "untilMorning": "Hingga pagi",
@@ -200,7 +200,7 @@
     "resumingBreaks": "Melanjutkan istirahat",
     "longBreakIn": "Istirahat panjang dalam $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Istirahat mini dalam $t(utils.seconds, {'count': {{seconds}} })",
-    "toolTipHeader": "Stretchly - Aplikasi pengingat waktu istirahat"
+    "toolTipHeader": "Breaksmith - Aplikasi pengingat waktu istirahat"
   },
   "break": {
     "title": "Saatnya beristirahat!",

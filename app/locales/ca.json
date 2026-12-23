@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - L'app de recordatori de pauses",
+    "toolTipHeader": "Breaksmith - L'app de recordatori de pauses",
     "longBreakIn": "Pausa Llarga en $t(utils.seconds, {'count': {{seconds}} })",
     "skipToTheNext": "Saltar al següent",
     "untilMorning": "Fins el matí",
@@ -13,7 +13,7 @@
     "toLongBreak": "Pausa Llarga",
     "toMiniBreak": "Mini Pausa",
     "resume": "Reprendre Pauses",
-    "quitStretchly": "Sortir de Stretchly",
+    "quitStretchly": "Sortir de Breaksmith",
     "warning": "Això restaurarà els valors per defecte de l'aplicació i es perdran les teves preferències.",
     "continue": "Continua",
     "cancel": "Cancel·la",
@@ -24,7 +24,7 @@
   },
   "preferences": {
     "settings": {
-      "openAtLogin": "Iniciar Stretchly automàticament en iniciar sessió",
+      "openAtLogin": "Iniciar Breaksmith automàticament en iniciar sessió",
       "monitorIdleTime": "Controlar el temps inactiu del sistema (pauses són aturades si el sistema està inactiu).",
       "monitorDnd": "Mostrar pauses fins i tot en el mode No Molestar",
       "allScreens": "Mostrar pauses a tots els monitors",
@@ -83,22 +83,22 @@
       "designedBy": "Icona i disseny UI per Colin Shanley",
       "tagline": "L'Aplicació que et recorda fer pauses",
       "latestVersion": "Darrera versió ",
-      "learnMore": "Per saber més de les funcions de Stretchly, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, "
+      "learnMore": "Per saber més de les funcions de Breaksmith, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, "
     },
     "heart": {
-      "supportStretchly": "Dona suport a Stretchly",
+      "supportStretchly": "Dona suport a Breaksmith",
       "desc1": "Està científicament demostrat que fer pauses regulars mentre fem servir l'ordinador és important per a la nostra salut física i mental.",
-      "loveStretchly": "T'agrada Stretchly?",
-      "desc2": "Stretchly és gratuït. Però pots donar-nos suport fent donacions i ajudant-nos a continuar millorant Stretchly i llançar altre software gratis."
+      "loveStretchly": "T'agrada Breaksmith?",
+      "desc2": "Breaksmith és gratuït. Però pots donar-nos suport fent donacions i ajudant-nos a continuar millorant Breaksmith i llançar altre software gratis."
     },
     "nav": {
       "about": "Sobre",
-      "heart": "M'encanta Stretchly",
+      "heart": "M'encanta Breaksmith",
       "settings": "Configuració",
       "schedule": "Horari",
       "theme": "Tema"
     },
-    "title": "Preferències de Stretchly"
+    "title": "Preferències de Breaksmith"
   },
   "advancedPreferences": {
     "0": "Primer monitor",
@@ -132,7 +132,7 @@
     "primary": "Monitor primari",
     "cursor": "Seguir cursor",
     "showTrayIcon": "Mostrar icona a la barra del menú",
-    "toShowTrayIcon": "Mostra la icona de Stretchly a la barra de menú",
+    "toShowTrayIcon": "Mostra la icona de Breaksmith a la barra de menú",
     "opacity": "Opacitat:",
     "volume": "Volum:",
     "sounds": "Sons:",
@@ -182,7 +182,7 @@
     "hours_other": "{{count}} hores"
   },
   "welcome": {
-    "title": "Benvolgut/da a Stretchly",
+    "title": "Benvolgut/da a Breaksmith",
     "viewTutorial": "Veure el Tutorial",
     "openPreferences": "Obrir Preferències",
     "breakTimeReminderApp": "L'Aplicació que et recorda fer pauses",

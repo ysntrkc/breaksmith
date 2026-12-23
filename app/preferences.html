@@ -40,12 +40,6 @@
         <span data-i18next="preferences.nav.about"></span>
       </div>
     </a>
-    <a href="#" data-section="heart">
-      <div>
-        <img src="images/preferences/heart.svg">
-        <span data-i18next="preferences.nav.heart"></span>
-      </div>
-    </a>
   </nav>
   <div class="custom-message hidden"></div>
   <div class="settings">
@@ -67,8 +61,15 @@
       <label data-i18next="preferences.settings.showIdeas" for="showIdeas"></label>
     </div>
     <div>
-      <input type="checkbox" value="allScreens" id="allScreens">
-      <label data-i18next="preferences.settings.allScreens" for="allScreens"></label>
+      <label data-i18next="advancedPreferences.showOnMonitor" for="breakMonitor"></label>
+      <div class="has-select">
+        <select id="breakMonitor">
+          <option value="all" data-i18next="preferences.settings.allMonitors"></option>
+          <option value="primary" data-i18next="advancedPreferences.primary"></option>
+          <option value="secondary" data-i18next="preferences.settings.secondaryMonitor"></option>
+          <option value="cursor" data-i18next="advancedPreferences.cursor"></option>
+        </select>
+      </div>
     </div>
     <div>
       <input type="checkbox" value="naturalBreaks" id="monitorIdleTime">
@@ -162,41 +163,21 @@
     </div>
     <div>
       <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="miniBreakFor"></label>
-      <input type="range" min="10" max="600" step="10" list="tickmarksMiniBreakFor" name="miniBreakDuration"
-        data-divisor="1000" id="miniBreakFor">
-      <datalist id="tickmarksMiniBreakFor">
-        <option value="10"></option>
-        <option value="20"></option>
-        <option value="30"></option>
-        <option value="40"></option>
-        <option value="50"></option>
-        <option value="60"></option>
-        <option value="80"></option>
-        <option value="120"></option>
-        <option value="180"></option>
-        <option value="240"></option>
-        <option value="300"></option>
-        <option value="360"></option>
-        <option value="420"></option>
-        <option value="480"></option>
-        <option value="540"></option>
-        <option value="600"></option>
-      </datalist>
-      <output data-unit="seconds"></output>
+      <span class="stepper" data-duration="miniBreakDuration">
+        <button type="button" data-direction="-1" tabindex="-1">−</button>
+        <input type="number" id="miniBreakFor">
+        <button type="button" data-direction="1" tabindex="-1">+</button>
+      </span>
+      <output for="miniBreakFor"></output>
     </div>
     <div>
       <label data-i18next="preferences.schedule.every" data-same-width-label for="miniBreakEvery"></label>
-      <input type="range" min="5" max="65" step="5" list="tickmarksMiniBreakEvery" name="miniBreakInterval"
-        data-divisor="60000" id="miniBreakEvery">
-      <datalist id="tickmarksMiniBreakEvery">
-        <option value="10"></option>
-        <option value="20"></option>
-        <option value="30"></option>
-        <option value="40"></option>
-        <option value="50"></option>
-        <option value="60"></option>
-      </datalist>
-      <output data-unit="minutes"></output>
+      <span class="stepper" data-duration="miniBreakInterval">
+        <button type="button" data-direction="-1" tabindex="-1">−</button>
+        <input type="number" id="miniBreakEvery">
+        <button type="button" data-direction="1" tabindex="-1">+</button>
+      </span>
+      <output for="miniBreakEvery"></output>
     </div>
     <div>
       <input type="checkbox" value="miniBreakNotification" id="showNotificationBeforeMiniBreak">
@@ -224,16 +205,12 @@
     </div>
     <div>
       <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="longBreakFor"></label>
-      <input type="range" min="1" max="60" step="1" list="tickmarksLongBreakFor" name="longBreakDuration"
-        data-divisor="60000" id="longBreakFor">
-      <datalist id="tickmarksLongBreakFor">
-        <option value="10"></option>
-        <option value="20"></option>
-        <option value="30"></option>
-        <option value="40"></option>
-        <option value="50"></option>
-      </datalist>
-      <output data-unit="minutes"></output>
+      <span class="stepper" data-duration="longBreakDuration">
+        <button type="button" data-direction="-1" tabindex="-1">−</button>
+        <input type="number" id="longBreakFor">
+        <button type="button" data-direction="1" tabindex="-1">+</button>
+      </span>
+      <output for="longBreakFor"></output>
     </div>
     <div>
       <label data-i18next="preferences.schedule.every" data-same-width-label for="longBreakEvery"></label>
@@ -371,8 +348,8 @@
   <div class="about hidden">
     <div>
       <div>
-        <img src="images/stretchly.svg" data-has-dark-version alt="Stretchy logo">
-        <span>Stretchly</span>
+        <img src="images/breaksmith.svg" data-has-dark-version alt="Breaksmith logo">
+        <span>Breaksmith</span>
       </div>
       <span data-i18next="preferences.about.tagline"></span>
     </div>
@@ -389,9 +366,10 @@
     <div>
       <img src="images/preferences/home.svg" data-has-dark-version alt="Home">
       <div>
-        <span data-i18next="preferences.about.learnMore"></span>
-        <a data-i18next="preferences.about.ourWebsite" href="https://hovancik.net/stretchly/"></a>
-        <span data-i18next="preferences.about.dot"></span>
+        <a href="https://github.com/ysntrkc/breaksmith">github.com/ysntrkc/breaksmith</a>
+        <br />
+        <span data-i18next="preferences.about.license"></span>
+        <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE">AGPL-3.0</a>
       </div>
     </div>
     <div class="debug">
@@ -425,30 +403,15 @@
       </div>
     </div>
     <div>
-      <span data-i18next="preferences.about.developedBy"></span>
-      <a data-i18next="preferences.about.janH" href="https://hovancik.net/"></a>
+      <span data-i18next="preferences.about.basedOn"></span>
+      <a href="https://hovancik.net/stretchly/">Stretchly</a>
+      (© Jan Hovancik, <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE-STRETCHLY">BSD-2-Clause</a>)
+      <br />
+      <a data-i18next="preferences.about.supportOriginal" href="https://hovancik.net/stretchly/sponsor"></a>
     </div>
     <div>
-      <span data-i18next="preferences.about.designedBy"></span>
-      (<a href="http://www.colinshanley.com/">www.colinshanley.com</a>)
-    </div>
-  </div>
-  <div class="heart hidden">
-    <div>
-      <img src="images/stretchly.svg" data-has-dark-version alt="Stretchy logo">
-    </div>
-    <div>
-      <span data-i18next="preferences.heart.loveStretchly"></span>
-    </div>
-    <div>
-      <span data-i18next="preferences.heart.desc1"></span>
-    </div>
-    <div>
-      <span data-i18next="preferences.heart.desc2"></span>
-    </div>
-    <div>
-      <button type="button" name="supportStretchly" data-same-width-button
-        data-i18next="preferences.heart.supportStretchly"></button>
+      <span data-i18next="preferences.about.uiDesignBy"></span>
+      <a href="http://www.colinshanley.com/">Colin Shanley</a>
     </div>
   </div>
 </body>
