@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - 休息提醒应用",
+    "toolTipHeader": "Breaksmith - 休息提醒应用",
     "miniBreakIn": "距离下次小憩还有 $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "距离下次长休还有 $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "正在恢复休息",
@@ -13,7 +13,7 @@
     "untilMorning": "直到明天早上",
     "indefinitely": "无限期",
     "resetBreaks": "重置休息",
-    "quitStretchly": "退出 Stretchly",
+    "quitStretchly": "退出 Breaksmith",
     "restoreDefaults": "还原至默认值",
     "warning": "此操作将还原为默认设置，你当前的所有设置都将被清除。",
     "continue": "继续",
@@ -29,16 +29,16 @@
     "finish": "结束这次休息"
   },
   "preferences": {
-    "title": "Stretchly 偏好设置",
+    "title": "Breaksmith 偏好设置",
     "nav": {
       "settings": "设置",
       "schedule": "计划",
       "theme": "主题",
       "about": "关于",
-      "heart": "喜欢 Stretchly"
+      "heart": "喜欢 Breaksmith"
     },
     "settings": {
-      "openAtLogin": "登录后自动启动 Stretchly",
+      "openAtLogin": "登录后自动启动 Breaksmith",
       "showBreaksIn": "休息界面显示方式：",
       "window": "窗口",
       "fullscreen": "全屏",
@@ -96,7 +96,7 @@
       "tagline": "休息提醒应用",
       "version": "版本 ",
       "latestVersion": "最新版本 ",
-      "learnMore": "如需深入了解 Stretchly 的功能、查看教程、下载最新版本或获取支持，请 ",
+      "learnMore": "如需深入了解 Breaksmith 的功能、查看教程、下载最新版本或获取支持，请 ",
       "ourWebsite": "访问我们的网站",
       "dot": "。",
       "developedBy": "开发者",
@@ -105,10 +105,10 @@
       "checkNewVersion": "自动检查更新"
     },
     "heart": {
-      "loveStretchly": "喜欢 Stretchly 吗？",
+      "loveStretchly": "喜欢 Breaksmith 吗？",
       "desc1": "科学研究表明，使用电脑时定时休息有利于身心健康。",
-      "desc2": "Stretchly 完全免费，但你可以通过捐赠来支持我们，帮助我们持续改进 Stretchly 并开发更多免费软件。",
-      "supportStretchly": "支持 Stretchly"
+      "desc2": "Breaksmith 完全免费，但你可以通过捐赠来支持我们，帮助我们持续改进 Breaksmith 并开发更多免费软件。",
+      "supportStretchly": "支持 Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "showCurrentTimeInBreaks": "在休息画面显示当前时间",
     "currentTimeInBreaks": "当前时间",
     "showTrayIcon": "显示托盘图标",
-    "toShowTrayIcon": "在托盘中显示 Stretchly 图标",
+    "toShowTrayIcon": "在托盘中显示 Breaksmith 图标",
     "useKioskModeTitle": "独立空间全屏模式：",
     "useKioskModeInfo": "仅限 macOS。启用后，全屏休息会在独立的桌面空间中伴随系统动画打开；关闭后，则会直接覆盖当前桌面空间，无过渡动画。",
     "useKioskMode": "全屏休息时使用独立空间（Kiosk）模式"
@@ -188,7 +188,7 @@
     "newVersionAvailable": "发现新版本！"
   },
   "welcome": {
-    "title": "欢迎使用 Stretchly",
+    "title": "欢迎使用 Breaksmith",
     "breakTimeReminderApp": "休息提醒应用",
     "viewTutorial": "查看教程",
     "openPreferences": "打开偏好设置",

@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - The break time reminder app",
+    "toolTipHeader": "Breaksmith - The break time reminder app",
     "miniBreakIn": "Mini break in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Long break in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Resuming breaks",
@@ -13,7 +13,7 @@
     "untilMorning": "Until morning",
     "indefinitely": "Indefinitely",
     "resetBreaks": "Reset breaks",
-    "quitStretchly": "Quit Stretchly",
+    "quitStretchly": "Quit Breaksmith",
     "restoreDefaults": "Restore defaults",
     "warning": "This will restore app defaults and all your settings will be lost.",
     "continue": "Continue",
@@ -29,16 +29,16 @@
     "finish": "Finish this break"
   },
   "preferences": {
-    "title": "Stretchly Preferences",
+    "title": "Breaksmith Preferences",
     "nav": {
       "settings": "Settings",
       "schedule": "Schedule",
       "theme": "Theme",
       "about": "About",
-      "heart": "Love Stretchly"
+      "heart": "Love Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Start Stretchly automatically when logging in",
+      "openAtLogin": "Start Breaksmith automatically when logging in",
       "showBreaksIn": "Shows breaks in:",
       "window": "Window",
       "fullscreen": "Full screen",
@@ -47,7 +47,10 @@
       "monitorIdleTime": "Monitor system idle time (breaks are paused if system is idle)",
       "monitorDnd": "Show breaks even in Do Not Disturb mode",
       "language": "Select language:",
-      "restoreDefaults": "Restore defaults"
+      "restoreDefaults": "Restore defaults",
+      "allMonitors": "All monitors",
+      "secondaryMonitor": "Secondary monitor only",
+      "monitorUnplugged": "not connected"
     },
     "schedule": {
       "miniBreaks": "Mini breaks:",
@@ -97,18 +100,22 @@
       "version": "Version ",
       "latestVersion": "Latest version ",
       "checkNewVersion": "Automatically check for app updates",
-      "learnMore": "To learn more about Stretchly features, view a tutorial, download the latest version or contact us for support, ",
+      "learnMore": "To learn more about Breaksmith features, view a tutorial, download the latest version or contact us for support, ",
       "ourWebsite": "visit our website",
       "dot": ".",
       "developedBy": "Developed by",
       "janH": "Jan Hovancik",
-      "designedBy": "Icon and UI design by Colin Shanley"
+      "designedBy": "Icon and UI design by Colin Shanley",
+      "license": "License:",
+      "basedOn": "Based on",
+      "supportOriginal": "Support Stretchly's developer",
+      "uiDesignBy": "Original UI design:"
     },
     "heart": {
-      "loveStretchly": "Love your Stretchly?",
+      "loveStretchly": "Love your Breaksmith?",
       "desc1": "Taking regular breaks when using a computer is scientifically proven to be important for your physical and mental well-being.",
-      "desc2": "Stretchly is free. But you can lend your support by donating and help us continue to improve Stretchly and release other free software.",
-      "supportStretchly": "Support Stretchly"
+      "desc2": "Breaksmith is free. But you can lend your support by donating and help us continue to improve Breaksmith and release other free software.",
+      "supportStretchly": "Support Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -166,10 +173,10 @@
     "screen": "Monitor for breaks:",
     "screenInfo": "When showing breaks on all monitors is disabled, you can choose which one you would like to show your breaks on.",
     "showOnMonitor": "Show breaks on",
-    "primary": "Primary monitor",
-    "cursor": "Follow cursor",
+    "primary": "Primary monitor only",
+    "cursor": "Monitor with the cursor",
     "showTrayIcon": "Show tray icon",
-    "toShowTrayIcon": "Show Stretchly icon in tray",
+    "toShowTrayIcon": "Show Breaksmith icon in tray",
     "currentTimeInBreaks": "Current time",
     "showCurrentTimeInBreaks": "Show current local time in break window"
   },
@@ -194,11 +201,13 @@
     "newVersionAvailable": "New version is available!"
   },
   "welcome": {
-    "title": "Welcome to Stretchly",
+    "title": "Welcome to Breaksmith",
     "breakTimeReminderApp": "The break time reminder app",
     "viewTutorial": "View Tutorial",
     "openPreferences": "Open Preferences",
-    "getStarted": "Get Started"
+    "getStarted": "Get Started",
+    "importStretchly": "Import Stretchly settings",
+    "importFailed": "The Stretchly settings could not be imported."
   },
   "statusMessages": {
     "paused": "Paused",

@@ -6,7 +6,7 @@
     "continue": "Nadaljuj",
     "warning": "To bo ponastavilo na privzete nastavitve in vse vaše nastavitve bodo izgubljene.",
     "restoreDefaults": "Ponastavi nastavitve",
-    "quitStretchly": "Izhod iz Stretchly",
+    "quitStretchly": "Izhod iz Breaksmith",
     "resetBreaks": "Ponastavi premore",
     "indefinitely": "Trajno",
     "untilMorning": "Do jutra",
@@ -16,7 +16,7 @@
     "downloadLatestVersion": "Prenesi najnovejšo verzijo",
     "longBreakIn": "Dolg premor čez $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Mini premor čez $t(utils.seconds, {'count': {{seconds}} })",
-    "toolTipHeader": "Stretchly - Opomnik za odmor",
+    "toolTipHeader": "Breaksmith - Opomnik za odmor",
     "advancedPreferences": "Napredne nastavitve",
     "pause": "Zaustavi premore",
     "resume": "Nadaljuj premor",
@@ -40,7 +40,7 @@
     "openPreferences": "Odpri nastavitve",
     "viewTutorial": "Ogled vodiča",
     "breakTimeReminderApp": "Aplikacija za opomnike o premorih",
-    "title": "Dobrodošli v Stretchly"
+    "title": "Dobrodošli v Breaksmith"
   },
   "process": {
     "newVersionAvailable": "Nova različica na voljo!"
@@ -131,17 +131,17 @@
     "currentTimeInBreaks": "Trenutni čas",
     "showCurrentTimeInBreaks": "Prikaži trenutni lokalni čas v oknu premora",
     "showTrayIcon": "Pokaži ikono v opravilni vrstici",
-    "toShowTrayIcon": "Pokaži Stretchly ikono v opravilni vrstici",
+    "toShowTrayIcon": "Pokaži Breaksmith ikono v opravilni vrstici",
     "useKioskModeTitle": "Način kiosk:",
     "useKioskModeInfo": "Samo za macOS. Če je možnost omogočena, se celozaslonski odmori odprejo v lastnem delovnem prostoru s sistemsko animacijo. Če je onemogočena, prekrijejo zaslon v trenutnem delovnem prostoru brez animacije.",
     "useKioskMode": "Uporabi način kiosk za celozaslonske odmore"
   },
   "preferences": {
     "heart": {
-      "supportStretchly": "Podprite Stretchly",
-      "desc2": "Stretchly je brezplačen. Svojo podporo lahko izkažete z donacijo in nam pomagate še naprej izboljševati Stretchly in izdajati druge brezplačne programe.",
+      "supportStretchly": "Podprite Breaksmith",
+      "desc2": "Breaksmith je brezplačen. Svojo podporo lahko izkažete z donacijo in nam pomagate še naprej izboljševati Breaksmith in izdajati druge brezplačne programe.",
       "desc1": "Redni odmori pri uporabi računalnika so znanstveno dokazano pomembni za vaše telesno in duševno počutje.",
-      "loveStretchly": "Ljubite Stretchly?"
+      "loveStretchly": "Ljubite Breaksmith?"
     },
     "about": {
       "designedBy": "Ikono in izgled aplikacije ustvaril Colin Shanley",
@@ -149,7 +149,7 @@
       "developedBy": "Razvil",
       "dot": ".",
       "ourWebsite": "obiščite našo spletno stran",
-      "learnMore": "Če želite izvedeti več o funkcijah Stretchly, si ogledati vodič, prenesti najnovejšo različico ali nas kontaktirati, ",
+      "learnMore": "Če želite izvedeti več o funkcijah Breaksmith, si ogledati vodič, prenesti najnovejšo različico ali nas kontaktirati, ",
       "checkNewVersion": "Samodejno preverjanje za posodobitve",
       "latestVersion": "Najnovejša različica ",
       "version": "Različica ",
@@ -208,16 +208,16 @@
       "fullscreen": "Cel zaslon",
       "window": "Okno",
       "showBreaksIn": "Prikaz premora:",
-      "openAtLogin": "Zaženi Stretchly ob vpisu v sistem"
+      "openAtLogin": "Zaženi Breaksmith ob vpisu v sistem"
     },
     "nav": {
-      "heart": "Ljubim Stretchly",
+      "heart": "Ljubim Breaksmith",
       "about": "O programu",
       "theme": "Videz",
       "schedule": "Urnik",
       "settings": "Nastavitve"
     },
-    "title": "Nastavitve Stretchly"
+    "title": "Nastavitve Breaksmith"
   },
   "break": {
     "title": "Čas za premor!",

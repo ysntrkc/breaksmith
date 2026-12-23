@@ -12,5 +12,5 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && rm -f /etc/sudoers.d/vscode
 
-RUN mkdir -p /home/vscode/stretchly/node_modules \
-    && chown -R vscode:vscode /home/vscode/stretchly
+RUN mkdir -p /home/vscode/breaksmith/node_modules \
+    && chown -R vscode:vscode /home/vscode/breaksmith

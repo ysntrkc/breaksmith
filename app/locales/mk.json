@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Потсетник за паузи",
+    "toolTipHeader": "Breaksmith - Потсетник за паузи",
     "syncPreferences": "Синхронизирај подесувања",
     "advancedPreferences": "Напредни поставки",
     "preferences": "Подесувања",
@@ -8,7 +8,7 @@
     "continue": "Продолжи",
     "warning": "Ова ќе ги врати стандардните вредност на апликацијата и сите ваши подесувања ќе бидат избришани.",
     "restoreDefaults": "Вратете ги стандардните вредности",
-    "quitStretchly": "Затвори Stretchly",
+    "quitStretchly": "Затвори Breaksmith",
     "resetBreaks": "Ресетирај паузи",
     "indefinitely": "Неопределено",
     "untilMorning": "До изутрина",
@@ -48,18 +48,18 @@
       "fullscreen": "Цел екран",
       "window": "Прозорец",
       "showBreaksIn": "Прикажи ги паузите на:",
-      "openAtLogin": "Стартувај го Stretchly автоматски кога ќе се најавиш"
+      "openAtLogin": "Стартувај го Breaksmith автоматски кога ќе се најавиш"
     },
     "nav": {
-      "heart": "Засакај го Stretchly",
+      "heart": "Засакај го Breaksmith",
       "about": "За нас",
       "theme": "Тема",
       "schedule": "Распоред",
       "settings": "Подесувања"
     },
-    "title": "Stretchly подесувања",
+    "title": "Breaksmith подесувања",
     "heart": {
-      "supportStretchly": "Поддржете го Stretchly"
+      "supportStretchly": "Поддржете го Breaksmith"
     }
   },
   "break": {

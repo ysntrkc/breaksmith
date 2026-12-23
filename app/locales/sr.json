@@ -32,8 +32,8 @@
       "settings": "Подешавања"
     },
     "heart": {
-      "supportStretchly": "Подржите Stretchly",
-      "loveStretchly": "Свиђа вам се Stretchly?"
+      "supportStretchly": "Подржите Breaksmith",
+      "loveStretchly": "Свиђа вам се Breaksmith?"
     },
     "theme": {
       "transparentMode": "Прозирност",
@@ -51,7 +51,7 @@
       "appearance": "Изглед:",
       "sounds": "Звукови:"
     },
-    "title": "Подешавања Stretchly-ја"
+    "title": "Подешавања Breaksmith-ја"
   },
   "main": {
     "preferences": "Подешавања",
@@ -62,7 +62,7 @@
     "skipToTheNext": "Прескочи на следећу",
     "toMiniBreak": "кратку паузу",
     "toLongBreak": "дугу паузу",
-    "toolTipHeader": "Stretchly – подсетник за паузу",
+    "toolTipHeader": "Breaksmith – подсетник за паузу",
     "miniBreakIn": "Кратка пауза за $t(utils.seconds, {'count': {{seconds}} })",
     "untilMorning": "до јутра",
     "indefinitely": "до даљњег",

@@ -7,7 +7,7 @@
     "continue": "Continuar",
     "warning": "Isto vai restaurar as predefinições da aplicação e todas as configurações serão perdidas.",
     "restoreDefaults": "Restaurar predefinições",
-    "quitStretchly": "Sair do Stretchly",
+    "quitStretchly": "Sair do Breaksmith",
     "resetBreaks": "Recomeçar Pausas",
     "indefinitely": "Indefinidamente",
     "untilMorning": "Até à próxima manhã",
@@ -20,7 +20,7 @@
     "resumingBreaks": "Resumindo pausas",
     "miniBreakIn": "Pausa curta em $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pausa longa em $t(utils.seconds, {'count': {{seconds}} })",
-    "toolTipHeader": "Stretchly - A app de lembretes para pausas"
+    "toolTipHeader": "Breaksmith - A app de lembretes para pausas"
   },
   "statusMessages": {
     "resuming": "Retomando",
@@ -39,7 +39,7 @@
     "openPreferences": "Abrir Preferências",
     "viewTutorial": "Veja o Tutorial",
     "breakTimeReminderApp": "Apps para lembrá-lo de fazer pausas",
-    "title": "Bem-vindo ao Stretchly"
+    "title": "Bem-vindo ao Breaksmith"
   },
   "process": {
     "newVersionAvailable": "Nova versão disponível!"
@@ -123,14 +123,14 @@
     "1": "Segundo monitor",
     "showCurrentTimeInBreaks": "Mostrar a hora local atual na janela de pausa",
     "showTrayIcon": "Mostrar ícone da barra de menu",
-    "toShowTrayIcon": "Mostrar ícone do Stretchly na barra de menu"
+    "toShowTrayIcon": "Mostrar ícone do Breaksmith na barra de menu"
   },
   "preferences": {
     "heart": {
-      "supportStretchly": "Apoiar o Stretchly",
-      "desc2": "Stretchly é gratuito. Mas pode dar-nos suporte a doar e nos a ajudar a continuar a aperfeiçoar o Stretchly e a lançar outro software gratuito.",
+      "supportStretchly": "Apoiar o Breaksmith",
+      "desc2": "Breaksmith é gratuito. Mas pode dar-nos suporte a doar e nos a ajudar a continuar a aperfeiçoar o Breaksmith e a lançar outro software gratuito.",
       "desc1": "Fazer pausas regulares quando se está a usar um computador é cientificamente provado ser importante para o seu bem-estar físico e mental.",
-      "loveStretchly": "Ama o seu Stretchly?"
+      "loveStretchly": "Ama o seu Breaksmith?"
     },
     "about": {
       "designedBy": "Ícone e Interface de Utilizador desenvolvidas por Colin Shanley",
@@ -138,7 +138,7 @@
       "developedBy": "Desenvolvido por",
       "dot": ".",
       "ourWebsite": "visite nosso website",
-      "learnMore": "Para aprender mais sobre características do Stretchly, veja um tutorial, descarregue a última versão ou contate-nos para suporte, ",
+      "learnMore": "Para aprender mais sobre características do Breaksmith, veja um tutorial, descarregue a última versão ou contate-nos para suporte, ",
       "latestVersion": "Última versão ",
       "version": "Versão ",
       "tagline": "App para lembrá-lo de fazer pausas",
@@ -192,16 +192,16 @@
       "fullscreen": "Ecrã Cheio",
       "window": "Janela",
       "showBreaksIn": "Mostrar as pausas em:",
-      "openAtLogin": "Iniciar Stretchly automaticamente quando fizer login"
+      "openAtLogin": "Iniciar Breaksmith automaticamente quando fizer login"
     },
     "nav": {
-      "heart": "Amo Stretchly",
+      "heart": "Amo Breaksmith",
       "about": "Sobre",
       "theme": "Tema",
       "schedule": "Agenda",
       "settings": "Configurações"
     },
-    "title": "Preferências do Stretchly"
+    "title": "Preferências do Breaksmith"
   },
   "break": {
     "title": "É hora de fazer uma pausa!",

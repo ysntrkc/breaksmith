@@ -21,7 +21,7 @@ describe('DisplayManager', function () {
   let mockSettings
 
   beforeEach(function () {
-    vi.clearAllMocks()
+    vi.resetAllMocks()
     mockSettings = {
       get: vi.fn()
     }
@@ -200,6 +200,39 @@ describe('DisplayManager', function () {
       const target = displayManager.getTargetDisplay()
       expect(screen.getAllDisplays).toHaveBeenCalled()
       target.id.should.equal(1)
+    })
+  })
+
+  describe('Secondary and specific monitors', function () {
+    const primary = { id: 10, label: 'Laptop', bounds: { x: 0, y: 0, width: 1920, height: 1080 } }
+    const secondary = { id: 20, label: 'Desk', bounds: { x: 1920, y: 0, width: 2560, height: 1440 } }
+    const third = { id: 30, label: 'TV', bounds: { x: 4480, y: 0, width: 1280, height: 720 } }
+
+    function targetFor (setting, displays) {
+      screen.getAllDisplays.mockReturnValue(displays)
+      screen.getPrimaryDisplay.mockReturnValue(primary)
+      mockSettings.get.mockImplementation((key) => ({ allScreens: false, screen: setting })[key])
+      return new DisplayManager(mockSettings).getTargetDisplay(0)
+    }
+
+    it('uses the monitor that is not primary, whatever the order', function () {
+      targetFor('secondary', [primary, secondary]).should.equal(secondary)
+      targetFor('secondary', [secondary, primary]).should.equal(secondary)
+    })
+
+    it('falls back to primary while unplugged and returns when plugged in again', function () {
+      targetFor('secondary', [primary]).should.equal(primary)
+      targetFor('secondary', [primary, secondary]).should.equal(secondary)
+      targetFor('id:30', [primary, secondary]).should.equal(primary)
+      targetFor('id:30', [primary, secondary, third]).should.equal(third)
+    })
+
+    it('lists monitors for Preferences', function () {
+      targetFor('secondary', [primary, secondary])
+      new DisplayManager(mockSettings).listDisplays().should.deep.equal([
+        { key: 'id:10', label: 'Laptop', width: 1920, height: 1080, primary: true },
+        { key: 'id:20', label: 'Desk', width: 2560, height: 1440, primary: false }
+      ])
     })
   })
 

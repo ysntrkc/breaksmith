@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Pause påmindelses app",
+    "toolTipHeader": "Breaksmith - Pause påmindelses app",
     "miniBreakIn": "Mini pause om $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pause om $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Genoptag pauser",
@@ -9,11 +9,11 @@
     "toMiniBreak": "Mini pause",
     "skipToTheNext": "Spring til næste..",
     "resume": "Genoptag",
-    "pause": "Pause Stretchly",
+    "pause": "Pause Breaksmith",
     "untilMorning": "Indtil imorgen",
     "indefinitely": "For evigt",
     "resetBreaks": "Genstart pauser",
-    "quitStretchly": "Luk Stretchly",
+    "quitStretchly": "Luk Breaksmith",
     "restoreDefaults": "Nulstil til standardindstillinger",
     "warning": "Dette vil nulstille til standardindstillinger og alle dine indstillinger vil blive slettet.",
     "continue": "Fortsæt",
@@ -28,16 +28,16 @@
     "title": "Tid til at holde en pause!"
   },
   "preferences": {
-    "title": "Stretchly Indstillinger",
+    "title": "Breaksmith Indstillinger",
     "nav": {
       "settings": "Indstillinger",
       "schedule": "Schedule",
       "theme": "Tema",
       "about": "Om os",
-      "heart": "Elsker Stretchly"
+      "heart": "Elsker Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Start Stretchly automatisk når du logger ind",
+      "openAtLogin": "Start Breaksmith automatisk når du logger ind",
       "showBreaksIn": "Viser pauser i:",
       "window": "Vindue",
       "fullscreen": "Fuld skærm",
@@ -90,7 +90,7 @@
       "tagline": "Pause påmindelses app",
       "version": "Version ",
       "latestVersion": "Nyeste version ",
-      "learnMore": "For at lære mere om Stretchlys funktioner, se en vejledning, hent den nyeste version eller kontakt os for support,",
+      "learnMore": "For at lære mere om Breaksmiths funktioner, se en vejledning, hent den nyeste version eller kontakt os for support,",
       "ourWebsite": "besøg vores hjemmeside",
       "dot": ".",
       "developedBy": "Udviklet af",
@@ -99,10 +99,10 @@
       "checkNewVersion": "Tjek automatisk for app opdateringer"
     },
     "heart": {
-      "loveStretchly": "Elsker du Stretchly?",
+      "loveStretchly": "Elsker du Breaksmith?",
       "desc1": "At tage pauser ofte når man bruger en computer er påvist videnskabligt bevist, at det vigtigt for din fysiske og mentale helbred.",
-      "desc2": "Stretchly er gratis. Men du kan blive sponsor ved, at donere og hjælpe os med at forberede Stretchly og publisere andet gratis software.",
-      "supportStretchly": "Støt Stretchly"
+      "desc2": "Breaksmith er gratis. Men du kan blive sponsor ved, at donere og hjælpe os med at forberede Breaksmith og publisere andet gratis software.",
+      "supportStretchly": "Støt Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -182,7 +182,7 @@
     "newVersionAvailable": "Ny version er tilgængelig!"
   },
   "welcome": {
-    "title": "Velkommen til Stretchly",
+    "title": "Velkommen til Breaksmith",
     "breakTimeReminderApp": "Pause påmindelses app",
     "viewTutorial": "Se vejledning",
     "openPreferences": "Åben præferencer",

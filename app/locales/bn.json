@@ -12,7 +12,7 @@
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) সেকেন্ডের মধ্যে ছোটো বিরতি",
     "toMiniBreak": "ছোটো বিরতি",
     "indefinitely": "অনির্দিষ্ট কালের জন্যে",
-    "quitStretchly": "Stretchly বন্ধ করুন",
+    "quitStretchly": "Breaksmith বন্ধ করুন",
     "resetBreaks": "বিরতি রিসেট করুন",
     "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন",
     "warning": "এটি অ্যাপের ডিফল্ট সেটিংস পুনরুদ্ধার করবে এবং আপনার সব সেটিংস মুছে যাবে।",
@@ -24,7 +24,7 @@
   },
   "preferences": {
     "heart": {
-      "supportStretchly": "Stretchly-কে সমর্থন করুন"
+      "supportStretchly": "Breaksmith-কে সমর্থন করুন"
     },
     "nav": {
       "settings": "সেটিংস",
@@ -51,9 +51,9 @@
       "enableStrictLong": "দীর্ঘ বিরতির ক্ষেত্রে কঠোর মোড চালু করুন",
       "cantDisableBoth": "উভয় ধরণের বিরতি একসঙ্গে নিষ্ক্রিয় রাখা যাবে না"
     },
-    "title": "Stretchly পছন্দসমূহ",
+    "title": "Breaksmith পছন্দসমূহ",
     "settings": {
-      "openAtLogin": "লগ ইন করার সময় স্বয়ংক্রিয়ভাবে Stretchly চালু করুন",
+      "openAtLogin": "লগ ইন করার সময় স্বয়ংক্রিয়ভাবে Breaksmith চালু করুন",
       "window": "উইন্ডো হিসেবে",
       "fullscreen": "পুরো স্ক্রিন জুড়ে",
       "showBreaksIn": "বিরতিগুলো দেখাবে:",

@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Aplicación para notificar cuándo hacer descansos",
+    "toolTipHeader": "Breaksmith - Aplicación para notificar cuándo hacer descansos",
     "miniBreakIn": "Descanso corto en $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Descanso largo en $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Reanudando descansos",
@@ -13,7 +13,7 @@
     "untilMorning": "Hasta la mañana",
     "indefinitely": "Indefinidamente",
     "resetBreaks": "Restablecer descansos",
-    "quitStretchly": "Salir de Stretchly",
+    "quitStretchly": "Salir de Breaksmith",
     "restoreDefaults": "Restaurar valores predeterminados",
     "warning": "Esto restaurará los valores predeterminados de la aplicación y se perderán todas sus configuraciones.",
     "continue": "Continuar",
@@ -29,16 +29,16 @@
     "finish": "Termina este descanso"
   },
   "preferences": {
-    "title": "Configuración de Stretchly",
+    "title": "Configuración de Breaksmith",
     "nav": {
       "settings": "Configuraciones",
       "schedule": "Horario",
       "theme": "Tema",
       "about": "Acerca de",
-      "heart": "Me encanta Stretchly"
+      "heart": "Me encanta Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Iniciar Stretchly automáticamente al iniciar sesión",
+      "openAtLogin": "Iniciar Breaksmith automáticamente al iniciar sesión",
       "showBreaksIn": "Muestra descansos en:",
       "window": "Ventana",
       "fullscreen": "Pantalla Completa",
@@ -96,7 +96,7 @@
       "tagline": "Aplicación para notificar cuándo hacer descansos",
       "version": "Versión ",
       "latestVersion": "Última versión ",
-      "learnMore": "Para obtener más información sobre las funciones de Stretchly, ver un tutorial, descargar la última versión o contactar con nosotros para obtener ayuda, ",
+      "learnMore": "Para obtener más información sobre las funciones de Breaksmith, ver un tutorial, descargar la última versión o contactar con nosotros para obtener ayuda, ",
       "ourWebsite": "visite nuestro sitio web",
       "dot": ".",
       "developedBy": "Desarrollado por",
@@ -105,10 +105,10 @@
       "checkNewVersion": "Comprobar actualizaciones de la app automáticamente"
     },
     "heart": {
-      "loveStretchly": "¿Te encanta tu Stretchly?",
+      "loveStretchly": "¿Te encanta tu Breaksmith?",
       "desc1": "Está científicamente comprobado que tomar descansos regulares al usar una computadora es importante para su bienestar físico y mental.",
-      "desc2": "Stretchly es gratis. Pero puedes brindar tu apoyo donando y ayudándonos a continuar mejorando Stretchly y lanzando otro software gratuito.",
-      "supportStretchly": "Apoyar a Stretchly"
+      "desc2": "Breaksmith es gratis. Pero puedes brindar tu apoyo donando y ayudándonos a continuar mejorando Breaksmith y lanzando otro software gratuito.",
+      "supportStretchly": "Apoyar a Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "currentTimeInBreaks": "Hora actual",
     "showCurrentTimeInBreaks": "Mostrar la hora local actual en la ventana de descanso",
     "showTrayIcon": "Mostrar icono en la bandeja del sistema",
-    "toShowTrayIcon": "Mostrar el icono de Stretchly en la bandeja del sistema"
+    "toShowTrayIcon": "Mostrar el icono de Breaksmith en la bandeja del sistema"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -197,7 +197,7 @@
     "newVersionAvailable": "¡Nueva versión disponible!"
   },
   "welcome": {
-    "title": "Bienvenido a Stretchly",
+    "title": "Bienvenido a Breaksmith",
     "breakTimeReminderApp": "Aplicación para notificar cuándo hacer descansos",
     "viewTutorial": "Ver tutorial",
     "openPreferences": "Abrir configuración",

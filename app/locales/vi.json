@@ -11,13 +11,13 @@
     "continue": "Tiếp tục",
     "advancedPreferences": "Tuỳ chọn nâng cao",
     "syncPreferences": "Đồng bộ tuỳ chọn",
-    "toolTipHeader": "Stretchly - Ứng dụng nhắc giờ giải lao",
+    "toolTipHeader": "Breaksmith - Ứng dụng nhắc giờ giải lao",
     "miniBreakIn": "Khoảng giải lao NGẮN sẽ bắt đầu sau $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Khoảng giải lao DÀI sẽ bắt đầu sau $t(utils.seconds, {'count': {{seconds}} })",
     "downloadLatestVersion": "Tải phiên bản mới nhất",
     "skipToTheNext": "Chuyển khoảng giải lao tiếp theo",
     "pause": "Tạm dừng giải lao",
-    "quitStretchly": "Thoát Stretchly",
+    "quitStretchly": "Thoát Breaksmith",
     "cancel": "Huỷ",
     "warning": "Thao tác này sẽ khôi phục cài đặt mặc định của ứng dụng và tất cả cài đặt của bạn sẽ bị mất.",
     "preferences": "Tuỳ chọn"
@@ -30,13 +30,13 @@
   "preferences": {
     "nav": {
       "schedule": "Kế hoạch",
-      "heart": "Thích Stretchly",
+      "heart": "Thích Breaksmith",
       "settings": "Cài đặt",
       "theme": "Chủ đề",
-      "about": "Về Stretchly"
+      "about": "Về Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Tự động chạy Stretchly khi khởi động máy tính",
+      "openAtLogin": "Tự động chạy Breaksmith khi khởi động máy tính",
       "showBreaksIn": "Màn hình Giải lao sẽ xuất hiện dưới dạng:",
       "fullscreen": "Toàn màn hình",
       "showIdeas": "Hiển thị những gợi ý vận động trong lúc giải lao",
@@ -92,16 +92,16 @@
       "latestVersion": "Phiên bản mới nhất ",
       "dot": ".",
       "checkNewVersion": "Tự động kiểm tra phiên bản cập nhật của ứng dụng",
-      "learnMore": "Để tìm hiểu thêm về các tính năng của Stretchly, hãy xem hướng dẫn, tải xuống phiên bản mới nhất hoặc liên hệ với chúng tôi để được hỗ trợ, ",
+      "learnMore": "Để tìm hiểu thêm về các tính năng của Breaksmith, hãy xem hướng dẫn, tải xuống phiên bản mới nhất hoặc liên hệ với chúng tôi để được hỗ trợ, ",
       "janH": "Jan Hovancik cute",
       "designedBy": "Biểu tượng và Giao diện người dùng thiết kế bởi Colin Shanley"
     },
-    "title": "Tuỳ chọn Stretchly",
+    "title": "Tuỳ chọn Breaksmith",
     "heart": {
-      "loveStretchly": "Bạn có thích Stretchly?",
+      "loveStretchly": "Bạn có thích Breaksmith?",
       "desc1": "Nghỉ giải lao thường xuyên khi sử dụng máy tính đã được khoa học chứng minh là rất quan trọng đối với sức khỏe thể chất và tinh thần của bạn.",
-      "desc2": "Stretchly hoàn toàn miễn phí. Nhưng bạn có thể hỗ trợ bằng cách quyên góp và giúp chúng tôi tiếp tục cải thiện Stretchly và phát hành phần mềm miễn phí khác.",
-      "supportStretchly": "Ủng hộ Stretchly"
+      "desc2": "Breaksmith hoàn toàn miễn phí. Nhưng bạn có thể hỗ trợ bằng cách quyên góp và giúp chúng tôi tiếp tục cải thiện Breaksmith và phát hành phần mềm miễn phí khác.",
+      "supportStretchly": "Ủng hộ Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -159,12 +159,12 @@
     "primary": "Màn hình chính",
     "cursor": "Theo dõi con trỏ",
     "showTrayIcon": "Hiển thị biểu tượng thanh thực đơn",
-    "toShowTrayIcon": "Hiển thị biểu tượng Stretchly trên thanh thực đơn",
+    "toShowTrayIcon": "Hiển thị biểu tượng Breaksmith trên thanh thực đơn",
     "currentTimeInBreaks": "Thời điểm hiện tại",
     "showCurrentTimeInBreaks": "Hiển thị giờ địa phương hiện tại trong cửa sổ Giải lao"
   },
   "welcome": {
-    "title": "Chào mừng đến với Stretchly",
+    "title": "Chào mừng đến với Breaksmith",
     "getStarted": "Bắt đầu",
     "breakTimeReminderApp": "Ứng dụng nhắc giờ giải lao",
     "viewTutorial": "Xem Hướng dẫn sử dụng",
@@ -381,7 +381,7 @@
       "text": "Bằng chứng cho thấy một lượng nhỏ tập thể dục thường xuyên có thể mang lại những lợi ích sức khỏe đáng kể, bao gồm giảm nhanh căng thẳng."
     },
     "aas": {
-      "text": "Bạn đã tìm thấy thói quen vận động theo Stretchly của mình chưa? Đừng quên lặp lại nó nhiều lần để chống lại tác động không tốt của việc ngồi lâu.",
+      "text": "Bạn đã tìm thấy thói quen vận động theo Breaksmith của mình chưa? Đừng quên lặp lại nó nhiều lần để chống lại tác động không tốt của việc ngồi lâu.",
       "title": "Lặp lại"
     },
     "aat": {

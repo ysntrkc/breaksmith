@@ -1,13 +1,11 @@
 [Unit]
-Description="Start Stretchly"
+Description="Start Breaksmith"
 After=default.target
 
 [Service]
 Type=simple
 ExecStartPre=/bin/sleep 1
-ExecStart=/usr/bin/stretchly
-# Flatpak
-# ExecStart=flatpak run net.hovancik.Stretchly
+ExecStart=/usr/bin/breaksmith
 Restart=on-failure
 RestartSec=10
 KillMode=process

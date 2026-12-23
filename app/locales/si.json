@@ -2,8 +2,8 @@
   "main": {
     "longBreakIn": "දිගු විවේක $t(utils.seconds, {'count': {{seconds}} }) හිදී",
     "miniBreakIn": "කෙටි විවේක $t(utils.seconds, {'count': {{seconds}} }) හිදී",
-    "toolTipHeader": "Stretchly - විවේක වේලාව මතක් කිරීමේ යෙදුම",
-    "quitStretchly": "Stretchly වසා දමන්න",
+    "toolTipHeader": "Breaksmith - විවේක වේලාව මතක් කිරීමේ යෙදුම",
+    "quitStretchly": "Breaksmith වසා දමන්න",
     "resetBreaks": "විවේක යළි පිහිටුවන්න",
     "indefinitely": "දිගටම",
     "untilMorning": "උදෑසන දක්වා",
@@ -28,16 +28,16 @@
     "title": "විවේකයක් ගන්න වෙලාව!"
   },
   "preferences": {
-    "title": "Stretchly මනාපයන්",
+    "title": "Breaksmith මනාපයන්",
     "nav": {
       "settings": "සැකසුම්",
       "schedule": "කාලසටහන",
-      "heart": "Stretchlyට ආදරය පෙන්වන්න",
+      "heart": "Breaksmithට ආදරය පෙන්වන්න",
       "theme": "තේමාව",
       "about": "ගැන"
     },
     "settings": {
-      "openAtLogin": "පිවිසීමේදී ස්වයංක්රීයව Stretchly ආරම්භ කරන්න",
+      "openAtLogin": "පිවිසීමේදී ස්වයංක්රීයව Breaksmith ආරම්භ කරන්න",
       "showBreaksIn": "විවේක පෙන්වන්න:",
       "fullscreen": "සම්පූර්ණ තිරය",
       "showIdeas": "විවේක කාලය තුළ ව්යායාම ඉඟි පෙන්වන්න",
@@ -58,7 +58,7 @@
       "showNotificationBeforeMiniBreak": "කුඩා විවේකය ආරම්භ වීමට පෙර දැනුම්දීම පෙන්වන්න"
     },
     "heart": {
-      "supportStretchly": "Stretchly වෙත සහාය වන්න"
+      "supportStretchly": "Breaksmith වෙත සහාය වන්න"
     }
   }
 }

@@ -73,17 +73,17 @@
     "screen": "Vis pauser på enkeltskjerm:",
     "currentTimeInBreaks": "Nåværende tid",
     "showCurrentTimeInBreaks": "Vis nåværende lokal tid i pausevindu",
-    "toShowTrayIcon": "Vis ikon for Stretchly i menylinjen"
+    "toShowTrayIcon": "Vis ikon for Breaksmith i menylinjen"
   },
   "preferences": {
     "heart": {
-      "desc2": "Stretchly er gratis. Men du kan støtte oss ved å gi penger og hjelpe oss å forbedre Stretchly og å gi ut annen fri programvare.",
+      "desc2": "Breaksmith er gratis. Men du kan støtte oss ved å gi penger og hjelpe oss å forbedre Breaksmith og å gi ut annen fri programvare.",
       "desc1": "Det er vitenskapelig bevist at det er sunt for kropp og sjel å ta regelmessige pauser fra datamaskinen.",
-      "supportStretchly": "Støtt Stretchly",
-      "loveStretchly": "Elsker du Stretchly?"
+      "supportStretchly": "Støtt Breaksmith",
+      "loveStretchly": "Elsker du Breaksmith?"
     },
     "about": {
-      "learnMore": "For å lære mer om funksjonene i Stretchly, få en gjennomgang, laste ned nyeste versjon eller kontakte oss for brukerstøtte, ",
+      "learnMore": "For å lære mer om funksjonene i Breaksmith, få en gjennomgang, laste ned nyeste versjon eller kontakte oss for brukerstøtte, ",
       "version": "Versjon ",
       "tagline": "Pausepåminnelsesprogrammet",
       "designedBy": "Ikon- og grensesnittsdesign av Colin Shanley",
@@ -147,16 +147,16 @@
       "fullscreen": "Fullskjerm",
       "window": "Vindu",
       "showBreaksIn": "Viser pauser i:",
-      "openAtLogin": "Start Stretchly automatisk ved innlogging"
+      "openAtLogin": "Start Breaksmith automatisk ved innlogging"
     },
     "nav": {
-      "heart": "Elsker Stretchly",
+      "heart": "Elsker Breaksmith",
       "about": "Om",
       "theme": "Drakt",
       "schedule": "Timeplan",
       "settings": "Innstillinger"
     },
-    "title": "Stretchly-innstillinger"
+    "title": "Breaksmith-innstillinger"
   },
   "statusMessages": {
     "afterMiniBreak_one": "etter {{count}} minipause",
@@ -174,7 +174,7 @@
     "openPreferences": "Åpne innstillinger",
     "viewTutorial": "Vis veiledning",
     "breakTimeReminderApp": "Pausepåminnelsesprogrammet",
-    "title": "Velkommen til Stretchly"
+    "title": "Velkommen til Breaksmith"
   },
   "process": {
     "newVersionAvailable": "Ny versjon tilgjengelig!"
@@ -193,7 +193,7 @@
     "continue": "Fortsett",
     "warning": "Dette vil gjenopprette programforvalgene og alle dine innstillinger vil gå tapt.",
     "restoreDefaults": "Tilbakestill forvalg",
-    "quitStretchly": "Avslutt Stretchly",
+    "quitStretchly": "Avslutt Breaksmith",
     "resetBreaks": "Tilbakestill pauser",
     "indefinitely": "På ubestemt tid",
     "untilMorning": "Til i morgen tidlig",
@@ -206,7 +206,7 @@
     "resumingBreaks": "Gjenopptar pauser",
     "longBreakIn": "Lang pause om $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Minipause om $t(utils.seconds, {'count': {{seconds}} })",
-    "toolTipHeader": "Stretchly - Pausepåminnelsesprogrammet"
+    "toolTipHeader": "Breaksmith - Pausepåminnelsesprogrammet"
   },
   "miniBreakIdeas": {
     "aao": {

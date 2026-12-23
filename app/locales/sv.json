@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly – appen för pauspåminnelser",
+    "toolTipHeader": "Breaksmith – appen för pauspåminnelser",
     "miniBreakIn": "Kort paus om $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lång paus om $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Återupptar pauser",
@@ -13,7 +13,7 @@
     "untilMorning": "Till morgonen",
     "indefinitely": "Tills vidare",
     "resetBreaks": "Återställ pauser",
-    "quitStretchly": "Avsluta Stretchly",
+    "quitStretchly": "Avsluta Breaksmith",
     "restoreDefaults": "Återställ till standardvärden",
     "warning": "Detta återställer appens standardvärden. Alla dina inställningar går förlorade.",
     "continue": "Fortsätt",
@@ -29,16 +29,16 @@
     "finish": "Avsluta pausen"
   },
   "preferences": {
-    "title": "Stretchly-inställningar",
+    "title": "Breaksmith-inställningar",
     "nav": {
       "settings": "Inställningar",
       "schedule": "Schema",
       "theme": "Tema",
       "about": "Om",
-      "heart": "Älska Stretchly"
+      "heart": "Älska Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Starta Stretchly automatiskt när du loggar in",
+      "openAtLogin": "Starta Breaksmith automatiskt när du loggar in",
       "showBreaksIn": "Visa pauser i:",
       "window": "Fönster",
       "fullscreen": "Helskärm",
@@ -96,7 +96,7 @@
       "tagline": "Appen för pauspåminnelser",
       "version": "Version ",
       "latestVersion": "Senaste version ",
-      "learnMore": "Du kan läsa om Stretchlys funktioner, se en handledning, hämta den senaste versionen eller få support genom att ",
+      "learnMore": "Du kan läsa om Breaksmiths funktioner, se en handledning, hämta den senaste versionen eller få support genom att ",
       "ourWebsite": "besöka vår webbplats",
       "dot": ".",
       "developedBy": "Utvecklad av",
@@ -105,10 +105,10 @@
       "checkNewVersion": "Sök automatiskt efter nya versioner"
     },
     "heart": {
-      "loveStretchly": "Gillar du Stretchly?",
+      "loveStretchly": "Gillar du Breaksmith?",
       "desc1": "Regelbundna pauser vid datorarbete är viktiga för både det fysiska och psykiska välbefinnandet.",
-      "desc2": "Stretchly är gratis. Du kan stödja utvecklingen genom att donera och hjälpa oss att fortsätta förbättra Stretchly och utveckla annan fri programvara.",
-      "supportStretchly": "Stöd Stretchly"
+      "desc2": "Breaksmith är gratis. Du kan stödja utvecklingen genom att donera och hjälpa oss att fortsätta förbättra Breaksmith och utveckla annan fri programvara.",
+      "supportStretchly": "Stöd Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "showCurrentTimeInBreaks": "Visa aktuell lokal tid i pausfönster",
     "showBreaksAsRegularWindowsInfo": "När detta är aktiverat kan pausfönstren få fokus, de ligger inte längre alltid överst och visas även i aktivitetsfältet.",
     "showTrayIcon": "Visa ikonen i systemfältet eller menyraden",
-    "toShowTrayIcon": "Visa Stretchly-ikonen i systemfältet eller menyraden",
+    "toShowTrayIcon": "Visa Breaksmith-ikonen i systemfältet eller menyraden",
     "useKioskModeTitle": "Kioskläge:",
     "useKioskModeInfo": "macOS endast. När funktionen är aktiverad öppnas helskärmslägen i ett eget utrymme (Utrymme) med systemets animering. När den är inaktiverad täcker de skärmen i det aktuella utrymmet, utan animering.",
     "useKioskMode": "Använd kioskläge för pauser i helskärmsläge"
@@ -194,7 +194,7 @@
     "newVersionAvailable": "Ny version är tillgänglig!"
   },
   "welcome": {
-    "title": "Välkommen till Stretchly",
+    "title": "Välkommen till Breaksmith",
     "breakTimeReminderApp": "Appen för pauspåminnelser",
     "viewTutorial": "Visa handledning",
     "openPreferences": "Öppna inställningar",
@@ -392,7 +392,7 @@
     },
     "aas": {
       "title": "Upprepa",
-      "text": "Har du hittat en Stretchly-rutin som passar dig? Upprepa den gärna flera gånger för att bättre motverka effekterna av långvarigt sittande."
+      "text": "Har du hittat en Breaksmith-rutin som passar dig? Upprepa den gärna flera gånger för att bättre motverka effekterna av långvarigt sittande."
     },
     "aat": {
       "title": "Handleder och underarmar",

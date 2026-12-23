@@ -54,11 +54,11 @@ class FlatpakPortalManager {
 
     try {
       const background = this.portal.getInterface('org.freedesktop.portal.Background')
-      const handleToken = `stretchly_autostart_${Date.now()}_${Math.random().toString(36).substring(7)}`
+      const handleToken = `breaksmith_autostart_${Date.now()}_${Math.random().toString(36).substring(7)}`
 
       const options = {
         handle_token: new Variant('s', handleToken),
-        reason: new Variant('s', 'Stretchly needs to run in the background to remind you to take breaks'),
+        reason: new Variant('s', 'Breaksmith needs to run in the background to remind you to take breaks'),
         autostart: new Variant('b', enabled),
         'dbus-activatable': new Variant('b', false)
       }

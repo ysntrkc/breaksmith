@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - застосунок для нагадування про перерви",
+    "toolTipHeader": "Breaksmith - застосунок для нагадування про перерви",
     "miniBreakIn": "Маленька перерва за $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Довга перерва за $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Роботу відновлено",
@@ -11,7 +11,7 @@
     "untilMorning": "до ранку",
     "indefinitely": "на невизначений термін",
     "resetBreaks": "Скинути перерви",
-    "quitStretchly": "Вихід з Stretchly",
+    "quitStretchly": "Вихід з Breaksmith",
     "preferences": "Параметри",
     "restoreDefaults": "Скинути налаштування",
     "syncPreferences": "Синхронізація налаштувань",
@@ -60,7 +60,7 @@
       "developedBy": "Розробник",
       "dot": ".",
       "ourWebsite": "відвідайте наш веб-сайт",
-      "learnMore": "Щоб дізнатися більше про функції Stretchly, переглянути документацію, завантажити свіжу версію або звернутися за підтримкою, ",
+      "learnMore": "Щоб дізнатися більше про функції Breaksmith, переглянути документацію, завантажити свіжу версію або звернутися за підтримкою, ",
       "latestVersion": "Найновіша версія ",
       "version": "Версія ",
       "checkNewVersion": "Автоматично перевіряти оновлення"
@@ -85,10 +85,10 @@
       "miniBreaks": "Короткі перерви:"
     },
     "heart": {
-      "supportStretchly": "Підтримати Stretchly",
-      "desc2": "Stretchly - безкоштовна програма. Але ви можете підтримати проєкт, що допоможе нам покращити Stretchly та випускати інші безкоштовні програми.",
+      "supportStretchly": "Підтримати Breaksmith",
+      "desc2": "Breaksmith - безкоштовна програма. Але ви можете підтримати проєкт, що допоможе нам покращити Breaksmith та випускати інші безкоштовні програми.",
       "desc1": "Науково доведено, що регулярні перерви при використанні комп'ютера важливі для вашого фізичного та психічного здоров'я.",
-      "loveStretchly": "Сподобався Stretchly?"
+      "loveStretchly": "Сподобався Breaksmith?"
     },
     "settings": {
       "restoreDefaults": "Скинути налаштування",
@@ -100,16 +100,16 @@
       "fullscreen": "На повний екран",
       "window": "Вікні",
       "showBreaksIn": "Показувати перерви у:",
-      "openAtLogin": "Запускати Stretchly при вході в систему"
+      "openAtLogin": "Запускати Breaksmith при вході в систему"
     },
     "nav": {
-      "heart": "Підтримати Stretchly",
+      "heart": "Підтримати Breaksmith",
       "about": "Про програму",
       "theme": "Тема",
       "schedule": "Розклад",
       "settings": "Налаштування"
     },
-    "title": "Налаштування Stretchly"
+    "title": "Налаштування Breaksmith"
   },
   "process": {
     "newVersionAvailable": "Доступна нова версія!"
@@ -119,7 +119,7 @@
     "getStarted": "Почати",
     "openPreferences": "Відкрити налаштування",
     "viewTutorial": "Переглянути інструкцію",
-    "title": "Вітаємо в Stretchly"
+    "title": "Вітаємо в Breaksmith"
   },
   "advancedPreferences": {
     "0": "Перший монітор",
@@ -178,7 +178,7 @@
     "currentTimeInBreaks": "Поточний час",
     "showCurrentTimeInBreaks": "Показати поточний місцевий час у вікні перерви",
     "showTrayIcon": "Показати значок у треї",
-    "toShowTrayIcon": "Показати значок Stretchly в треї"
+    "toShowTrayIcon": "Показати значок Breaksmith в треї"
   },
   "statusMessages": {
     "resuming": "Продовжуємо",

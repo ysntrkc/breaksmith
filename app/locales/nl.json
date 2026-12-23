@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Pauze herinnering app",
+    "toolTipHeader": "Breaksmith - Pauze herinnering app",
     "miniBreakIn": "Mini pauze in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lange pauze in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Pauzes hervatten",
@@ -13,7 +13,7 @@
     "untilMorning": "voor morgen",
     "indefinitely": "voor onbepaalde tijd",
     "resetBreaks": "Reset pauzes",
-    "quitStretchly": "Stop Stretchly",
+    "quitStretchly": "Stop Breaksmith",
     "warning": "Dit zal de standaardinstellingen herstellen en al je wijzigingen gaan verloren.",
     "continue": "Doorgaan",
     "cancel": "Annuleer",
@@ -28,16 +28,16 @@
     "title": "Tijd voor een pauze!"
   },
   "preferences": {
-    "title": "Stretchly Instellingen",
+    "title": "Breaksmith Instellingen",
     "nav": {
       "settings": "Instellingen",
       "schedule": "Schema",
       "theme": "Thema",
       "about": "Over",
-      "heart": "Waardeer Stretchly"
+      "heart": "Waardeer Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Start Stretchly automatisch tijdens het inloggen",
+      "openAtLogin": "Start Breaksmith automatisch tijdens het inloggen",
       "showBreaksIn": "Toon pauzes in:",
       "window": "Venster",
       "fullscreen": "Volledig Scherm",
@@ -90,7 +90,7 @@
       "tagline": "Pauze herinnering app",
       "version": "Versie ",
       "latestVersion": "Laatste versie ",
-      "learnMore": "Om meer te leren over de mogelijkheden van Stretchly, een tutorial te bekijken, de nieuwste versie te downloaden of om contact met ons op te nemen, ",
+      "learnMore": "Om meer te leren over de mogelijkheden van Breaksmith, een tutorial te bekijken, de nieuwste versie te downloaden of om contact met ons op te nemen, ",
       "ourWebsite": "bezoek onze website",
       "dot": ".",
       "developedBy": "Ontwikkeld door",
@@ -99,10 +99,10 @@
       "checkNewVersion": "Controleer automatisch voor updates"
     },
     "heart": {
-      "loveStretchly": "Hou je van Stretchly?",
+      "loveStretchly": "Hou je van Breaksmith?",
       "desc1": "Het is wetenschappelijk bewezen dat regelmatig pauzes nemen tijdens het gebruik van een computer belangrijk is voor je fysieke en mentale welzijn.",
-      "desc2": "Stretchly is gratis. Maar je kan ons ondersteunen door te doneren en ons daarmee te helpen om Stretchly te verbeteren en andere gratis software uit te brengen.",
-      "supportStretchly": "Steun Stretchly"
+      "desc2": "Breaksmith is gratis. Maar je kan ons ondersteunen door te doneren en ons daarmee te helpen om Breaksmith te verbeteren en andere gratis software uit te brengen.",
+      "supportStretchly": "Steun Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -162,7 +162,7 @@
     "currentTimeInBreaks": "Huidige tijd",
     "showCurrentTimeInBreaks": "Toon huidige tijd in pauze scherm",
     "showTrayIcon": "Laat een icoon in het menu zien",
-    "toShowTrayIcon": "Laat het Stretchly icoon in de menubar zien"
+    "toShowTrayIcon": "Laat het Breaksmith icoon in de menubar zien"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -184,7 +184,7 @@
     "newVersionAvailable": "Nieuwe versie beschikbaar!"
   },
   "welcome": {
-    "title": "Welkom bij Stretchly",
+    "title": "Welkom bij Breaksmith",
     "breakTimeReminderApp": "Pauze herinnering app",
     "viewTutorial": "Bekijk Tutorial",
     "openPreferences": "Open Instellingen",

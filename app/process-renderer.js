@@ -18,7 +18,7 @@ window.onload = async (e) => {
       await window.runtime.platform(),
       await window.runtime.getSystemVersion()
     )
-      ? 'Stretchly'
+      ? 'Breaksmith'
       : ''
     const notification = new Notification(title, {
       body: text,
@@ -55,12 +55,12 @@ window.onload = async (e) => {
   })
 
   async function notifyNewVersion (silent) {
-    const title = await window.utils.shouldShowNotificationTitle(await window.runtime.platform(), await window.runtime.getSystemVersion()) ? 'Stretchly' : ''
+    const title = await window.utils.shouldShowNotificationTitle(await window.runtime.platform(), await window.runtime.getSystemVersion()) ? 'Breaksmith' : ''
     const notification = new Notification(title, {
       body: await window.i18next.t('process.newVersionAvailable'),
       silent,
       icon: '../build/icon.ico'
     })
-    notification.onclick = () => window.electronApi.openExternal('https://hovancik.net/stretchly/downloads')
+    notification.onclick = () => window.electronApi.openExternal('https://github.com/ysntrkc/breaksmith/releases/latest')
   }
 }

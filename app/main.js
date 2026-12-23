@@ -32,10 +32,10 @@ import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
+import { findStretchlyConfig, importStretchlyConfig } from './utils/stretchlyImport.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
-const syncPreferencesUrl = new URL('https://my.stretchly.net/app/v2')
 
 let handlingUncaughtException = false
 process.on('uncaughtException', (err, _) => {
@@ -46,14 +46,14 @@ process.on('uncaughtException', (err, _) => {
   handlingUncaughtException = true
   const dialogOpts = {
     type: 'error',
-    title: 'Stretchly',
-    message: 'An error occurred while running Stretchly and it will now quit. To report the issue, click Report.',
+    title: 'Breaksmith',
+    message: 'An error occurred while running Breaksmith and it will now quit. To report the issue, click Report.',
     buttons: ['Report', 'OK']
   }
   dialog.showMessageBox(dialogOpts).then(async (returnValue) => {
     if (returnValue.response === 0) {
       try {
-        await shell.openExternal('https://github.com/hovancik/stretchly/issues')
+        await shell.openExternal('https://github.com/ysntrkc/breaksmith/issues')
       } catch (error) {
         log.error(error)
       }
@@ -85,7 +85,6 @@ let longBreakWins = null
 let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
-let syncPreferencesWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
@@ -104,12 +103,18 @@ if (insideWindowsPortable()) {
   app.setPath('userData', portableDataPath)
 }
 
+// Log lines keep the 'Stretchly:' prefix in code so upstream changes merge cleanly.
+log.hooks.push(message => {
+  message.data = message.data.map(item =>
+    typeof item === 'string' ? item.replace(/^Stretchly( 2)?:/, 'Breaksmith$1:') : item)
+  return message
+})
 log.initialize({ preload: true })
 
-// Match the appId the installer stamps onto the shortcut so notifications show Stretchly.
+// Match the appId the installer stamps onto the shortcut so notifications show Breaksmith.
 // Skip the Store build (OS-assigned AUMID) and unpackaged dev runs.
 if (process.platform === 'win32' && !insideWindowsStore() && app.isPackaged) {
-  app.setAppUserModelId('net.hovancik.stretchly')
+  app.setAppUserModelId('io.github.ysntrkc.breaksmith')
 }
 
 const global = {
@@ -285,7 +290,7 @@ async function initialize (isAppStart = true) {
     settings = new Store({
       defaults: defaultSettings,
       beforeEachMigration: (store, context) => {
-        log.info(`Stretchly: migrating preferences from Stretchly v${context.fromVersion} to v${context.toVersion}`)
+        log.info(`Stretchly: migrating preferences from v${context.fromVersion} to v${context.toVersion}`)
       },
       migrations: {
         '1.13.0': store => {
@@ -548,6 +553,11 @@ async function initialize (isAppStart = true) {
   }
 
   displayManager = new DisplayManager(settings)
+  if (isAppStart) {
+    for (const event of ['display-added', 'display-removed', 'display-metrics-changed']) {
+      screen.on(event, sendDisplaysToPreferences)
+    }
+  }
 
   if (isAppStart && shouldSuggestX11OnWayland(settings.get('forceX11OnWayland'),
     app.commandLine.getSwitchValue('ozone-platform'))) {
@@ -655,6 +665,19 @@ function startPowerMonitoring () {
   powerMonitor.on('lock-screen', onSuspendOrLock)
   powerMonitor.on('resume', onResumeOrUnlock)
   powerMonitor.on('unlock-screen', onResumeOrUnlock)
+}
+
+function sendDisplaysToPreferences () {
+  if (preferencesWin) {
+    preferencesWin.webContents.send('displays-changed', displayManager.listDisplays())
+  }
+}
+
+function stretchlyConfigPath () {
+  return findStretchlyConfig({
+    appData: app.getPath('appData'),
+    localAppData: process.env.LOCALAPPDATA
+  })
 }
 
 function closeWindows (windowArray) {
@@ -792,38 +815,6 @@ function createAdvancedPreferencesWindow () {
   })
 }
 
-function createSyncPreferencesWindow () {
-  if (syncPreferencesWin) {
-    syncPreferencesWin.show()
-    return
-  }
-
-  syncPreferencesWin = new BrowserWindow({
-    show: false,
-    autoHideMenuBar: true,
-    width: 1000,
-    height: 700,
-    icon: windowIconPath(),
-    x: displayManager.getDisplayX(),
-    y: displayManager.getDisplayY(),
-    backgroundColor: 'whitesmoke',
-    webPreferences: {
-      preload: join(__dirname, './electron-bridge.mjs'),
-      sandbox: false
-    }
-  })
-  syncPreferencesWin.webContents.loadURL(syncPreferencesUrl.href)
-
-  syncPreferencesWin.once('closed', () => {
-    syncPreferencesWin = null
-  })
-
-  syncPreferencesWin.once('ready-to-show', () => {
-    syncPreferencesWin.center()
-    syncPreferencesWin.show()
-  })
-}
-
 function planVersionCheck (seconds = 1) {
   if (settings.get('disableAppUpdateFeatures')) return
   if (updateChecker) {
@@ -955,7 +946,7 @@ function startMiniBreak () {
       focusable: showBreaksAsRegularWindows,
       alwaysOnTop: !showBreaksAsRegularWindows,
       hasShadow: false,
-      title: 'Stretchly',
+      title: 'Breaksmith',
       titleBarStyle: process.platform === 'darwin' ? (showBreaksAsRegularWindows ? 'default' : 'hidden') : undefined,
       titleBarOverlay: process.platform === 'darwin' ? !showBreaksAsRegularWindows : undefined,
       webPreferences: {
@@ -1141,7 +1132,7 @@ function startLongBreak () {
       focusable: showBreaksAsRegularWindows,
       alwaysOnTop: !showBreaksAsRegularWindows,
       hasShadow: false,
-      title: 'Stretchly',
+      title: 'Breaksmith',
       titleBarStyle: process.platform === 'darwin' ? (showBreaksAsRegularWindows ? 'default' : 'hidden') : undefined,
       titleBarOverlay: process.platform === 'darwin' ? !showBreaksAsRegularWindows : undefined,
       webPreferences: {
@@ -1558,7 +1549,7 @@ function getTrayMenuTemplate () {
     trayMenu.push({
       label: i18next.t('main.downloadLatestVersion'),
       click: function () {
-        shell.openExternal('https://hovancik.net/stretchly/downloads')
+        shell.openExternal('https://github.com/ysntrkc/breaksmith/releases/latest')
       }
     }, {
       type: 'separator'
@@ -1668,12 +1659,6 @@ function getTrayMenuTemplate () {
     label: i18next.t('main.advancedPreferences'),
     click: function () {
       createAdvancedPreferencesWindow()
-    }
-  }, {
-    label: i18next.t('main.syncPreferences'),
-    visible: !settings.get('hideSyncPreferences'),
-    click: function () {
-      createSyncPreferencesWindow()
     }
   }, {
     type: 'separator'
@@ -1825,16 +1810,10 @@ ipcMain.handle('show-debug', (event) => {
   const breaknumber = breakPlanner.breakNumber
   const postponesnumber = breakPlanner.postponesNumber
   const doNotDisturb = breakPlanner.dndManager.isOnDnd
-  let settingsFile = settings.path
-  let logsFile = log.transports.file.getFile().path
-  let imagesFolder = join(app.getPath('userData'), 'images')
-  let audioFolder = join(app.getPath('userData'), 'audio')
-  if (insideWindowsStore()) {
-    settingsFile = settingsFile.replace('Roaming', 'Local\\Packages\\33881JanHovancik.stretchly_24fg4m0zq65je\\LocalCache\\Roaming')
-    logsFile = logsFile.replace('Roaming', 'Local\\Packages\\33881JanHovancik.stretchly_24fg4m0zq65je\\LocalCache\\Roaming')
-    imagesFolder = imagesFolder.replace('Roaming', 'Local\\Packages\\33881JanHovancik.stretchly_24fg4m0zq65je\\LocalCache\\Roaming')
-    audioFolder = audioFolder.replace('Roaming', 'Local\\Packages\\33881JanHovancik.stretchly_24fg4m0zq65je\\LocalCache\\Roaming')
-  }
+  const settingsFile = settings.path
+  const logsFile = log.transports.file.getFile().path
+  const imagesFolder = join(app.getPath('userData'), 'images')
+  const audioFolder = join(app.getPath('userData'), 'audio')
   return [
     reference,
     timeleft,
@@ -1856,15 +1835,23 @@ ipcMain.handle('current-settings', (event) => {
   return settings.store
 })
 
-ipcMain.handle('restore-remote-settings', (event, remoteSettings) => {
-  if (event.senderFrame !== syncPreferencesWin?.webContents.mainFrame ||
-      event.senderFrame?.origin !== syncPreferencesUrl.origin) {
-    log.error(`Stretchly: rejected preferences restore from origin ${event.senderFrame?.origin ?? 'unknown'}`)
-    throw new Error('Only the Stretchly Sync page can restore preferences')
+ipcMain.handle('get-displays', () => displayManager.listDisplays())
+
+ipcMain.handle('can-import-stretchly', () => stretchlyConfigPath() !== null)
+
+ipcMain.handle('import-stretchly', () => {
+  try {
+    importStretchlyConfig(stretchlyConfigPath(), app.getPath('userData'))
+  } catch (error) {
+    log.error('Stretchly: could not import Stretchly preferences', error)
+    return false
   }
-  log.info('Stretchly: restoring remote settings')
-  settings.store = remoteSettings
-  return initialize(false)
+  log.info('Stretchly: imported Stretchly preferences, restarting')
+  app.relaunch({
+    execPath: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath,
+    args: process.argv.slice(1)
+  })
+  app.exit(0)
 })
 
 ipcMain.handle('i18next-translate', (event, key, options) => {

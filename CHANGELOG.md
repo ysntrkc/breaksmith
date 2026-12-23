@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - Unreleased
+First Breaksmith version, based on Stretchly 1.23.0. Entries below this one describe Stretchly.
+
+### Added
+- durations are set with - / + buttons and a number box: break interval 5-180 minutes in steps of 5, Mini breaks 5-600 seconds in steps of 5, Long breaks 10-3600 seconds in steps of 10
+- one monitor menu in Preferences: all, primary only, secondary only, or the one with the cursor, plus specific monitors when more than two are connected
+- import of existing Stretchly settings from the Welcome window
+
+### Changed
+- new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
+- update checks look at Breaksmith releases
+- license is AGPL-3.0; the Stretchly parts keep their BSD 2-Clause notice
+
+### Removed
+- Stretchly's Sync Preferences window and Microsoft Store packaging
+
 ## [1.23.0] - 2026-12-24
 ### Added
 - `hideSyncPreferences` preference to hide Sync Preferences from the tray menu

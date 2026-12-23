@@ -182,7 +182,7 @@ class DndManager extends EventEmitter {
         }))
       } catch (e) {
         if (e.code === 'EACCES' || e.code === 'EPERM') {
-          this._logErrorOnce('macos-focus: grant Stretchly Full Disk Access in System Settings > Privacy & Security, then restart Stretchly', e)
+          this._logErrorOnce('macos-focus: grant Breaksmith Full Disk Access in System Settings > Privacy & Security, then restart Breaksmith', e)
         } else {
           this._logErrorOnce('macos-focus', e)
         }

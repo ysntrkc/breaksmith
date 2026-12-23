@@ -10,6 +10,26 @@ class DisplayManager {
     return screen.getAllDisplays().length
   }
 
+  getSecondaryDisplay () {
+    const primaryId = screen.getPrimaryDisplay().id
+    return screen.getAllDisplays().find(display => display.id !== primaryId)
+  }
+
+  getDisplayByKey (key) {
+    return screen.getAllDisplays().find(display => `id:${display.id}` === key)
+  }
+
+  listDisplays () {
+    const primaryId = screen.getPrimaryDisplay().id
+    return screen.getAllDisplays().map(({ id, label, bounds }) => ({
+      key: `id:${id}`,
+      label,
+      width: bounds.width,
+      height: bounds.height,
+      primary: id === primaryId
+    }))
+  }
+
   getTargetDisplay (displayID = -1) {
     let targetScreen
 
@@ -20,6 +40,10 @@ class DisplayManager {
         targetScreen = screen.getPrimaryDisplay()
       } else if (screenSetting === 'cursor') {
         targetScreen = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
+      } else if (screenSetting === 'secondary') {
+        targetScreen = this.getSecondaryDisplay() ?? screen.getPrimaryDisplay()
+      } else if (String(screenSetting).startsWith('id:')) {
+        targetScreen = this.getDisplayByKey(screenSetting) ?? screen.getPrimaryDisplay()
       } else {
         displayID = parseInt(screenSetting)
       }

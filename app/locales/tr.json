@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Mola hatırlatıcı uygulama",
+    "toolTipHeader": "Breaksmith - Mola hatırlatıcı uygulama",
     "resumingBreaks": "Molalara devam ediliyor",
     "downloadLatestVersion": "Son sürümü indir",
     "skipToTheNext": "Bir sonrakine geç",
@@ -9,7 +9,7 @@
     "untilMorning": "Sabaha kadar",
     "indefinitely": "Sonsuza kadar",
     "resetBreaks": "Molaları sıfırla",
-    "quitStretchly": "Stretchly'den çık",
+    "quitStretchly": "Breaksmith'ten çık",
     "preferences": "Tercihler",
     "syncPreferences": "Ayarları Eşzamanla",
     "advancedPreferences": "Gelişmiş tercihler",
@@ -54,40 +54,47 @@
       "developedBy": "Jan Hovancik",
       "dot": ".",
       "ourWebsite": "internet sitemizi ziyaret edin",
-      "learnMore": "Stretchy hakkında daha çok şey öğrenmek istiyorsanız kılavuza göz atabilir, son sürümü indirebilir, veya destek için bizle iletişime geçebilirsiniz, ",
+      "learnMore": "Breaksmith hakkında daha çok şey öğrenmek istiyorsanız kılavuza göz atabilir, son sürümü indirebilir, veya destek için bizle iletişime geçebilirsiniz, ",
       "checkNewVersion": "Uygulama güncellemelerini otomatik olarak kontrol et",
       "version": "Sürüm ",
-      "latestVersion": "Son sürüm "
+      "latestVersion": "Son sürüm ",
+      "license": "Lisans:",
+      "basedOn": "Temel alınan uygulama:",
+      "supportOriginal": "Stretchly geliştiricisini destekle",
+      "uiDesignBy": "Özgün arayüz tasarımı:"
     },
     "settings": {
       "allScreens": "Molaları tüm monitörlerde göster",
       "showIdeas": "Molalarda egzersiz ipuçları göster",
       "fullscreen": "Tam Ekran",
       "window": "Pencere",
-      "showBreaksIn": "Molaları Gör:",
-      "openAtLogin": "Giriş yapıldığında Stretchly'i otomatik başlat",
+      "showBreaksIn": "Mola görünümü:",
+      "openAtLogin": "Giriş yapıldığında Breaksmith'i otomatik başlat",
       "language": "Dili seç:",
       "restoreDefaults": "Varsayılanı geri yükle",
       "monitorDnd": "Rahatsız Etme modundayken de molaları göster",
-      "monitorIdleTime": "Sistemin boşta olduğu zamanı gözlemle (sistem boşta iken molalar durdurulur)."
+      "monitorIdleTime": "Sistemin boşta olduğu zamanı gözlemle (sistem boşta iken molalar durdurulur).",
+      "allMonitors": "Tüm ekranlarda",
+      "secondaryMonitor": "Yalnızca ikincil ekranda",
+      "monitorUnplugged": "bağlı değil"
     },
     "nav": {
-      "heart": "Stretchly'i Seviyor Musun",
+      "heart": "Breaksmith'i Seviyor Musun",
       "about": "Hakkında",
       "theme": "Tema",
-      "schedule": "Zamanla",
+      "schedule": "Zamanlama",
       "settings": "Ayarlar"
     },
-    "title": "Stretchly Ayarları",
+    "title": "Breaksmith Ayarları",
     "schedule": {
-      "miniBreaksInfo": "Mini Molalar, esneme ve rahatlama şansı vermek için düzenli olarak yapılan kısa molalardır.",
-      "enableMiniBreaks": "Mini Molaları Etkinleştir",
-      "miniBreaks": "Küçük Molalar:",
+      "miniBreaksInfo": "Kısa Molalar, esneme ve rahatlama şansı vermek için düzenli olarak yapılan kısa molalardır.",
+      "enableMiniBreaks": "Kısa molaları etkinleştir",
+      "miniBreaks": "Kısa Molalar:",
       "enableLongBreaks": "Uzun molaları etkinleştir",
       "longBreaks": "Uzun Molalar:",
       "every": "Her:",
       "breakFor": "Mola süresi:",
-      "strictMode": "Sınırlı Mod:",
+      "strictMode": "Sıkı Mod:",
       "enablePostponeLong": "Uzun Mola için ertelemeyi etkinleştir",
       "showNotificationBeforeLongBreak": "Uzun Mola başlamadan bildirim göster",
       "enablePostponeMini": "Kısa Mola için ertelemeyi etkinleştir",
@@ -99,21 +106,23 @@
       "longBreaksInfo": "Uzun Molalar, çalışmanızdan daha uzun süre mola vermenizi sağlayan ve daha uzun aralıklarla daha uzun süren molalardır."
     },
     "heart": {
-      "supportStretchly": "Stretchly'yi destekle",
-      "desc2": "Stretchly ücretsiz. Ama Stretchly'i geliştirmeye devam etmemiz veya diğer özgür yazılımları geliştirmemize katkı sağlamak için bize bağış yapabilirsiniz.",
+      "supportStretchly": "Breaksmith'i destekle",
+      "desc2": "Breaksmith ücretsiz. Ama Breaksmith'i geliştirmeye devam etmemiz veya diğer özgür yazılımları geliştirmemize katkı sağlamak için bize bağış yapabilirsiniz.",
       "desc1": "Bilgisayar kullanırken düzenli mola vermenin fiziksel ve zihinsel iyiliğiniz için yararlı olduğu bilimsel olarak kanıtlanmıştır.",
-      "loveStretchly": "Strechly'i seviyor musunuz?"
+      "loveStretchly": "Breaksmith'i seviyor musunuz?"
     }
   },
   "process": {
     "newVersionAvailable": "Yeni sürüm çıktı!"
   },
   "welcome": {
-    "title": "Stretchly'ye hoş geldiniz",
+    "title": "Breaksmith'e hoş geldiniz",
     "breakTimeReminderApp": "Mola hatırlatıcı uygulama",
     "viewTutorial": "Kılavuzu Aç",
     "openPreferences": "Seçenekleri aç",
-    "getStarted": "Başla"
+    "getStarted": "Başla",
+    "importStretchly": "Stretchly ayarlarını aktar",
+    "importFailed": "Stretchly ayarları aktarılamadı."
   },
   "advancedPreferences": {
     "0": "Birinci gözlem",
@@ -126,9 +135,9 @@
     "miniBreaks": "Kısa Molalar:",
     "beforeMiniBreak": "Kısa Mola:",
     "screenInfo": "'Molaları bütün ekranlarda göster' ayarı devre dışıyken, molaları göstermek istediğiniz ekranı seçebilirsiniz.",
-    "showOnMonitor": "Molaları burada göster",
-    "primary": "Birincil ekran",
-    "cursor": "İmleci takip et",
+    "showOnMonitor": "Molaların gösterileceği yer:",
+    "primary": "Yalnızca ana ekranda",
+    "cursor": "İmlecin olduğu ekranda",
     "screen": "Molaları Gözlemle:",
     "showBreaksAsRegularWindows": "Molaları sıradan pencere olarak göster",
     "showBreaksAsRegularWindowsInfo": "Etkinleştirildiğinde Mola pencereleri odaklanabilir olacak, öteki pencerelerin üstünde durmayacak, ve görev çubuğunda da gözükecekler.",
@@ -172,7 +181,7 @@
     "currentTimeInBreaks": "Geçerli saat",
     "showCurrentTimeInBreaks": "Mola penceresinde geçerli yerel saati göster",
     "showTrayIcon": "Menü çubuğu simgesini göster",
-    "toShowTrayIcon": "Menü çubuğunda Stretchly simgesini göster"
+    "toShowTrayIcon": "Menü çubuğunda Breaksmith simgesini göster"
   },
   "utils": {
     "none_one": "{{count}}",

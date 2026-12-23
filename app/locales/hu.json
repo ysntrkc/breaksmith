@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - A szünet emlékeztető alkalmazás",
+    "toolTipHeader": "Breaksmith - A szünet emlékeztető alkalmazás",
     "miniBreakIn": "Rövid szünet $t(utils.seconds, {'count': {{seconds}} }) múlva",
     "longBreakIn": "Hosszú szünet $t(utils.seconds, {'count': {{seconds}} }) múlva",
     "resumingBreaks": "Szünetek folytatása",
@@ -13,7 +13,7 @@
     "untilMorning": "Reggelig",
     "indefinitely": "Határozatlan ideig",
     "resetBreaks": "Szünetek visszaállítása",
-    "quitStretchly": "Stretchly bezárása",
+    "quitStretchly": "Breaksmith bezárása",
     "restoreDefaults": "Alapértelmezések visszaállítása",
     "warning": "Az alkalmazás alapértelmezett beállításai visszaállnak és az összes jelenlegi beállítás elvész.",
     "continue": "Folytatás",
@@ -29,16 +29,16 @@
     "finish": "Szünet befejezése"
   },
   "preferences": {
-    "title": "Stretchly Beállítások",
+    "title": "Breaksmith Beállítások",
     "nav": {
       "settings": "Beállítások",
       "schedule": "Időzítés",
       "theme": "Téma",
       "about": "Névjegy",
-      "heart": "Stretchly támogatása"
+      "heart": "Breaksmith támogatása"
     },
     "settings": {
-      "openAtLogin": "Stretchly automatikus indítása bejelentkezés után",
+      "openAtLogin": "Breaksmith automatikus indítása bejelentkezés után",
       "showBreaksIn": "Szünetek megjelenítése:",
       "window": "Ablakban",
       "fullscreen": "Teljes képernyőn",
@@ -96,7 +96,7 @@
       "tagline": "A szünet emlékeztető alkalmazás",
       "version": "Verzió: ",
       "latestVersion": "Legfrissebb verzió: ",
-      "learnMore": "Ahhoz, hogy többet tudj meg a Stretchly funkciókról, útmutatókat nézz meg, letöltsd a legfrissebb verziót vagy, hogy írj az ügyfélszolgálatunknak, ",
+      "learnMore": "Ahhoz, hogy többet tudj meg a Breaksmith funkciókról, útmutatókat nézz meg, letöltsd a legfrissebb verziót vagy, hogy írj az ügyfélszolgálatunknak, ",
       "ourWebsite": "látogasd meg a weboldalunkat",
       "dot": ".",
       "developedBy": "Fejlesztette",
@@ -105,10 +105,10 @@
       "checkNewVersion": "Frissítés automatikus engedélyezése"
     },
     "heart": {
-      "loveStretchly": "Szereted a Stretchlyt?",
+      "loveStretchly": "Szereted a Breaksmitht?",
       "desc1": "A számítógép használat közben tartott rendszeres szünetek tudományosan bizonyítottan fontosak a testi és szellemi jólét fenntartásához.",
-      "desc2": "A Stretchly alkalmazás ingyenes, de támogathatsz minket, hogy továbbra is fejleszteni tudjuk a Stretchlyt és egyéb ingyenes szoftvereinket.",
-      "supportStretchly": "A Stretchly támogatása"
+      "desc2": "A Breaksmith alkalmazás ingyenes, de támogathatsz minket, hogy továbbra is fejleszteni tudjuk a Breaksmitht és egyéb ingyenes szoftvereinket.",
+      "supportStretchly": "A Breaksmith támogatása"
     }
   },
   "advancedPreferences": {
@@ -154,7 +154,7 @@
     "3": "Negyedik monitor",
     "showBreaksAsRegularWindowsTitle": "Ablak üzemmód:",
     "showTrayIcon": "Tálca ikon megjelenítése",
-    "toShowTrayIcon": "Mutassa a Stretchly ikont a tálcán",
+    "toShowTrayIcon": "Mutassa a Breaksmith ikont a tálcán",
     "showCurrentTimeInBreaks": "Mutassa a jelenlegi időt a szünet ablakban",
     "screen": "Monitor a szünetekhez:",
     "screenInfo": "Ha a szünetek megjelenítése az összes monitoron nincs engedélyezve, kiválaszthatod, hogy melyik monitoron szeretnéd a szüneteket megjeleníteni.",
@@ -191,7 +191,7 @@
     "newVersionAvailable": "Új verzió érhető el!"
   },
   "welcome": {
-    "title": "Üdvözöl a Stretchly",
+    "title": "Üdvözöl a Breaksmith",
     "breakTimeReminderApp": "A szünet emlékeztető alkalmazás",
     "viewTutorial": "Útmutató megnyitása",
     "openPreferences": "Beállítások megnyitása",
@@ -458,7 +458,7 @@
     },
     "aas": {
       "title": "Ismétlés",
-      "text": "Megtaláltad már a Stretchly rutinod? Ne felejtsd el ismételni több alkalommal is, hogy a hosszantartó ülés káros hatásait megelőzd."
+      "text": "Megtaláltad már a Breaksmith rutinod? Ne felejtsd el ismételni több alkalommal is, hogy a hosszantartó ülés káros hatásait megelőzd."
     },
     "aaa": {
       "title": "Nem vagy egyedül",

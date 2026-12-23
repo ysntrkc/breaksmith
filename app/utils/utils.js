@@ -11,6 +11,14 @@ function formatTimeRemaining (milliseconds, locale, i18next, humanizeDuration) {
   })
 }
 
+function formatDuration (milliseconds, locale, humanizeDuration) {
+  if (locale === 'pt-BR') {
+    locale = 'pt'
+  }
+  return humanizeDuration(milliseconds,
+    { round: true, delimiter: ' ', language: locale.replace('-', '_'), fallbacks: ['en'], units: ['h', 'm', 's'] })
+}
+
 function formatElapsedDuration (milliseconds, locale, i18next, humanizeDuration) {
   if (locale === 'pt-BR') {
     locale = 'pt'
@@ -130,6 +138,7 @@ function shouldSuggestX11OnWayland (forceX11OnWayland, ozonePlatform, runtime = 
 
 export {
   formatTimeRemaining,
+  formatDuration,
   formatElapsedDuration,
   formatTimeIn,
   formatUnitAndValue,

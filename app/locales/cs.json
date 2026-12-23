@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly – Pamatuje na přestávky za vás",
+    "toolTipHeader": "Breaksmith – Pamatuje na přestávky za vás",
     "miniBreakIn": "Krátká přestávka za $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Dlouhá přestávka za $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Obnovení přestávek",
@@ -13,7 +13,7 @@
     "untilMorning": "Do rána",
     "indefinitely": "Na neurčito",
     "resetBreaks": "Resetovat přestávky",
-    "quitStretchly": "Ukončit Stretchly",
+    "quitStretchly": "Ukončit Breaksmith",
     "restoreDefaults": "Obnovit výchozí nastavení",
     "continue": "Pokračovat",
     "cancel": "Zrušit",
@@ -29,16 +29,16 @@
     "finish": "Dokončit tuto přestávku"
   },
   "preferences": {
-    "title": "Nastavení Stretchly",
+    "title": "Nastavení Breaksmith",
     "nav": {
       "settings": "Nastavení",
       "schedule": "Časování",
       "theme": "Motiv",
       "about": "Informace",
-      "heart": "Podpořit Stretchly"
+      "heart": "Podpořit Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Spustit Stretchly automaticky po přihlášení",
+      "openAtLogin": "Spustit Breaksmith automaticky po přihlášení",
       "showBreaksIn": "Zobrazovat přestávky jako:",
       "window": "Okno",
       "fullscreen": "Celá obrazovka",
@@ -96,7 +96,7 @@
       "tagline": "Pamatuje na přestávky za vás",
       "version": "Verze ",
       "latestVersion": "Nejnovější verze ",
-      "learnMore": "Pokud se chcete o funkcích Stretchly dozvědět víc, prohlédnout si návod, stáhnout nejnovější verzi nebo nás kontaktovat se žádostí o podporu, ",
+      "learnMore": "Pokud se chcete o funkcích Breaksmith dozvědět víc, prohlédnout si návod, stáhnout nejnovější verzi nebo nás kontaktovat se žádostí o podporu, ",
       "ourWebsite": "navštivte naši webovou stránku",
       "dot": ".",
       "developedBy": "Vyvinul",
@@ -105,10 +105,10 @@
       "checkNewVersion": "Automaticky kontrolovat aktualizace aplikace"
     },
     "heart": {
-      "loveStretchly": "Chcete Stretchly podpořit?",
+      "loveStretchly": "Chcete Breaksmith podpořit?",
       "desc1": "Přestávky během práce s počítačem jsou vědecky ověřenou metodou na zlepšení fyzického i psychického zdraví.",
-      "desc2": "Stretchly je zdarma. Darováním času nebo peněz můžete podpořit další vývoj Stretchly a dalších bezplatných programů.",
-      "supportStretchly": "Podpořit Stretchly"
+      "desc2": "Breaksmith je zdarma. Darováním času nebo peněz můžete podpořit další vývoj Breaksmith a dalších bezplatných programů.",
+      "supportStretchly": "Podpořit Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -168,7 +168,7 @@
     "showCurrentTimeInBreaks": "Zobrazit aktuální místní čas v okně přestávky",
     "showBreaksAsRegularWindowsInfo": "Po zapnutí bude možné okna přestávek aktivovat, nebudou již „Vždy nahoře“ a zobrazí se také na hlavním panelu.",
     "showTrayIcon": "Ikona v systémové liště",
-    "toShowTrayIcon": "Zobrazit ikonu Stretchly v systémové liště"
+    "toShowTrayIcon": "Zobrazit ikonu Breaksmith v systémové liště"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -197,7 +197,7 @@
     "newVersionAvailable": "Je dostupná nová verze!"
   },
   "welcome": {
-    "title": "Vítejte ve Stretchly",
+    "title": "Vítejte ve Breaksmith",
     "breakTimeReminderApp": "Pamatuje na přestávky za vás",
     "viewTutorial": "Prohlédnout si Návod",
     "openPreferences": "Otevřít Nastavení",

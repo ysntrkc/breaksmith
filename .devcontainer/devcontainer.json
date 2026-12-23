@@ -1,10 +1,10 @@
 {
-  "name": "Stretchly",
+  "name": "Breaksmith",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/stretchly,type=bind",
-  "workspaceFolder": "/home/vscode/stretchly",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/breaksmith,type=bind",
+  "workspaceFolder": "/home/vscode/breaksmith",
   "containerUser": "vscode",
   "runArgs": ["--cap-drop=ALL"],
   "securityOpt": ["no-new-privileges:true"],

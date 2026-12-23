@@ -10,7 +10,7 @@
     "cancel": "إلغاء",
     "syncPreferences": "مزامنة التفضيلات",
     "toLongBreak": "إستراحة مطوّلة",
-    "toolTipHeader": "Stretchly - تطبيق التذكير لأخذ الإستراحات",
+    "toolTipHeader": "Breaksmith - تطبيق التذكير لأخذ الإستراحات",
     "longBreakIn": "إستراحة مطوّلة خلال $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "إستكمال الإستراحة",
     "downloadLatestVersion": "تحميل أحدث إصدار",
@@ -72,28 +72,28 @@
       "latestVersion": "أحدث إصدار ",
       "checkNewVersion": "تفحّص من التحديثات تلقائياً",
       "ourWebsite": "زيارة الموقع",
-      "learnMore": "لمعرفة المزيد حول ميزات Stretchly أو عرض برنامج تعليمي أو تنزيل أحدث إصدار أو اتصل بنا للحصول على الدعم. ",
+      "learnMore": "لمعرفة المزيد حول ميزات Breaksmith أو عرض برنامج تعليمي أو تنزيل أحدث إصدار أو اتصل بنا للحصول على الدعم. ",
       "developedBy": "قام بالتطوير",
       "janH": "جان هوفانتشيك",
       "designedBy": "قام بتصميم الأيقونة و تجربة المستخدم",
       "dot": "."
     },
     "heart": {
-      "loveStretchly": "هل تحب Stretchly؟",
-      "desc2": "تطبيق Stretchly هو مجاني، لكن يمكن تقديم المساعدة لنا لكي نحافظ عليه ونطوّره.",
-      "supportStretchly": "ادعم Stretchly",
+      "loveStretchly": "هل تحب Breaksmith؟",
+      "desc2": "تطبيق Breaksmith هو مجاني، لكن يمكن تقديم المساعدة لنا لكي نحافظ عليه ونطوّره.",
+      "supportStretchly": "ادعم Breaksmith",
       "desc1": "ثبت علمياً أن أخذ الإستراحات عند إستخدام الكمبيوتر مهم للمحافظة على الصحة البدنية والنفسية."
     },
-    "title": "تفضيلات Stretchly",
+    "title": "تفضيلات Breaksmith",
     "nav": {
       "settings": "الإعدادات",
       "schedule": "تحديد موعد",
       "about": "معلومات عنّا",
-      "heart": "حب Stretchly",
+      "heart": "حب Breaksmith",
       "theme": "السمة"
     },
     "settings": {
-      "openAtLogin": "بدء تشغيل Stretchly تلقائياً عند الدخول للنظام",
+      "openAtLogin": "بدء تشغيل Breaksmith تلقائياً عند الدخول للنظام",
       "showBreaksIn": "إظهار الإستراحة خلال:",
       "showIdeas": "إظهار معلومات عن تمارين خلال الإستراحات",
       "allScreens": "إظهار الإستراحات على جميع الشاشات",
@@ -182,7 +182,7 @@
     "elapsed": "{{count}} انقضى"
   },
   "welcome": {
-    "title": "مرحبا بك في Stretchly",
+    "title": "مرحبا بك في Breaksmith",
     "breakTimeReminderApp": "تطبيق التذكير لأخذ الإستراحات",
     "viewTutorial": "عرض البرنامج التعليمي",
     "openPreferences": "افتح التفضيلات",

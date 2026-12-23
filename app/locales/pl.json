@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Przerwo-przypominajka",
+    "toolTipHeader": "Breaksmith - Przerwo-przypominajka",
     "miniBreakIn": "Mikroprzerwa za $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Długa przerwa za $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Wznawiam przerwy",
@@ -13,7 +13,7 @@
     "untilMorning": "do rana",
     "indefinitely": "do odwołania",
     "resetBreaks": "Zresetuj przerwy",
-    "quitStretchly": "Zamknij Stretchly",
+    "quitStretchly": "Zamknij Breaksmith",
     "restoreDefaults": "Przywróć domyślne",
     "warning": "To przywróci ustawienia domyślne i skasuje twoje zmiany.",
     "continue": "Kontynuuj",
@@ -28,16 +28,16 @@
     "title": "Czas na przerwę!"
   },
   "preferences": {
-    "title": "Ustawienia Stretchly",
+    "title": "Ustawienia Breaksmith",
     "nav": {
       "settings": "Ustawienia",
       "schedule": "Harmonogram",
       "theme": "Motyw",
-      "about": "O Stretchly",
-      "heart": "Pokochaj Stretchly"
+      "about": "O Breaksmith",
+      "heart": "Pokochaj Breaksmith"
     },
     "settings": {
-      "openAtLogin": "Uruchom Stretchly automatycznie po zalogowaniu",
+      "openAtLogin": "Uruchom Breaksmith automatycznie po zalogowaniu",
       "showBreaksIn": "Pokaż przerwy za:",
       "window": "Okno",
       "fullscreen": "Pełny ekran",
@@ -90,7 +90,7 @@
       "tagline": "Przerwo-przypominajka",
       "version": "Wersja ",
       "latestVersion": "Najnowsza wersja ",
-      "learnMore": "Aby dowiedzieć się więcej o funkjach Stretchly, zobacz wprowadzenie, pobierz najnowszą wersję lub skontaktuj się z nami po wsparcie, ",
+      "learnMore": "Aby dowiedzieć się więcej o funkjach Breaksmith, zobacz wprowadzenie, pobierz najnowszą wersję lub skontaktuj się z nami po wsparcie, ",
       "ourWebsite": "odwiedź naszą stronę",
       "dot": ".",
       "developedBy": "Stworzona przez",
@@ -99,10 +99,10 @@
       "checkNewVersion": "Automatycznie sprawdzaj aktualizacje"
     },
     "heart": {
-      "loveStretchly": "Kochasz Stretchly?",
+      "loveStretchly": "Kochasz Breaksmith?",
       "desc1": "Stosowanie długich przerw podczas korzystania z komputera jest ważne dla twojego fizycznego i umysłowego zdrowia, co zostało dowiedzione naukowo.",
-      "desc2": "Stretchly jest darmowe. Możesz jednak je wesprzeć poprzez dotację, aby pomóc nam ulepszać Stretchly i tworzyć inne darmowe oprogramowanie.",
-      "supportStretchly": "Wesprzyj Stretchly"
+      "desc2": "Breaksmith jest darmowe. Możesz jednak je wesprzeć poprzez dotację, aby pomóc nam ulepszać Breaksmith i tworzyć inne darmowe oprogramowanie.",
+      "supportStretchly": "Wesprzyj Breaksmith"
     }
   },
   "advancedPreferences": {
@@ -161,7 +161,7 @@
     "opacity": "Przezroczystość:",
     "currentTimeInBreaks": "Aktualny czas",
     "showCurrentTimeInBreaks": "Pokaż aktualną godzinę w okienku przerwy",
-    "toShowTrayIcon": "Pokaż ikonę Stretchly w pasku menu",
+    "toShowTrayIcon": "Pokaż ikonę Breaksmith w pasku menu",
     "showTrayIcon": "Pokaż ikonę na pasku menu"
   },
   "utils": {
@@ -190,7 +190,7 @@
     "newVersionAvailable": "Dostępna nowa wersja!"
   },
   "welcome": {
-    "title": "Witaj w Stretchly",
+    "title": "Witaj w Breaksmith",
     "breakTimeReminderApp": "Przerwo-przypominajka",
     "viewTutorial": "Zobacz wprowadzenie",
     "openPreferences": "Otwórz ustawienia",

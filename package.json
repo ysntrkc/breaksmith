@@ -1,7 +1,7 @@
 {
-  "name": "Stretchly",
-  "desktopName": "net.hovancik.Stretchly",
-  "version": "1.23.0",
+  "name": "Breaksmith",
+  "desktopName": "io.github.ysntrkc.breaksmith",
+  "version": "2.0.0",
   "description": "The break time reminder app",
   "main": "app/main.js",
   "type": "module",
@@ -22,26 +22,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hovancik/stretchly.git"
+    "url": "git+https://github.com/ysntrkc/breaksmith.git"
   },
   "keywords": [
-    "Stretchly",
+    "Breaksmith",
     "break",
     "time",
     "reminder"
   ],
-  "author": "Jan Hovancik <jan@hovancik.net>",
-  "license": "BSD-2-Clause",
+  "author": "ysntrkc",
+  "license": "AGPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/hovancik/stretchly/issues"
+    "url": "https://github.com/ysntrkc/breaksmith/issues"
   },
-  "homepage": "https://hovancik.net/stretchly",
+  "homepage": "https://github.com/ysntrkc/breaksmith",
   "build": {
     "allowMissingDependencies": false,
-    "appId": "net.hovancik.stretchly",
-    "productName": "Stretchly",
+    "appId": "io.github.ysntrkc.breaksmith",
+    "productName": "Breaksmith",
     "dmg": {
-      "icon": "build/icon.icns",
       "iconSize": 128,
       "contents": [
         {
@@ -94,18 +93,9 @@
         "_build_id_links none"
       ]
     },
-    "appx": {
-      "identityName": "33881JanHovancik.stretchly",
-      "publisher": "CN=35004EDA-CCDD-4304-A014-784D754E043F",
-      "publisherDisplayName": "Jan Hovancik",
-      "applicationId": "Stretchly",
-      "displayName": "Stretchly"
-    },
     "win": {
       "target": [
         "nsis",
-        "7z",
-        "appx",
         "portable"
       ],
       "asarUnpack": [
@@ -124,9 +114,20 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
-    "snap": {
-      "base": "core22"
-    }
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "licenses/LICENSE"
+      },
+      {
+        "from": "LICENSE-STRETCHLY",
+        "to": "licenses/LICENSE-STRETCHLY"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "licenses/THIRD-PARTY-NOTICES.md"
+      }
+    ]
   },
   "standard": {
     "globals": [
@@ -176,5 +177,8 @@
     "windows-focus-assist@1.4.0": true,
     "usocket": true,
     "fsevents": true
-  }
+  },
+  "contributors": [
+    "Jan Hovancik <jan@hovancik.net> (author of Stretchly)"
+  ]
 }

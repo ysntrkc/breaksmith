@@ -1,6 +1,6 @@
 {
   "main": {
-    "toolTipHeader": "Stretchly - Taukomuistutussovellus",
+    "toolTipHeader": "Breaksmith - Taukomuistutussovellus",
     "miniBreakIn": "Minitauko $t(utils.seconds, {'count': {{seconds}} }) kuluttua",
     "longBreakIn": "Pitkä tauko $t(utils.seconds, {'count': {{seconds}} }) kuluttua",
     "resumingBreaks": "Jatketaan taukoja",
@@ -13,7 +13,7 @@
     "untilMorning": "Aamuun saakka",
     "indefinitely": "Toistaiseksi",
     "resetBreaks": "Nollaa tauot",
-    "quitStretchly": "Lopeta Stretchly",
+    "quitStretchly": "Lopeta Breaksmith",
     "restoreDefaults": "Palauta oletusasetukset",
     "warning": "Tämä palauttaa sovelluksen oletusasetukset ja tekemäsi muutokset menetetään.",
     "continue": "Jatka",
@@ -28,16 +28,16 @@
     "title": "Aika pitää tauko!"
   },
   "preferences": {
-    "title": "Stretchly asetukset",
+    "title": "Breaksmith asetukset",
     "nav": {
       "settings": "Asetukset",
       "schedule": "Aikataulu",
       "theme": "Teema",
-      "about": "Stretchlystä",
-      "heart": "Rakasta Stretchlyä"
+      "about": "Breaksmithstä",
+      "heart": "Rakasta Breaksmithä"
     },
     "settings": {
-      "openAtLogin": "Käynnistä Stretchly automaattisesti sisäänkirjautumisen yhteydessä.",
+      "openAtLogin": "Käynnistä Breaksmith automaattisesti sisäänkirjautumisen yhteydessä.",
       "showBreaksIn": "Näytä tauot:",
       "window": "Ikkunassa",
       "fullscreen": "Koko näytöllä",
@@ -89,7 +89,7 @@
       "tagline": "Taukomuistutusaplikaatio",
       "version": "Versio ",
       "latestVersion": "Viimeisin versio ",
-      "learnMore": "Saadaksesi lisätietoa Stretchlyn ominaisuuksista, katso tutoriaali, lataa uusin versio tai ota yhteyttä tukeen, ",
+      "learnMore": "Saadaksesi lisätietoa Breaksmithn ominaisuuksista, katso tutoriaali, lataa uusin versio tai ota yhteyttä tukeen, ",
       "ourWebsite": "vieraile nettisivuillamme",
       "dot": ".",
       "developedBy": "Kehittänyt",
@@ -98,10 +98,10 @@
       "checkNewVersion": "Tarkista päivitykset automaattisesti"
     },
     "heart": {
-      "loveStretchly": "Rakasta Stretchlyä?",
+      "loveStretchly": "Rakasta Breaksmithä?",
       "desc1": "Säännöllisten taukojen pitäminen tietokonetta käyttäessä on tieteellisesti todistetusti tärkeää fyysisen ja henkisen hyvinvoinnin kannalta.",
-      "desc2": "Stretchly on ilmainen. Voit kuitenkin antaa tukesi lahjoittamalla tai auttamalla meitä kehittämään Stretchlyä ja julkaisemaan muita ilmaisia sovelluksia.",
-      "supportStretchly": "Tue Stretchlyä"
+      "desc2": "Breaksmith on ilmainen. Voit kuitenkin antaa tukesi lahjoittamalla tai auttamalla meitä kehittämään Breaksmithä ja julkaisemaan muita ilmaisia sovelluksia.",
+      "supportStretchly": "Tue Breaksmithä"
     }
   },
   "advancedPreferences": {
@@ -176,7 +176,7 @@
     "newVersionAvailable": "Uusi verio on saatavilla!"
   },
   "welcome": {
-    "title": "Tervetuloa Stretchlyyn",
+    "title": "Tervetuloa Breaksmithyn",
     "breakTimeReminderApp": "Taukomuistutusaplikaatio",
     "viewTutorial": "Katso tutoriaali",
     "openPreferences": "Avaa asetukset",
