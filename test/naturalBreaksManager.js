@@ -154,6 +154,16 @@ describe('naturalBreaksManager', function () {
       events.should.deep.equal([])
     })
 
+    it('asks after a break when the user has been idle since before it', () => {
+      pass(4 * minute)
+      isCounting = false
+      pass(2 * minute)
+      events.should.deep.equal([])
+      isCounting = true
+      pass(500)
+      events.should.deep.equal(['askingStarted'])
+    })
+
     it('stops asking when the countdown stops', () => {
       pass(5 * minute + 5000)
       isCounting = false
