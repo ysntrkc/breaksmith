@@ -47,7 +47,10 @@
       "monitorIdleTime": "Abwesenheit vom Gerät berücksichtigen (Zeit, wenn das System inaktiv ist, wird nicht mitgezählt).",
       "monitorDnd": "Pausen auch im Modus \"Nicht stören\" anzeigen",
       "language": "Sprache auswählen:",
-      "restoreDefaults": "Standardeinstellungen wiederherstellen"
+      "restoreDefaults": "Standardeinstellungen wiederherstellen",
+      "allMonitors": "Alle Monitore",
+      "secondaryMonitor": "Nur Zweitmonitor",
+      "monitorUnplugged": "nicht verbunden"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausen:",
@@ -66,7 +69,8 @@
       "strictModeInfo": "Der strikte Modus verhindert, dass du Mini-Pausen oder lange Pausen überspringst, und soll deine Disziplin unterstützen.",
       "enableStrictMini": "Strikten Modus für Mini-Pausen aktivieren",
       "enableStrictLong": "Strikten Modus für lange Pausen aktivieren",
-      "cantDisableBoth": "Es ist nicht möglich, beide Pausenarten zu deaktivieren"
+      "cantDisableBoth": "Es ist nicht möglich, beide Pausenarten zu deaktivieren",
+      "breaksApart_other": "Pausen"
     },
     "theme": {
       "appearance": "Aussehen:",
@@ -98,7 +102,11 @@
       "developedBy": "Entwickelt von",
       "janH": "Jan Hovancik",
       "designedBy": "Symbol und Design der Benutzeroberfläche von Colin Shanley",
-      "checkNewVersion": "Automatisch nach App-Updates suchen"
+      "checkNewVersion": "Automatisch nach App-Updates suchen",
+      "license": "Lizenz:",
+      "basedOn": "Basiert auf",
+      "supportOriginal": "Den Entwickler von Stretchly unterstützen",
+      "uiDesignBy": "Ursprüngliches Design der Benutzeroberfläche:"
     },
     "heart": {
       "loveStretchly": "Gefällt dir Breaksmith?",
@@ -156,8 +164,8 @@
     "showBreaksAsRegularWindows": "Pausen als reguläre Fenster anzeigen",
     "showBreaksAsRegularWindowsInfo": "Wenn aktiv, sind Pausenfenster fokussierbar anstatt „Immer im Vordergrund“ und erscheinen auch in der Taskleiste.",
     "showBreaksAsRegularWindowsTitle": "Verhalten wie reguläres Fenster:",
-    "cursor": "Mauszeiger folgen",
-    "primary": "Hauptmonitor",
+    "cursor": "Monitor mit dem Mauszeiger",
+    "primary": "Nur Hauptmonitor",
     "showOnMonitor": "Pausen zeigen auf",
     "screenInfo": "Wenn die Anzeige von Pausen auf allen Monitoren deaktiviert ist, kannst du auswählen, auf welchem Monitor du deine Pausen anzeigen möchtest.",
     "screen": "Bildschirm für Pausen:",
@@ -191,7 +199,9 @@
     "breakTimeReminderApp": "Die App zur Pausenerinnerung",
     "viewTutorial": "Tutorial anzeigen",
     "openPreferences": "Einstellungen öffnen",
-    "getStarted": "Einstiegshilfe"
+    "getStarted": "Einstiegshilfe",
+    "importStretchly": "Stretchly-Einstellungen importieren",
+    "importFailed": "Die Stretchly-Einstellungen konnten nicht importiert werden."
   },
   "statusMessages": {
     "paused": "Pausiert",

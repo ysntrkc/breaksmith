@@ -47,7 +47,10 @@
       "monitorIdleTime": "Sledovať čas neaktivity (prestávky sa počas neaktivity pozastavia)",
       "monitorDnd": "Zobraziť prestávky aj v režime Nerušiť",
       "language": "Vybrať jazyk:",
-      "restoreDefaults": "Obnoviť pôvodné nastavenia"
+      "restoreDefaults": "Obnoviť pôvodné nastavenia",
+      "allMonitors": "Všetky monitory",
+      "secondaryMonitor": "Iba vedľajší monitor",
+      "monitorUnplugged": "nepripojený"
     },
     "schedule": {
       "miniBreaks": "Krátke prestávky:",
@@ -66,7 +69,9 @@
       "strictModeInfo": "Prísny režim zabraňuje preskakovaniu prestávok a pomáha vám dodržiavať ich pravidelne.",
       "enableStrictMini": "Zapnúť Prísny režim pre Krátke prestávky",
       "enableStrictLong": "Zapnúť Prísny režim pre Dlhé prestávky",
-      "cantDisableBoth": "Aspoň jeden druh prestávok musí zostať zapnutý"
+      "cantDisableBoth": "Aspoň jeden druh prestávok musí zostať zapnutý",
+      "breaksApart_few": "prestávky",
+      "breaksApart_other": "prestávok"
     },
     "theme": {
       "appearance": "Vzhľad:",
@@ -102,7 +107,11 @@
       "developedBy": "Vyvinul",
       "janH": "Ján Hovančík",
       "designedBy": "Ikonu a dizajn navrhol Colin Shanley",
-      "checkNewVersion": "Automaticky kontrolovať aktualizácie aplikácie"
+      "checkNewVersion": "Automaticky kontrolovať aktualizácie aplikácie",
+      "license": "Licencia:",
+      "basedOn": "Založené na",
+      "supportOriginal": "Podporiť vývojára Stretchly",
+      "uiDesignBy": "Pôvodný návrh rozhrania:"
     },
     "heart": {
       "loveStretchly": "Chcete podporiť Breaksmith?",
@@ -160,8 +169,8 @@
     "showBreaksAsRegularWindowsTitle": "Správanie ako bežné okno:",
     "showBreaksAsRegularWindows": "Zobraziť prestávky ako bežné okná",
     "showBreaksAsRegularWindowsInfo": "Po zapnutí sa okná prestávok budú správať ako bežné okná: budú môcť získať zameranie, nebudú Stále navrchu a zobrazia sa aj na paneli úloh.",
-    "cursor": "Podľa polohy kurzora",
-    "primary": "Hlavný monitor",
+    "cursor": "Monitor s kurzorom",
+    "primary": "Iba hlavný monitor",
     "showOnMonitor": "Zobraziť prestávky na monitore",
     "screenInfo": "Ak je zobrazenie prestávok na všetkých monitoroch vypnuté, môžete si vybrať, na ktorom monitore sa majú zobrazovať.",
     "screen": "Monitor pre prestávky:",
@@ -209,7 +218,9 @@
     "breakTimeReminderApp": "Pamätá si prestávky za vás",
     "viewTutorial": "Pozrieť si Návod",
     "openPreferences": "Otvoriť Nastavenia",
-    "getStarted": "Pokračovať"
+    "getStarted": "Pokračovať",
+    "importStretchly": "Importovať nastavenia zo Stretchly",
+    "importFailed": "Nastavenia zo Stretchly sa nepodarilo importovať."
   },
   "statusMessages": {
     "paused": "Pozastavené",

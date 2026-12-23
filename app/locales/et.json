@@ -199,7 +199,8 @@
       "strictModeInfo": "Range režiim takistab nii lühikeste kui ka pikkade pauside vahelejätmist ning on loodud distsipliini toetamiseks.",
       "showNotificationBeforeLongBreak": "Näita teavitust enne pika pausi algust",
       "enablePostponeLong": "Luba pika pausi edasilükkamist",
-      "enableMiniBreaks": "Võimalda lühikesed pausid"
+      "enableMiniBreaks": "Võimalda lühikesed pausid",
+      "breaksApart_other": "pausi"
     },
     "about": {
       "ourWebsite": "külasta meie veebilehte",
@@ -211,7 +212,11 @@
       "version": "Versioon ",
       "latestVersion": "Uusim versioon ",
       "learnMore": "Et rohkem teada saada Breaksmith funktsioonidest, vaata õpetust, laadi alla uusim versioon või võta meiega ühendust toe saamiseks, ",
-      "janH": "Jan Hovancik"
+      "janH": "Jan Hovancik",
+      "license": "Litsents:",
+      "basedOn": "Põhineb rakendusel",
+      "supportOriginal": "Toeta Stretchly arendajat",
+      "uiDesignBy": "Algne kasutajaliidese kujundus:"
     },
     "title": "Breaksmith Seaded",
     "heart": {
@@ -230,7 +235,10 @@
       "openAtLogin": "Käivita Breaksmith automaatselt sisselogimisel",
       "showIdeas": "Näita pauside ajal harjutuste soovitusi",
       "fullscreen": "Täisekraanil",
-      "showBreaksIn": "Pause näidatakse:"
+      "showBreaksIn": "Pause näidatakse:",
+      "allMonitors": "Kõigil monitoridel",
+      "secondaryMonitor": "Ainult teisel monitoril",
+      "monitorUnplugged": "pole ühendatud"
     },
     "nav": {
       "theme": "Kujundus",
@@ -287,11 +295,11 @@
     "showBreaksAsRegularWindows": "Kuva pausid tavaliste akendena",
     "beforeMiniBreak": "Lühike paus:",
     "beforeLongBreak": "Pikk paus:",
-    "primary": "Peamisel monitoril",
+    "primary": "Ainult peamisel monitoril",
     "notificationsInfo": "Süsteemi märguanne kuvatakse enne pause, et saaksite selleks valmistuda.",
     "maxPostpones": "Maksimaalne edasilükkamiste arv:",
     "0": "Esimene monitor",
-    "cursor": "Järgne kursorile",
+    "cursor": "Kursoriga monitoril",
     "opacityInfo": "Milline peaks pausi teavitusaken olema?",
     "pauseUntilMorningInfo": "Määrake, millise kellaajani funktsioon \"Peata hommikuni\" peaks peatuma.",
     "opacityTheme": "Väljanägemise läbipaistvus:",
@@ -508,7 +516,9 @@
     "title": "Teretulemast Breaksmithsse",
     "viewTutorial": "Vaata õpetust",
     "breakTimeReminderApp": "Puhkepauside meeldetuletuse rakendus",
-    "openPreferences": "Ava seaded"
+    "openPreferences": "Ava seaded",
+    "importStretchly": "Impordi Stretchly seaded",
+    "importFailed": "Stretchly seadeid ei õnnestunud importida."
   },
   "break": {
     "skip": "Jäta see paus vahele",

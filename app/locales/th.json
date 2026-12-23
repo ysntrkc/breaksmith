@@ -45,7 +45,8 @@
     "breakWindowHeight": "ความสูง:",
     "light": "สว่าง",
     "naturalBreaksInfo": "หากเปิดการใช้งานตัวนับเวลาที่พักในการปรับแต่ง, คุณสามารถระบุดวลาได้ว่ากี่โมงถึงจะหยุดการพักชั่วคราว.",
-    "primary": "จอมอนิเตอร์หลัก"
+    "primary": "เฉพาะจอภาพหลัก",
+    "cursor": "จอภาพที่มีเคอร์เซอร์"
   },
   "preferences": {
     "heart": {
@@ -64,7 +65,11 @@
       "version": "รุ่นที่ ",
       "tagline": "แอปสำหรับเตือนเวลาพัก",
       "dot": ".",
-      "checkNewVersion": "ตรวจสอบการอัพเดทอัตโนมัติ"
+      "checkNewVersion": "ตรวจสอบการอัพเดทอัตโนมัติ",
+      "license": "สัญญาอนุญาต:",
+      "basedOn": "พัฒนาต่อจาก",
+      "supportOriginal": "สนับสนุนผู้พัฒนา Stretchly",
+      "uiDesignBy": "ผู้ออกแบบ UI ดั้งเดิม:"
     },
     "theme": {
       "snowWhite": "หิมะขาว",
@@ -106,7 +111,8 @@
       "breakFor": "พักเป็นเวลา:",
       "enableMiniBreaks": "เปิดใช้การพักย่อย",
       "miniBreaksInfo": "การพักย่อยเป็นการพักระยะสั้นๆ แต่บ่อยๆ เพื่อให้คุณได้มีโอกาสยืดเส้นยืดสาย",
-      "miniBreaks": "การพักย่อย:"
+      "miniBreaks": "การพักย่อย:",
+      "breaksApart_other": "ครั้งของการพัก"
     },
     "settings": {
       "restoreDefaults": "คืนค่าตั้งต้น",
@@ -118,7 +124,10 @@
       "fullscreen": "เต็มจอ",
       "window": "หน้าต่าง",
       "showBreaksIn": "แสดงการพักในรูปแบบ:",
-      "openAtLogin": "เริ่ม Breaksmith อัตโนมัติเมื่อล็อกอิน"
+      "openAtLogin": "เริ่ม Breaksmith อัตโนมัติเมื่อล็อกอิน",
+      "allMonitors": "ทุกจอภาพ",
+      "secondaryMonitor": "เฉพาะจอภาพรอง",
+      "monitorUnplugged": "ไม่ได้เชื่อมต่อ"
     },
     "nav": {
       "heart": "รัก Breaksmith จัง",
@@ -163,7 +172,9 @@
     "breakTimeReminderApp": "แอพช่วยเตือนเมื่อถึงเวลาพัก",
     "openPreferences": "เปิดการปรับตั้งค่า",
     "viewTutorial": "ชมการใช้งาน",
-    "title": "ยินดีต้อนรับสู่ Breaksmith"
+    "title": "ยินดีต้อนรับสู่ Breaksmith",
+    "importStretchly": "นำเข้าการตั้งค่าจาก Stretchly",
+    "importFailed": "ไม่สามารถนำเข้าการตั้งค่าจาก Stretchly ได้"
   },
   "statusMessages": {
     "indefinitely": "ไม่สิ้นสุด",

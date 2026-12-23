@@ -46,7 +46,10 @@
       "monitorIdleTime": "監控系統的閒置時間（系統閒置時暫停計時）。",
       "monitorDnd": "就算處於「請勿打擾」模式，仍顯示休息畫面",
       "language": "選擇語言：",
-      "restoreDefaults": "還原至預設值"
+      "restoreDefaults": "還原至預設值",
+      "allMonitors": "所有顯示器",
+      "secondaryMonitor": "僅次要顯示器",
+      "monitorUnplugged": "未連接"
     },
     "schedule": {
       "miniBreaks": "小休息：",
@@ -65,7 +68,8 @@
       "strictModeInfo": "「嚴格模式」讓您不能跳過「小休息」或「長休息」之一，目的是要協助您遵循休息規則。",
       "enableStrictMini": "啟用小休息的嚴格模式",
       "enableStrictLong": "啟用長休息的嚴格模式",
-      "cantDisableBoth": "不能同時停用兩種休息類型"
+      "cantDisableBoth": "不能同時停用兩種休息類型",
+      "breaksApart_other": "次休息"
     },
     "theme": {
       "appearance": "外觀：",
@@ -96,7 +100,11 @@
       "developedBy": "開發自",
       "janH": "Jan Hovancik",
       "designedBy": "圖示與使用者介面由 Colin Shanley 設計",
-      "checkNewVersion": "自動檢查 App 更新"
+      "checkNewVersion": "自動檢查 App 更新",
+      "license": "授權條款：",
+      "basedOn": "改作自",
+      "supportOriginal": "支持 Stretchly 的開發者",
+      "uiDesignBy": "原始介面設計："
     },
     "heart": {
       "loveStretchly": "喜歡您的 Breaksmith 嗎？",
@@ -154,8 +162,8 @@
     "opacity": "不透明度：",
     "opacityInfo": "休息視窗應該有多不透明？",
     "opacityTheme": "主題不透明度：",
-    "cursor": "隨游標移動",
-    "primary": "主要顯示器",
+    "cursor": "游標所在的顯示器",
+    "primary": "僅主要顯示器",
     "screen": "監控休息時間：",
     "currentTimeInBreaks": "當前時間",
     "screenInfo": "禁用所有顯示器顯示休息畫面，你可以選擇在哪個顯示器顯示休息畫面。",
@@ -182,7 +190,9 @@
     "breakTimeReminderApp": "休息提醒軟體",
     "viewTutorial": "查看教學",
     "openPreferences": "開啟偏好設定",
-    "getStarted": "入門"
+    "getStarted": "入門",
+    "importStretchly": "匯入 Stretchly 設定",
+    "importFailed": "無法匯入 Stretchly 設定。"
   },
   "statusMessages": {
     "paused": "已暫停",

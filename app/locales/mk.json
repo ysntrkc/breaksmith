@@ -36,7 +36,9 @@
       "breakFor": "Пауза за:",
       "enableMiniBreaks": "Овозможи Мали Паузи",
       "miniBreaksInfo": "Мали паузи се кратки паузи направени редовно за да ви дадат можност да се истегнете и опуштите.",
-      "miniBreaks": "Мали паузи:"
+      "miniBreaks": "Мали паузи:",
+      "breaksApart_one": "пауза",
+      "breaksApart_other": "паузи"
     },
     "settings": {
       "restoreDefaults": "Врати ги стандардните вредности",
@@ -48,7 +50,10 @@
       "fullscreen": "Цел екран",
       "window": "Прозорец",
       "showBreaksIn": "Прикажи ги паузите на:",
-      "openAtLogin": "Стартувај го Breaksmith автоматски кога ќе се најавиш"
+      "openAtLogin": "Стартувај го Breaksmith автоматски кога ќе се најавиш",
+      "allMonitors": "Сите монитори",
+      "secondaryMonitor": "Само вториот монитор",
+      "monitorUnplugged": "не е поврзан"
     },
     "nav": {
       "heart": "Засакај го Breaksmith",
@@ -60,11 +65,25 @@
     "title": "Breaksmith подесувања",
     "heart": {
       "supportStretchly": "Поддржете го Breaksmith"
+    },
+    "about": {
+      "license": "Лиценца:",
+      "basedOn": "Базирано на",
+      "supportOriginal": "Поддржете го развивачот на Stretchly",
+      "uiDesignBy": "Оригинален дизајн на интерфејсот:"
     }
   },
   "break": {
     "title": "Време е за пауза!",
     "skip": "Прескокнете ја оваа пауза",
     "postpone": "Одложете ја оваа пауза"
+  },
+  "advancedPreferences": {
+    "primary": "Само главниот монитор",
+    "cursor": "Мониторот со курсорот"
+  },
+  "welcome": {
+    "importStretchly": "Увези ги поставките од Stretchly",
+    "importFailed": "Поставките од Stretchly не можеа да се увезат."
   }
 }

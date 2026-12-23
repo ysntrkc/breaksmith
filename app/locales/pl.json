@@ -46,7 +46,10 @@
       "monitorIdleTime": "Monitoruj nieaktywność systemu (odliczanie jest wstrzymane gdy brak aktywności).",
       "monitorDnd": "Pokaż przerwy nawet w trybie Nie przeszkadzać",
       "language": "Wybierz język:",
-      "restoreDefaults": "Przywróć domyślne"
+      "restoreDefaults": "Przywróć domyślne",
+      "allMonitors": "Wszystkie monitory",
+      "secondaryMonitor": "Tylko dodatkowy monitor",
+      "monitorUnplugged": "niepodłączony"
     },
     "schedule": {
       "miniBreaks": "Mikroprzerwy:",
@@ -65,7 +68,10 @@
       "strictModeInfo": "Tryb zdyscyplinowany uniemożliwa ci pomijanie mikroprzerw i/lub długich przerw i jest stworzony aby utrzymać dyscyplinę.",
       "enableStrictMini": "Włącz tryb zdyscyplinowany dla mikroprzerw",
       "enableStrictLong": "Włącz tryb zdyscyplinowany dla długich przerw",
-      "cantDisableBoth": "Nie można wyłączyć obydwóch rodzajów przerw"
+      "cantDisableBoth": "Nie można wyłączyć obydwóch rodzajów przerw",
+      "breaksApart_few": "przerwy",
+      "breaksApart_many": "przerw",
+      "breaksApart_other": "przerwy"
     },
     "theme": {
       "appearance": "Wygląd:",
@@ -96,7 +102,11 @@
       "developedBy": "Stworzona przez",
       "janH": "Jana Hovancika",
       "designedBy": "Ikony oraz UI Colin Shanley",
-      "checkNewVersion": "Automatycznie sprawdzaj aktualizacje"
+      "checkNewVersion": "Automatycznie sprawdzaj aktualizacje",
+      "license": "Licencja:",
+      "basedOn": "Na podstawie",
+      "supportOriginal": "Wesprzyj twórcę Stretchly",
+      "uiDesignBy": "Oryginalny projekt interfejsu:"
     },
     "heart": {
       "loveStretchly": "Kochasz Breaksmith?",
@@ -151,8 +161,8 @@
     "showBreaksAsRegularWindowsInfo": "Kiedy włączone, okna przerwy będą możliwe do wybrania, nie będą 'zawsze na wierzchu' oraz będą widoczne na pasku zadań.",
     "showBreaksAsRegularWindowsTitle": "Działaj jako zwykłe okno:",
     "opacityInfo": "Jak bardzo okno przerwy powinno być widoczne?",
-    "cursor": "Podążaj za myszą",
-    "primary": "Główny monitor",
+    "cursor": "Monitor z kursorem",
+    "primary": "Tylko główny monitor",
     "showOnMonitor": "Pokaż przerwy na",
     "screenInfo": "Kiedy pokazywanie przerwy na wszystkich monitorach jest wyłączone, możesz wybrać na którym z monitorów mają się pokazywać.",
     "screen": "Ekran dla przerw:",
@@ -194,7 +204,9 @@
     "breakTimeReminderApp": "Przerwo-przypominajka",
     "viewTutorial": "Zobacz wprowadzenie",
     "openPreferences": "Otwórz ustawienia",
-    "getStarted": "Rozpocznij"
+    "getStarted": "Rozpocznij",
+    "importStretchly": "Importuj ustawienia Stretchly",
+    "importFailed": "Nie udało się zaimportować ustawień Stretchly."
   },
   "statusMessages": {
     "paused": "Wstrzymana",

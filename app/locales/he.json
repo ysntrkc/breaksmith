@@ -17,7 +17,9 @@
       "strictModeInfo": "המצב הקפדני מונע ממך לדלג על הפסקות קצרות או ארוכות, והוא נועד לסייע במשמעת עצמית.",
       "strictMode": "מצב קפדני:",
       "enablePostponeLong": "הצגת אפשרות לדחיית ההפסקה הארוכה",
-      "longBreaksInfo": "הפסקות אלו נלקחות בתדירות נמוכה יותר, אך הן ארוכות יותר ומאפשרות לקחת הפסקה ממושכת מהעבודה."
+      "longBreaksInfo": "הפסקות אלו נלקחות בתדירות נמוכה יותר, אך הן ארוכות יותר ומאפשרות לקחת הפסקה ממושכת מהעבודה.",
+      "breaksApart_two": "הפסקות",
+      "breaksApart_other": "הפסקות"
     },
     "settings": {
       "showBreaksIn": "הצגת ההפסקות:",
@@ -29,7 +31,10 @@
       "showIdeas": "הצגת הצעות לתרגילים בזמן ההפסקות",
       "fullscreen": "על כל המסך",
       "window": "בתוך חלון",
-      "openAtLogin": "הפעלת Breaksmith באופן אוטומטי בעת הכניסה"
+      "openAtLogin": "הפעלת Breaksmith באופן אוטומטי בעת הכניסה",
+      "allMonitors": "כל הצגים",
+      "secondaryMonitor": "הצג המשני בלבד",
+      "monitorUnplugged": "לא מחובר"
     },
     "nav": {
       "heart": "תמיכה ב־Breaksmith",
@@ -49,7 +54,11 @@
       "learnMore": "כדי ללמוד עוד על התכונות של Breaksmith, לצפות בהדרכה, להוריד את הגרסה העדכנית או ליצור איתנו קשר לקבלת תמיכה, ",
       "latestVersion": "גרסה אחרונה ",
       "janH": "יאן הוֹבַנְציק",
-      "checkNewVersion": "לבדוק אוטומטית אם יש עדכונים ליישום"
+      "checkNewVersion": "לבדוק אוטומטית אם יש עדכונים ליישום",
+      "license": "רישיון:",
+      "basedOn": "מבוסס על",
+      "supportOriginal": "תמיכה במפתח של Stretchly",
+      "uiDesignBy": "עיצוב הממשק המקורי:"
     },
     "heart": {
       "loveStretchly": "אהבת את Breaksmith?",
@@ -160,8 +169,8 @@
     "notificationsInfo": "הודעת מערכת מוצגת לפני הפסקות כדי להתכונן אליה.",
     "notifications": "התראות הפסקה:",
     "title": "העדפות מתקדמות",
-    "cursor": "מעקב אחר הסמן",
-    "primary": "הצג הראשי",
+    "cursor": "הצג שבו נמצא הסמן",
+    "primary": "הצג הראשי בלבד",
     "showOnMonitor": "להציג הפסקות אצל",
     "screenInfo": "כאשר הצגת הפסקות על כל הצגים מושבתת, ניתן לבחור באיזה צג להציג את ההפסקות שלך.",
     "screen": "צג להפסקות:",
@@ -187,7 +196,9 @@
     "openPreferences": "פתיחת ההעדפות",
     "viewTutorial": "הצגת מדריך",
     "breakTimeReminderApp": "היישום שמזכיר לך לקחת הפסקה",
-    "title": "ברוך בואך אל Breaksmith"
+    "title": "ברוך בואך אל Breaksmith",
+    "importStretchly": "ייבוא ההגדרות של Stretchly",
+    "importFailed": "לא ניתן היה לייבא את ההגדרות של Stretchly."
   },
   "process": {
     "newVersionAvailable": "גרסה חדשה זמינה!"

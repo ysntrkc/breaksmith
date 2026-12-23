@@ -40,7 +40,8 @@
       "strictMode": "厳守モード:",
       "enableStrictMini": "短い休憩で厳守モードを有効にする",
       "enableStrictLong": "長い休憩で厳守モードを有効にする",
-      "cantDisableBoth": "小休憩および休憩の両方を無効にすることはできません"
+      "cantDisableBoth": "小休憩および休憩の両方を無効にすることはできません",
+      "breaksApart_other": "回の休憩ごと"
     },
     "nav": {
       "settings": "設定",
@@ -59,7 +60,10 @@
       "allScreens": "すべてのモニターに休憩画面を表示する",
       "monitorDnd": "Do Not Disturbモードでも休憩画面を表示する",
       "language": "言語選択:",
-      "restoreDefaults": "デフォルト設定に戻す"
+      "restoreDefaults": "デフォルト設定に戻す",
+      "allMonitors": "すべてのモニター",
+      "secondaryMonitor": "セカンダリモニターのみ",
+      "monitorUnplugged": "未接続"
     },
     "theme": {
       "ticToc": "チクタク",
@@ -95,7 +99,11 @@
       "dot": "。",
       "developedBy": "開発元",
       "janH": "Jan Hovancik",
-      "designedBy": "アイコンとUIデザイン: Colin Shanley"
+      "designedBy": "アイコンとUIデザイン: Colin Shanley",
+      "license": "ライセンス:",
+      "basedOn": "ベースとなったアプリ:",
+      "supportOriginal": "Stretchlyの開発者を支援する",
+      "uiDesignBy": "オリジナルのUIデザイン:"
     },
     "heart": {
       "loveStretchly": "Breaksmithを気に入っていただけましたか？",
@@ -118,7 +126,7 @@
     "screenInfo": "すべてのモニターに休憩画面を表示しない設定の場合、どのモニターに休憩画面を表示するかを選択できます。",
     "showOnMonitor": "休憩画面を表示する先:",
     "welcomeWindow": "ようこそ画面:",
-    "primary": "プライマリモニター",
+    "primary": "プライマリモニターのみ",
     "showBreaksAsRegularWindowsTitle": "通常のウィンドウと同様に動作する:",
     "showBreaksAsRegularWindowsInfo": "有効時、休憩画面がフォーカス可能になり、常に最前面に表示されず、またタスクバーにも表示されるようになります。",
     "title": "詳細設定",
@@ -158,7 +166,7 @@
     "system": "システム設定",
     "showBreaksAsRegularWindows": "通常ウィンドウとして休憩画面を表示する",
     "screen": "休憩時間の監視:",
-    "cursor": "カーソルに従う",
+    "cursor": "カーソルのあるモニター",
     "currentTimeInBreaks": "現在時刻",
     "showCurrentTimeInBreaks": "現在のローカル時刻を休憩画面に表示する",
     "showTrayIcon": "トレイアイコンを表示する",
@@ -192,7 +200,9 @@
     "breakTimeReminderApp": "休憩時間通知アプリ",
     "viewTutorial": "チュートリアルを見る",
     "openPreferences": "設定画面を開く",
-    "getStarted": "開始"
+    "getStarted": "開始",
+    "importStretchly": "Stretchlyの設定をインポート",
+    "importFailed": "Stretchlyの設定をインポートできませんでした。"
   },
   "statusMessages": {
     "paused": "一時停止中",

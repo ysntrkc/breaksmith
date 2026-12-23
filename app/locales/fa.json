@@ -17,7 +17,9 @@
       "strictMode": "حالت سخت‌گیرانه:",
       "enablePostponeLong": "فعال‌سازی به تاخیر انداختن برای استراحت‌های طولانی",
       "showNotificationBeforeLongBreak": "نمایش اخطار پیش از شروع استراحت بلند",
-      "enableLongBreaks": "فعال‌سازی استراحت‌های طولانی"
+      "enableLongBreaks": "فعال‌سازی استراحت‌های طولانی",
+      "breaksApart_one": "استراحت",
+      "breaksApart_other": "استراحت"
     },
     "settings": {
       "restoreDefaults": "بازگرداندن تنظیمات پیش‌فرض",
@@ -29,16 +31,19 @@
       "fullscreen": "تمام‌صفحه",
       "window": "پنجره‌ای",
       "showBreaksIn": "نمایش استراحت‌ها به‌شکل:",
-      "openAtLogin": "اجرای استرچلی به صورت خودکار در زمان ورود به سیستم"
+      "openAtLogin": "اجرای Breaksmith به صورت خودکار در زمان ورود به سیستم",
+      "allMonitors": "همهٔ نمایشگرها",
+      "secondaryMonitor": "فقط نمایشگر دوم",
+      "monitorUnplugged": "متصل نیست"
     },
     "nav": {
-      "heart": "ابراز علاقه به استرچلی",
+      "heart": "ابراز علاقه به Breaksmith",
       "about": "درباره",
       "theme": "پوسته",
       "schedule": "زمان‌بندی",
       "settings": "تنظیمات"
     },
-    "title": "تنظیمات استرچلی",
+    "title": "تنظیمات Breaksmith",
     "theme": {
       "snowWhite": "سفید برفی",
       "monochrome": "تک‌رنگ",
@@ -65,9 +70,9 @@
     },
     "heart": {
       "supportStretchly": "حمایت از Breaksmith",
-      "desc2": "استرچلی رایگان است. اما شما می‌توانید با کمک مالی ما را در ادامه بهبود استرچلی و ارائه نرم‌افزارهای آزاد دیگر یاری رسانید.",
+      "desc2": "Breaksmith رایگان است. اما شما می‌توانید با کمک مالی ما را در ادامه بهبود Breaksmith و ارائه نرم‌افزارهای آزاد دیگر یاری رسانید.",
       "desc1": "به صورت علمی ثابت شده است که استراحت‌های منظم در زمان استفاده از کامپیوتر برای سلامت جسم و روان مهم است.",
-      "loveStretchly": "آیا به استرچلی علاقه دارید؟"
+      "loveStretchly": "آیا به Breaksmith علاقه دارید؟"
     },
     "about": {
       "designedBy": "طراحی آیکون و رابط‌کاربری توسط کآلین شنلی",
@@ -75,11 +80,15 @@
       "developedBy": "توسعه‌یافته توسط",
       "dot": ".",
       "ourWebsite": "مشاهده وبسایت ما",
-      "learnMore": "برای آشنایی بیشتر با امکانات استرچلی، یکی از راهنماها را مشاهده کنید، آخرین نسخه را بارگزاری کنید و یا برای پشتیبانی با ما تماس بگیرید . ",
+      "learnMore": "برای آشنایی بیشتر با امکانات Breaksmith، یکی از راهنماها را مشاهده کنید، آخرین نسخه را بارگزاری کنید و یا برای پشتیبانی با ما تماس بگیرید . ",
       "latestVersion": "آخرین نسخه. ",
       "version": "‏نسخه. ",
       "tagline": "برنامه یادآور استراحت",
-      "checkNewVersion": "بررسی خودکار به‌روزرسانی برنامه"
+      "checkNewVersion": "بررسی خودکار به‌روزرسانی برنامه",
+      "license": "مجوز:",
+      "basedOn": "بر پایهٔ",
+      "supportOriginal": "حمایت از توسعه‌دهندهٔ Stretchly",
+      "uiDesignBy": "طراحی اصلی رابط کاربری:"
     }
   },
   "break": {
@@ -96,7 +105,7 @@
     "continue": "ادامه",
     "warning": "این گزینه تنظیمات پیش‌فرض را بازمی‌گرداند و تغییرات شما حذف خواهد شد.",
     "restoreDefaults": "بازنشانی تنظیمات پیش‌فرض",
-    "quitStretchly": "خروج از استرچلی",
+    "quitStretchly": "خروج از Breaksmith",
     "resetBreaks": "ازسرگیری استراحت‌ها",
     "indefinitely": "تا ابد",
     "untilMorning": "تا صبح",
@@ -109,7 +118,7 @@
     "resumingBreaks": "در حال ادامهٔ استراحت‌ها",
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) تا استراحت طولانی",
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) تا استراحت کوتاه",
-    "toolTipHeader": "استرچلی - برنامه یادآور زمان استراحت"
+    "toolTipHeader": "Breaksmith - برنامه یادآور زمان استراحت"
   },
   "utils": {
     "none_one": "{{count}}",
@@ -144,7 +153,9 @@
     "openPreferences": "باز کردن تنظیمات",
     "viewTutorial": "مشاهده راهنما",
     "breakTimeReminderApp": "برنامه یادآور استراحت",
-    "title": "به استرچلی خوش آمدید"
+    "title": "به Breaksmith خوش آمدید",
+    "importStretchly": "وارد کردن تنظیمات Stretchly",
+    "importFailed": "وارد کردن تنظیمات Stretchly ممکن نشد."
   },
   "process": {
     "newVersionAvailable": "نسخه جدیدی موجود است!"
@@ -196,17 +207,17 @@
     "notifications": "اعلان‌های استراحت‌ها:",
     "title": "تنظیمات پیشرفته",
     "showBreaksAsRegularWindowsTitle": "عمل کردن به عنوان پنجره معمولی:",
-    "cursor": "مکان نما را دنبال کن",
-    "primary": "مانیتور اصلی",
+    "cursor": "نمایشگری که مکان‌نما در آن است",
+    "primary": "فقط نمایشگر اصلی",
     "screen": "مانیتوری که صفحه استراحت را نشان میدهد:",
     "showOnMonitor": "نمایش وقفه‌ها روشن",
     "screenInfo": "وقتی نمایش وقفه ها در همه مانیتورها غیرفعال است، می توانید انتخاب کنید که می خواهید وقفه‌های خود را روی کدام نمایشگر نشان دهید.",
-    "showBreaksAsRegularWindowsInfo": "در صورت فعال بودن، صفحه استراحت استرچلی ظاهر میشود، اما آنها 'Always on top' نیستند و در نوار وظیفه نیز نمایش داده میشوند.",
+    "showBreaksAsRegularWindowsInfo": "در صورت فعال بودن، صفحه استراحت Breaksmith ظاهر میشود، اما آنها 'Always on top' نیستند و در نوار وظیفه نیز نمایش داده میشوند.",
     "showBreaksAsRegularWindows": "نمایش صفحات استراحت، به شکل یک برنامه معمولی",
     "showCurrentTimeInBreaks": "زمان محلی فعلی را در صفحه استراحت نمایش بده",
     "currentTimeInBreaks": "زمان فعلی",
     "showTrayIcon": "نمایش آیکون نوار گزینه",
-    "toShowTrayIcon": "نمایش آیکون استرچلی در نوار گزینه"
+    "toShowTrayIcon": "نمایش آیکون Breaksmith در نوار گزینه"
   },
   "longBreakIdeas": {
     "aau": {

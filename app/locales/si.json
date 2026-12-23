@@ -46,7 +46,10 @@
       "restoreDefaults": "පෙරනිමි යථා තත්වයට පත් කරන්න",
       "allScreens": "සියලු මොනිටර මත විරාම පෙන්වයි",
       "monitorIdleTime": "පද්ධතිය අක්රීය කාලය අධීක්ෂණය කරන්න (පද්ධතිය අක්රීය නම් විවේක නතර කරනු ලැබේ).",
-      "window": "කවුළුව"
+      "window": "කවුළුව",
+      "allMonitors": "සියලු මොනිටර",
+      "secondaryMonitor": "දෙවන මොනිටරය පමණයි",
+      "monitorUnplugged": "සම්බන්ධ කර නැත"
     },
     "schedule": {
       "miniBreaks": "කුඩා විවේක:",
@@ -55,10 +58,25 @@
       "enablePostponeMini": "කුඩා විවේකය සඳහා කල් දැමීම සක්‍රිය කරන්න",
       "miniBreaksInfo": "කුඩා විවේක යනු ඔබට දිගු කිරීමට සහ සන්සුන් වීමට අවස්ථාවක් ලබා දීම සඳහා නිතිපතා ගන්නා කෙටි විවේකයකි.",
       "enableMiniBreaks": "කුඩා විවේක සක්‍රිය කරන්න",
-      "showNotificationBeforeMiniBreak": "කුඩා විවේකය ආරම්භ වීමට පෙර දැනුම්දීම පෙන්වන්න"
+      "showNotificationBeforeMiniBreak": "කුඩා විවේකය ආරම්භ වීමට පෙර දැනුම්දීම පෙන්වන්න",
+      "breaksApart_other": "විවේක"
     },
     "heart": {
       "supportStretchly": "Breaksmith වෙත සහාය වන්න"
+    },
+    "about": {
+      "license": "බලපත්‍රය:",
+      "basedOn": "පදනම් වූයේ:",
+      "supportOriginal": "Stretchly සංවර්ධකයාට සහාය වන්න",
+      "uiDesignBy": "මුල් UI නිර්මාණය:"
     }
+  },
+  "advancedPreferences": {
+    "primary": "ප්‍රධාන මොනිටරය පමණයි",
+    "cursor": "කර්සරය ඇති මොනිටරය"
+  },
+  "welcome": {
+    "importStretchly": "Stretchly සැකසුම් ආයාත කරන්න",
+    "importFailed": "Stretchly සැකසුම් ආයාත කළ නොහැකි විය."
   }
 }

@@ -64,7 +64,11 @@
       "strictModeInfo": "Строгі рэжым не дазваляе прапускаць кароткія або доўгія перапынкі і гартуе дысцыпліну.",
       "showNotificationBeforeLongBreak": "Паказваць апавяшчэнне перад пачаткам доўгага перапынку",
       "enablePostponeLong": "Дазволіць адкладаць доўгія перапынкі",
-      "enableMiniBreaks": "Уключыць кароткія перапынкі"
+      "enableMiniBreaks": "Уключыць кароткія перапынкі",
+      "breaksApart_one": "перапынак",
+      "breaksApart_few": "перапынкі",
+      "breaksApart_many": "перапынкаў",
+      "breaksApart_other": "перапынку"
     },
     "title": "Параметры Breaksmith",
     "settings": {
@@ -77,7 +81,10 @@
       "openAtLogin": "Аўтаматычна запусціць Breaksmith пры ўваходзе ў сістэму",
       "showIdeas": "Паказваць парады фізічных практыкаванняў падчас перапынкаў",
       "fullscreen": "На ўвесь экран",
-      "showBreaksIn": "Паказваць перапынкі як:"
+      "showBreaksIn": "Паказваць перапынкі як:",
+      "allMonitors": "Усе маніторы",
+      "secondaryMonitor": "Толькі другі манітор",
+      "monitorUnplugged": "не падключаны"
     },
     "nav": {
       "theme": "Тэма",
@@ -96,7 +103,11 @@
       "designedBy": "Дызайн значка і інтэрфейса ад Colin Shanley",
       "dot": ".",
       "learnMore": "Каб даведацца больш пра функцыі Breaksmith, глядзіце ў інструкцыю, спампуйце апошнюю версію або звяжыцеся з намі па падтрымку, ",
-      "janH": "Jan Hovancik"
+      "janH": "Jan Hovancik",
+      "license": "Ліцэнзія:",
+      "basedOn": "На аснове",
+      "supportOriginal": "Падтрымаць распрацоўшчыка Stretchly",
+      "uiDesignBy": "Першапачатковы дызайн інтэрфейсу:"
     },
     "heart": {
       "supportStretchly": "Падтрымаць Breaksmith",
@@ -307,11 +318,11 @@
     "showBreaksAsRegularWindows": "Паказваць перапынкі як звычайная вокны",
     "beforeMiniBreak": "Кароткі перапынак:",
     "beforeLongBreak": "Доўгі перапынак:",
-    "primary": "Галоўны манітор",
+    "primary": "Толькі галоўны манітор",
     "notificationsInfo": "Сістэмнае апавяшчэнне паказваецца перад перапынкам, каб вы маглі падрыхтавацца да яго.",
     "maxPostpones": "Колькі разоў можна адкладаць:",
     "0": "Першы манітор",
-    "cursor": "Дзе знаходзіцца курсор",
+    "cursor": "Манітор з курсорам",
     "opacityInfo": "Наколькі непразрыстым мусіць быць акно перапынку?",
     "pauseUntilMorningInfo": "Пазначце да якой гадзіны будзе дзейнічаць \"Паўза да раніцы\".",
     "opacityTheme": "Празрыстасць тэмы:",
@@ -358,7 +369,9 @@
     "title": "Вітаем у Breaksmith",
     "viewTutorial": "Глядзець інструкцыю",
     "breakTimeReminderApp": "Праграма напамінаў пра перапынкі",
-    "openPreferences": "Адкрыць параметры"
+    "openPreferences": "Адкрыць параметры",
+    "importStretchly": "Імпартаваць налады Stretchly",
+    "importFailed": "Не ўдалося імпартаваць налады Stretchly."
   },
   "process": {
     "newVersionAvailable": "Новая версія ў наяўнасьці!"

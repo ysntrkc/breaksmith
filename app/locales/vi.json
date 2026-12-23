@@ -45,7 +45,10 @@
       "monitorDnd": "Hiển thị Giải lao ngay cả trong chế độ Không làm phiền",
       "language": "Lựa chọn ngôn ngữ:",
       "restoreDefaults": "Khôi phục mặc định",
-      "window": "Cửa sổ"
+      "window": "Cửa sổ",
+      "allMonitors": "Tất cả màn hình",
+      "secondaryMonitor": "Chỉ màn hình phụ",
+      "monitorUnplugged": "chưa kết nối"
     },
     "schedule": {
       "enableMiniBreaks": "Kích hoạt Giải lao ngắn",
@@ -64,7 +67,8 @@
       "strictModeInfo": "Chế độ này không cho phép bạn bỏ qua các khoảng Giải lao ngắn, dài và được thiết kế để giúp giữ kỷ luật.",
       "enableStrictLong": "Kích hoạt Chế độ nghiêm ngặt cho các khoảng giải lao dài",
       "enableStrictMini": "Kích hoạt Chế độ nghiêm ngặt cho các khoảng giải lao ngắn",
-      "cantDisableBoth": "Không thể tắt cả hai loại Giải lao"
+      "cantDisableBoth": "Không thể tắt cả hai loại Giải lao",
+      "breaksApart_other": "lần giải lao"
     },
     "theme": {
       "monochrome": "Đơn sắc",
@@ -94,7 +98,11 @@
       "checkNewVersion": "Tự động kiểm tra phiên bản cập nhật của ứng dụng",
       "learnMore": "Để tìm hiểu thêm về các tính năng của Breaksmith, hãy xem hướng dẫn, tải xuống phiên bản mới nhất hoặc liên hệ với chúng tôi để được hỗ trợ, ",
       "janH": "Jan Hovancik cute",
-      "designedBy": "Biểu tượng và Giao diện người dùng thiết kế bởi Colin Shanley"
+      "designedBy": "Biểu tượng và Giao diện người dùng thiết kế bởi Colin Shanley",
+      "license": "Giấy phép:",
+      "basedOn": "Dựa trên",
+      "supportOriginal": "Ủng hộ nhà phát triển Stretchly",
+      "uiDesignBy": "Thiết kế giao diện gốc:"
     },
     "title": "Tuỳ chọn Breaksmith",
     "heart": {
@@ -156,8 +164,8 @@
     "showBreaksAsRegularWindows": "Hiển thị Giải lao ở dạng cửa sổ thông thường",
     "screen": "Màn hình hiển thị Giải lao:",
     "showOnMonitor": "Hiển thị Giải lao trên",
-    "primary": "Màn hình chính",
-    "cursor": "Theo dõi con trỏ",
+    "primary": "Chỉ màn hình chính",
+    "cursor": "Màn hình có con trỏ",
     "showTrayIcon": "Hiển thị biểu tượng thanh thực đơn",
     "toShowTrayIcon": "Hiển thị biểu tượng Breaksmith trên thanh thực đơn",
     "currentTimeInBreaks": "Thời điểm hiện tại",
@@ -168,7 +176,9 @@
     "getStarted": "Bắt đầu",
     "breakTimeReminderApp": "Ứng dụng nhắc giờ giải lao",
     "viewTutorial": "Xem Hướng dẫn sử dụng",
-    "openPreferences": "Mở tuỳ chọn"
+    "openPreferences": "Mở tuỳ chọn",
+    "importStretchly": "Nhập cài đặt từ Stretchly",
+    "importFailed": "Không thể nhập cài đặt từ Stretchly."
   },
   "statusMessages": {
     "indefinitely": "Vô thời hạn",

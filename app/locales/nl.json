@@ -46,7 +46,10 @@
       "monitorIdleTime": "Controleer inactieve tijd van het systeem (aftellen wordt gepauzeerd als het systeem inactief is).",
       "monitorDnd": "Toon pauzes in Niet Storen modus",
       "language": "Selecteer taal:",
-      "restoreDefaults": "Standaardinstellingen herstellen"
+      "restoreDefaults": "Standaardinstellingen herstellen",
+      "allMonitors": "Alle monitoren",
+      "secondaryMonitor": "Alleen de secundaire monitor",
+      "monitorUnplugged": "niet verbonden"
     },
     "schedule": {
       "miniBreaks": "Mini pauzes:",
@@ -65,7 +68,8 @@
       "enableStrictMini": "Strenge Modus inschakelen voor Mini pauzes",
       "enableStrictLong": "Strenge Modus inschakelen voor Lange pauzes",
       "cantDisableBoth": "Het is niet mogelijk om allebei de pauze soorten uit te schakelen",
-      "enableMiniBreaks": "Mini pauzes inschakelen"
+      "enableMiniBreaks": "Mini pauzes inschakelen",
+      "breaksApart_other": "pauzes"
     },
     "theme": {
       "appearance": "Uiterlijk:",
@@ -96,7 +100,11 @@
       "developedBy": "Ontwikkeld door",
       "janH": "Jan Hovancik",
       "designedBy": "Pictogram en UI ontwerp door Colin Shanley",
-      "checkNewVersion": "Controleer automatisch voor updates"
+      "checkNewVersion": "Controleer automatisch voor updates",
+      "license": "Licentie:",
+      "basedOn": "Gebaseerd op",
+      "supportOriginal": "Steun de ontwikkelaar van Stretchly",
+      "uiDesignBy": "Oorspronkelijk UI-ontwerp:"
     },
     "heart": {
       "loveStretchly": "Hou je van Breaksmith?",
@@ -152,8 +160,8 @@
     "breakWindowHeight": "Hoogte:",
     "opacity": "Ondoorzichtigheid:",
     "showBreaksAsRegularWindowsInfo": "Wanneer ingeschakeld kunnen Pauze schermen een actief venster worden, ze zullen niet meer 'altijd bovenaan' zijn, en zullen in de taakbalk verschijnen.",
-    "cursor": "Volg cursor",
-    "primary": "Primaire monitor",
+    "cursor": "Monitor met de cursor",
+    "primary": "Alleen de primaire monitor",
     "showOnMonitor": "Pauzes tonen aan",
     "screenInfo": "Wanneer het tonen van pauzes op alle schermen uitgeschakeld is kan je kiezen op welk scherm je de Pauzes wil laten zien.",
     "showBreaksAsRegularWindows": "Toon pauzes als een gewoon venster",
@@ -188,7 +196,9 @@
     "breakTimeReminderApp": "Pauze herinnering app",
     "viewTutorial": "Bekijk Tutorial",
     "openPreferences": "Open Instellingen",
-    "getStarted": "Begin"
+    "getStarted": "Begin",
+    "importStretchly": "Stretchly-instellingen importeren",
+    "importFailed": "De Stretchly-instellingen konden niet worden geïmporteerd."
   },
   "statusMessages": {
     "paused": "Gepauzeerd",

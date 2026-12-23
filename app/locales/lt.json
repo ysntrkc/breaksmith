@@ -57,7 +57,11 @@
       "latestVersion": "Naujausia versija ",
       "version": "Versija ",
       "checkNewVersion": "Automatiškai tikrinti, ar yra programos atnaujinimų",
-      "learnMore": "Jei norite sužinoti daugiau apie Breaksmith funkcijas, peržiūrėkite pamoką, atsisiųskite naujausią versiją arba susisiekite su mumis dėl pagalbos, "
+      "learnMore": "Jei norite sužinoti daugiau apie Breaksmith funkcijas, peržiūrėkite pamoką, atsisiųskite naujausią versiją arba susisiekite su mumis dėl pagalbos, ",
+      "license": "Licencija:",
+      "basedOn": "Sukurta pagal",
+      "supportOriginal": "Paremti „Stretchly“ kūrėją",
+      "uiDesignBy": "Pradinis sąsajos dizainas:"
     },
     "schedule": {
       "enableStrictLong": "Įjungti griežtą veikseną ilgoms pertraukoms",
@@ -76,7 +80,10 @@
       "longBreaks": "Ilgos pertraukos:",
       "every": "Kas:",
       "enablePostponeMini": "Įgalinti trumpos pertraukėlė atidėjimą",
-      "showNotificationBeforeMiniBreak": "Rodyti pranešimą prieš prasidedant trumpai pertraukėlei"
+      "showNotificationBeforeMiniBreak": "Rodyti pranešimą prieš prasidedant trumpai pertraukėlei",
+      "breaksApart_one": "pertrauką",
+      "breaksApart_few": "pertraukas",
+      "breaksApart_other": "pertraukų"
     },
     "settings": {
       "restoreDefaults": "Atkurti numatytąsias reikšmes",
@@ -88,7 +95,10 @@
       "window": "Langu",
       "showBreaksIn": "Rodo pertraukėles po:",
       "openAtLogin": "Automatiškai paleisti Breaksmith prisijungus prie kompiuterio",
-      "monitorIdleTime": "Stebėti sistemos neveikimo laiką (pertraukos pristabdomos, jei sistema neveikia)."
+      "monitorIdleTime": "Stebėti sistemos neveikimo laiką (pertraukos pristabdomos, jei sistema neveikia).",
+      "allMonitors": "Visi ekranai",
+      "secondaryMonitor": "Tik antrinis ekranas",
+      "monitorUnplugged": "neprijungtas"
     },
     "nav": {
       "heart": "Prisidėk / paremk",
@@ -113,7 +123,9 @@
     "breakTimeReminderApp": "Prisimink pertraukėles",
     "viewTutorial": "Peržiūrėti pamoką",
     "openPreferences": "Atverti nuostatas",
-    "getStarted": "Pradėti"
+    "getStarted": "Pradėti",
+    "importStretchly": "Importuoti „Stretchly“ nustatymus",
+    "importFailed": "Nepavyko importuoti „Stretchly“ nustatymų."
   },
   "advancedPreferences": {
     "0": "Pirmas ekranas",
@@ -150,7 +162,7 @@
     "showOnMonitor": "Rodyti pertraukėles",
     "screenInfo": "Kai pertraukų rodymas visuose monitoriuose yra išjungtas, galite pasirinkti, kuriame monitoriuje norite rodyti pertraukėles.",
     "showBreaksAsRegularWindows": "Rodyti pertraukėles kaip įprastus langus",
-    "primary": "Pagrindinis ekranas",
+    "primary": "Tik pagrindinis ekranas",
     "screen": "Ekranas pertraukoms:",
     "miniBreakStartSound": "Groti pertraukos pabaigos garsą ir trumpos pertraukėlės pradžioje",
     "miniBreaks": "Trumpos pertraukėlės:",
@@ -162,7 +174,7 @@
     "pauseAfter": "Padarykite pertrauką po:",
     "light": "Šviesi",
     "dark": "Tamsi",
-    "cursor": "Sekti žymeklį",
+    "cursor": "Ekranas, kuriame yra žymeklis",
     "longBreakStartSound": "Groti pertraukos pabaigos garsą ir ilgos pertraukos pradžioje",
     "naturalBreaks": "Natūralios pertraukos:",
     "appearance": "Išvaizda:",

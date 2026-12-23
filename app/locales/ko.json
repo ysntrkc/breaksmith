@@ -46,7 +46,10 @@
       "monitorIdleTime": "시스템 유휴 시간 모니터링 (시스템이 유휴 상태일 경우 휴식 일시 중지).",
       "monitorDnd": "방해금지 모드에서도 휴식 표시",
       "language": "언어 선택:",
-      "restoreDefaults": "기본값 복원"
+      "restoreDefaults": "기본값 복원",
+      "allMonitors": "모든 모니터",
+      "secondaryMonitor": "보조 모니터만",
+      "monitorUnplugged": "연결되지 않음"
     },
     "schedule": {
       "miniBreaks": "짧은 휴식:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "엄격 모드는 짧은 휴식이나 긴 휴식을 건너뛸 수 없게 하여, 규칙적인 휴식 습관을 들이는 데 도움이 됩니다.",
       "enableStrictMini": "짧은 휴식 엄격 모드 활성화",
       "enableStrictLong": "긴 휴식 엄격 모드 활성화",
-      "cantDisableBoth": "두 가지 유형의 휴식을 모두 비활성화할 수 없습니다."
+      "cantDisableBoth": "두 가지 유형의 휴식을 모두 비활성화할 수 없습니다.",
+      "breaksApart_other": "회 휴식마다"
     },
     "theme": {
       "appearance": "외형:",
@@ -96,7 +100,11 @@
       "dot": ".",
       "developedBy": "개발:",
       "janH": "얀 호반치크",
-      "designedBy": "아이콘 및 UI 디자인: 콜린 섀넌"
+      "designedBy": "아이콘 및 UI 디자인: 콜린 섀넌",
+      "license": "라이선스:",
+      "basedOn": "기반 앱:",
+      "supportOriginal": "Stretchly 개발자 후원하기",
+      "uiDesignBy": "원본 UI 디자인:"
     },
     "heart": {
       "loveStretchly": "Breaksmith가 마음에 드시나요?",
@@ -157,8 +165,8 @@
     "screen": "휴식 표시 모니터:",
     "screenInfo": "모든 모니터에 휴식 표시가 비활성화된 경우, 휴식을 표시할 모니터를 선택할 수 있습니다.",
     "showOnMonitor": "휴식 표시 모니터",
-    "primary": "주 모니터",
-    "cursor": "커서 따라가기",
+    "primary": "주 모니터만",
+    "cursor": "커서가 있는 모니터",
     "showTrayIcon": "메뉴바 아이콘 표시",
     "toShowTrayIcon": "메뉴바에 Breaksmith 아이콘 표시",
     "currentTimeInBreaks": "현재 시간",
@@ -182,7 +190,9 @@
     "breakTimeReminderApp": "휴식 시간 알림 앱",
     "viewTutorial": "튜토리얼 보기",
     "openPreferences": "환경설정 열기",
-    "getStarted": "시작하기"
+    "getStarted": "시작하기",
+    "importStretchly": "Stretchly 설정 가져오기",
+    "importFailed": "Stretchly 설정을 가져올 수 없습니다."
   },
   "statusMessages": {
     "paused": "일시 중지됨",

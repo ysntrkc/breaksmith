@@ -47,7 +47,10 @@
       "monitorIdleTime": "Supervisar a inactividade do sistema (deter os descansos si o sistema está inactivo).",
       "monitorDnd": "Amosar descansos incluso no modo Sen molestias",
       "language": "Escoller idioma:",
-      "restoreDefaults": "Restituír opcións por defecto"
+      "restoreDefaults": "Restituír opcións por defecto",
+      "allMonitors": "Todos os monitores",
+      "secondaryMonitor": "Só o monitor secundario",
+      "monitorUnplugged": "non conectado"
     },
     "schedule": {
       "miniBreaks": "Repousos pequenos:",
@@ -66,7 +69,8 @@
       "strictModeInfo": "O modo estrito impide que apraces os repoudos pequenos ou longos, e está deseñado para que mellores na disciplina.",
       "enableStrictMini": "Activar modo estrito para os repousos pequenos",
       "enableStrictLong": "Activiar o modo estrito para os repousos longos",
-      "cantDisableBoth": "Non se poden desactivar os dous tipos de descansos"
+      "cantDisableBoth": "Non se poden desactivar os dous tipos de descansos",
+      "breaksApart_other": "repousos"
     },
     "theme": {
       "appearance": "Aspecto:",
@@ -102,7 +106,11 @@
       "dot": ".",
       "developedBy": "Desenvolto por",
       "janH": "Jan Hovancik",
-      "designedBy": "Deseño da icona e da interfaz de usuario por Colin Shanley"
+      "designedBy": "Deseño da icona e da interfaz de usuario por Colin Shanley",
+      "license": "Licenza:",
+      "basedOn": "Baseado en",
+      "supportOriginal": "Apoiar ao desenvolvedor de Stretchly",
+      "uiDesignBy": "Deseño orixinal da interface:"
     },
     "heart": {
       "loveStretchly": "¿Engaioloute Breaksmith?",
@@ -163,8 +171,8 @@
     "screen": "Monitor para repousos:",
     "screenInfo": "Cando se desactiva a opción de amosar os repousos en todos os monitores, podes escoller en cal queres que se amosen.",
     "showOnMonitor": "Amosar os repousos",
-    "primary": "No monitor principal",
-    "cursor": "No monitor no que esté o cursor",
+    "primary": "Só o monitor principal",
+    "cursor": "No monitor no que estea o cursor",
     "currentTimeInBreaks": "Tempo actual",
     "showCurrentTimeInBreaks": "Amosar a hora local na ventá dos acougos",
     "showTrayIcon": "Amosar icona na bandexa do sistema",
@@ -195,7 +203,9 @@
     "breakTimeReminderApp": "A aplicación para lembrar acougar",
     "viewTutorial": "Ver titorial",
     "openPreferences": "Configurar",
-    "getStarted": "Empezar"
+    "getStarted": "Empezar",
+    "importStretchly": "Importar a configuración de Stretchly",
+    "importFailed": "Non se puido importar a configuración de Stretchly."
   },
   "statusMessages": {
     "paused": "Pausado",

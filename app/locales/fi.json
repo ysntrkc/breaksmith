@@ -46,7 +46,10 @@
       "monitorIdleTime": "Seuraa järjestelmän käyttöä (tauot pysäytetään, jos järjestelmää ei käytetä).",
       "monitorDnd": "Näytä tauot myös Älä häiritse tilassa",
       "language": "Valitse kieli:",
-      "restoreDefaults": "Palauta oletusasetukset"
+      "restoreDefaults": "Palauta oletusasetukset",
+      "allMonitors": "Kaikki näytöt",
+      "secondaryMonitor": "Vain toissijainen näyttö",
+      "monitorUnplugged": "ei yhdistetty"
     },
     "schedule": {
       "miniBreaks": "Minitauot:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "Joustamaton tila estää sinua lykkäämästä minitaukoja tai pitkiä taukoja ja on suunniteltu auttamaan itsekurin kanssa.",
       "enableStrictMini": "Käytä joustamatonta tilaa minitaukojen kanssa.",
       "enableStrictLong": "Käytä joustamatonta tilaa pitkien taukojen kanssa.",
-      "cantDisableBoth": "Molempia taukotyyppejä ei voi poistaa käytöstä samanaikaisesti."
+      "cantDisableBoth": "Molempia taukotyyppejä ei voi poistaa käytöstä samanaikaisesti.",
+      "breaksApart_other": "taukoa"
     },
     "theme": {
       "appearance": "Ulkoasu:",
@@ -95,7 +99,11 @@
       "developedBy": "Kehittänyt",
       "janH": "Jan Hovancik",
       "designedBy": "Kuvakkeen ja käyttöliittymän suunnittelija Colin Shanley",
-      "checkNewVersion": "Tarkista päivitykset automaattisesti"
+      "checkNewVersion": "Tarkista päivitykset automaattisesti",
+      "license": "Lisenssi:",
+      "basedOn": "Perustuu sovellukseen",
+      "supportOriginal": "Tue Stretchlyn kehittäjää",
+      "uiDesignBy": "Alkuperäinen käyttöliittymäsuunnittelu:"
     },
     "heart": {
       "loveStretchly": "Rakasta Breaksmithä?",
@@ -151,9 +159,9 @@
     "3": "Neljäs näyttö",
     "4": "Viides näyttö",
     "showBreaksAsRegularWindows": "Näytä tauko ikkunat perus ikkunoina",
-    "cursor": "Seuraa hiirtä",
+    "cursor": "Näyttö, jossa hiiri on",
     "showTrayIcon": "Näytä ilmoituspalkissa",
-    "primary": "Ensisijainen näyttö",
+    "primary": "Vain ensisijainen näyttö",
     "showCurrentTimeInBreaks": "Näytä paikallinen aika tauko ikkunassa"
   },
   "utils": {
@@ -180,7 +188,9 @@
     "breakTimeReminderApp": "Taukomuistutusaplikaatio",
     "viewTutorial": "Katso tutoriaali",
     "openPreferences": "Avaa asetukset",
-    "getStarted": "Aloita käyttö"
+    "getStarted": "Aloita käyttö",
+    "importStretchly": "Tuo Stretchlyn asetukset",
+    "importFailed": "Stretchlyn asetuksia ei voitu tuoda."
   },
   "statusMessages": {
     "paused": "Pysäytetty",

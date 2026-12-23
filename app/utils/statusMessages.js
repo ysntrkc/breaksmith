@@ -3,8 +3,8 @@ import { formatTimeIn } from './utils.js'
 class StatusMessages {
   constructor ({ breakPlanner, settings, i18next, humanizeDuration }) {
     this.reference = breakPlanner.scheduler.reference
-    this.doNotDisturb = breakPlanner.dndManager.isOnDnd
-    this.appExclusionPause = breakPlanner.appExclusionsManager.isSchedulerCleared
+    this.doNotDisturb = breakPlanner.isStopped && breakPlanner.dndManager.isOnDnd
+    this.appExclusionPause = breakPlanner.isStopped && breakPlanner.appExclusionsManager.isSchedulerCleared
     this.timeLeft = breakPlanner.scheduler.timeLeft
     this.timeToNextBreak = breakPlanner.timeToNextBreak
     this.isPaused = breakPlanner.isPaused

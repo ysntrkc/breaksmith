@@ -17,7 +17,8 @@
       "breakFor": "Istirahat selama:",
       "enableMiniBreaks": "Aktifkan istirahat mini",
       "miniBreaksInfo": "Istirahat mini adalah jeda singkat yang dilakukan secara rutin untuk memberi Anda kesempatan untuk meregangkan tubuh dan bersantai.",
-      "miniBreaks": "Istirahat mini:"
+      "miniBreaks": "Istirahat mini:",
+      "breaksApart_other": "istirahat"
     },
     "theme": {
       "transparentMode": "Aktifkan transparansi",
@@ -59,7 +60,11 @@
       "latestVersion": "Versi terbaru ",
       "version": "Versi ",
       "tagline": "Aplikasi pengingat waktu istirahat",
-      "checkNewVersion": "Periksa pembaruan aplikasi secara otomatis"
+      "checkNewVersion": "Periksa pembaruan aplikasi secara otomatis",
+      "license": "Lisensi:",
+      "basedOn": "Berdasarkan",
+      "supportOriginal": "Dukung pengembang Stretchly",
+      "uiDesignBy": "Desain UI asli:"
     },
     "settings": {
       "restoreDefaults": "Pulihkan pengaturan awal",
@@ -71,7 +76,10 @@
       "fullscreen": "Layar penuh",
       "window": "Jendela",
       "showBreaksIn": "Tampilkan istirahat di:",
-      "openAtLogin": "Jalankan Breaksmith secara otomatis saat masuk"
+      "openAtLogin": "Jalankan Breaksmith secara otomatis saat masuk",
+      "allMonitors": "Semua monitor",
+      "secondaryMonitor": "Hanya monitor kedua",
+      "monitorUnplugged": "tidak terhubung"
     },
     "nav": {
       "heart": "Suka Breaksmith",
@@ -98,7 +106,9 @@
     "openPreferences": "Buka Preferensi",
     "viewTutorial": "Lihat Tutorial",
     "breakTimeReminderApp": "Aplikasi pengingat waktu istirahat",
-    "title": "Selamat datang di Breaksmith"
+    "title": "Selamat datang di Breaksmith",
+    "importStretchly": "Impor pengaturan Stretchly",
+    "importFailed": "Pengaturan Stretchly tidak dapat diimpor."
   },
   "process": {
     "newVersionAvailable": "Versi baru tersedia!"
@@ -172,8 +182,8 @@
     "screenInfo": "Saat tampilkan istirahat di semua monitor dinonaktifkan, Anda dapat memilih monitor mana yang ingin Anda gunakan untuk menampilkan istirahat.",
     "showOnMonitor": "Tampilkan istirahat di",
     "screen": "Monitor untuk istirahat:",
-    "cursor": "Ikuti kursor",
-    "primary": "Monitor utama",
+    "cursor": "Monitor tempat kursor berada",
+    "primary": "Hanya monitor utama",
     "currentTimeInBreaks": "Waktu saat ini",
     "showCurrentTimeInBreaks": "Tampilkan waktu lokal saat ini di jendela istirahat",
     "showTrayIcon": "Tampilkan ikon tray",

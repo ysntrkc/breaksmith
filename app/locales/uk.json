@@ -63,7 +63,11 @@
       "learnMore": "Щоб дізнатися більше про функції Breaksmith, переглянути документацію, завантажити свіжу версію або звернутися за підтримкою, ",
       "latestVersion": "Найновіша версія ",
       "version": "Версія ",
-      "checkNewVersion": "Автоматично перевіряти оновлення"
+      "checkNewVersion": "Автоматично перевіряти оновлення",
+      "license": "Ліцензія:",
+      "basedOn": "На основі",
+      "supportOriginal": "Підтримати розробника Stretchly",
+      "uiDesignBy": "Початковий дизайн інтерфейсу:"
     },
     "schedule": {
       "showNotificationBeforeLongBreak": "Показувати сповіщення перед початком довгої перерви",
@@ -82,7 +86,11 @@
       "breakFor": "Перерва на:",
       "enableMiniBreaks": "Ввімкнути короткі перерви",
       "miniBreaksInfo": "Короткі перерви - регулярні короткі перерви, щоб потягнутися та відпочити.",
-      "miniBreaks": "Короткі перерви:"
+      "miniBreaks": "Короткі перерви:",
+      "breaksApart_one": "перерву",
+      "breaksApart_few": "перерви",
+      "breaksApart_many": "перерв",
+      "breaksApart_other": "перерви"
     },
     "heart": {
       "supportStretchly": "Підтримати Breaksmith",
@@ -100,7 +108,10 @@
       "fullscreen": "На повний екран",
       "window": "Вікні",
       "showBreaksIn": "Показувати перерви у:",
-      "openAtLogin": "Запускати Breaksmith при вході в систему"
+      "openAtLogin": "Запускати Breaksmith при вході в систему",
+      "allMonitors": "Усі монітори",
+      "secondaryMonitor": "Лише додатковий монітор",
+      "monitorUnplugged": "не під’єднано"
     },
     "nav": {
       "heart": "Підтримати Breaksmith",
@@ -119,7 +130,9 @@
     "getStarted": "Почати",
     "openPreferences": "Відкрити налаштування",
     "viewTutorial": "Переглянути інструкцію",
-    "title": "Вітаємо в Breaksmith"
+    "title": "Вітаємо в Breaksmith",
+    "importStretchly": "Імпортувати налаштування Stretchly",
+    "importFailed": "Не вдалося імпортувати налаштування Stretchly."
   },
   "advancedPreferences": {
     "0": "Перший монітор",
@@ -170,8 +183,8 @@
     "notificationsInfo": "Системне сповіщення з'являється завчасно, щоб ви могли підготуватися.",
     "notifications": "Сповіщення про перерви:",
     "title": "Розширені налаштування",
-    "cursor": "Стежити за вказівником",
-    "primary": "Основний монітор",
+    "cursor": "Монітор із вказівником",
+    "primary": "Лише основний монітор",
     "showOnMonitor": "Показувати вікно перерви на",
     "screenInfo": "Якщо відображення вікна перерви на всіх моніторах вимкнене, ви можете вибрати, на якому з них ви хочете показувати це вікно.",
     "screen": "Монітор для вікна перерви:",

@@ -248,6 +248,15 @@ class BreaksPlanner extends EventEmitter {
     this.resume()
   }
 
+  get isStopped () {
+    return this.isPaused || !this.scheduler?.reference
+  }
+
+  get isPausedOrBlocked () {
+    return this.isPaused ||
+      (this.isStopped && (this.dndManager.isOnDnd || this.appExclusionsManager.isSchedulerCleared))
+  }
+
   get scheduledBreakType () {
     const shouldLongBreak = this.settings.get('longBreak')
     const shouldMiniBreak = this.settings.get('miniBreak')
