@@ -1,11 +1,12 @@
 // Script to generate tray icons
-// Requires `@napi-rs/canvas`, `png-to-ico` (npm packages) and, for the `base` step only, the `inkscape` CLI.
+// Requires `@napi-rs/canvas` and `png-to-ico` (npm packages).
 // Install the npm packages before running: `npm install --no-save @napi-rs/canvas png-to-ico`
 // The committed icons were generated with @napi-rs/canvas@1.0.0 and png-to-ico@3.0.1; pin to these
 // versions to reproduce the exact glyph rendering and avoid a noisy regenerated binary diff.
 // Run this script using `node graphics/time-intray-icon-generator.js`
 // You can optionally pass an argument to generate only specific icons:
-// `node graphics/time-intray-icon-generator.js base` - generate base PNGs from SVGs using Inkscape
+// `node graphics/time-intray-icon-generator.js base` - generate base PNGs from SVGs
+// `node graphics/time-intray-icon-generator.js app` - generate the application and installer icons in build/
 // `node graphics/time-intray-icon-generator.js baseico` - generate Windows .ico for the base/paused icons
 // `node graphics/time-intray-icon-generator.js numbers` - generate number overlay icons (0-99)
 // `node graphics/time-intray-icon-generator.js progress` - generate progress overlay icons (0-100)
@@ -14,7 +15,6 @@
 // can pick the crisp native size per display. macOS keeps Template/@2x PNGs and Linux keeps 32px PNGs.
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas'
 import pngToIco from 'png-to-ico'
-import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -140,6 +140,24 @@ const baseIcoNames = [
   'trayMonochromeInverted', 'trayMonochromeInvertedPaused'
 ]
 
+async function renderSvg (svgPath, size) {
+  const image = await loadImage(svgPath)
+  image.width = size
+  image.height = size
+  const { canvas, ctx } = newContext(size)
+  ctx.drawImage(image, 0, 0, size, size)
+  return canvas.toBuffer('image/png')
+}
+
+async function generateApp () {
+  const buildDir = path.join(__dirname, '../build')
+  const svgPath = path.join(__dirname, 'app-icon.svg')
+  fs.writeFileSync(path.join(buildDir, 'icon.png'), await renderSvg(svgPath, 1024))
+  const frames = await Promise.all([16, 24, 32, 48, 64, 128, 256].map(size => renderSvg(svgPath, size)))
+  fs.writeFileSync(path.join(buildDir, 'icon.ico'), await pngToIco(frames))
+  console.log('Application icons generated.')
+}
+
 async function generateBase () {
   const baseIcons = [
     { svg: 'appicon-colour-light-mode.svg', outputs: [{ name: 'tray.png', size: 32 }, { name: 'trayMac.png', size: 16 }, { name: 'trayMac@2x.png', size: 32 }] },
@@ -155,8 +173,7 @@ async function generateBase () {
   for (const icon of baseIcons) {
     const svgPath = path.join(__dirname, icon.svg)
     for (const output of icon.outputs) {
-      const outputPath = path.join(iconsDir, output.name)
-      execSync(`inkscape '${svgPath}' --export-type=png --export-filename='${outputPath}' --export-width=${output.size} --export-height=${output.size} --export-background-opacity=0`)
+      fs.writeFileSync(path.join(iconsDir, output.name), await renderSvg(svgPath, output.size))
       console.log(`Generated ${output.name} (${output.size}x${output.size}) from ${icon.svg}`)
     }
   }
@@ -213,6 +230,8 @@ const generationMode = process.argv[2]
 
 if (generationMode === 'base') {
   await generateBase()
+} else if (generationMode === 'app') {
+  await generateApp()
 } else {
   if (!generationMode || generationMode === 'baseico') await generateBaseIco()
   if (!generationMode || generationMode === 'numbers') await generateNumbers()
