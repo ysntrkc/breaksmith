@@ -15,405 +15,585 @@
 </head>
 
 <body>
+  <div class="titlebar">
+    <img src="images/breaksmith.svg" data-has-dark-version alt="">
+    <span>Breaksmith</span>
+  </div>
   <nav class="navigation">
-    <a href="#" class="active" data-section="settings">
-      <div>
-        <img src="images/preferences/settings.svg">
-        <span data-i18next="preferences.nav.settings"></span>
-      </div>
-    </a>
-    <a href="#" data-section="schedule">
-      <div>
-        <img src="images/preferences/schedule.svg">
-        <span data-i18next="preferences.nav.schedule"></span>
-      </div>
-    </a>
-    <a href="#" data-section="theme">
-      <div>
-        <img src="images/preferences/theme.svg">
-        <span data-i18next="preferences.nav.theme"></span>
-      </div>
-    </a>
-    <a href="#" data-section="about">
-      <div>
-        <img src="images/preferences/about.svg">
-        <span data-i18next="preferences.nav.about"></span>
-      </div>
-    </a>
+    <button type="button" data-section="schedule" data-i18next="preferences.nav.schedule"></button>
+    <button type="button" data-section="theme" data-i18next="preferences.nav.theme"></button>
+    <button type="button" data-section="settings" data-i18next="preferences.nav.settings"></button>
+    <button type="button" data-section="advanced" data-i18next="advancedPreferences.title"></button>
+    <button type="button" data-section="about" data-i18next="preferences.nav.about"></button>
   </nav>
-  <div class="custom-message hidden"></div>
-  <div class="settings">
-    <div class="store-hidden portable-hidden">
-      <input type="checkbox" value="openAtLogin" id="openAtLogin">
-      <label data-i18next="preferences.settings.openAtLogin" for="openAtLogin"></label>
-    </div>
-    <div>
-      <span data-i18next="preferences.settings.showBreaksIn"></span>
-    </div>
-    <div>
-      <input type="radio" value="false" name="fullscreen" id="window">
-      <label data-i18next="preferences.settings.window" for="window"></label>
-      <input type="radio" value="true" name="fullscreen" id="fullscreen">
-      <label data-i18next="preferences.settings.fullscreen" for="fullscreen"></label>
-    </div>
-    <div>
-      <input type="checkbox" value="ideas" id="showIdeas">
-      <label data-i18next="preferences.settings.showIdeas" for="showIdeas"></label>
-    </div>
-    <div>
-      <label data-i18next="advancedPreferences.showOnMonitor" for="breakMonitor"></label>
-      <div class="has-select">
-        <select id="breakMonitor">
-          <option value="all" data-i18next="preferences.settings.allMonitors"></option>
-          <option value="primary" data-i18next="advancedPreferences.primary"></option>
-          <option value="secondary" data-i18next="preferences.settings.secondaryMonitor"></option>
-          <option value="cursor" data-i18next="advancedPreferences.cursor"></option>
-        </select>
+  <main>
+    <div class="custom-message hidden"></div>
+    <section class="schedule hidden">
+      <header>
+        <h1 data-i18next="preferences.nav.schedule"></h1>
+        <p id="daySummary"></p>
+      </header>
+      <div class="rhythm" aria-hidden="true">
+        <div class="bars"></div>
+        <div class="hours"></div>
       </div>
-    </div>
-    <div>
-      <input type="checkbox" value="naturalBreaks" id="monitorIdleTime">
-      <label data-i18next="preferences.settings.monitorIdleTime" for="monitorIdleTime"></label>
-    </div>
-    <div>
-      <input type="checkbox" class="negative" value="monitorDnd" id="monitorDnd">
-      <label data-i18next="preferences.settings.monitorDnd" for="monitorDnd"></label>
-    </div>
-    <div>
-      <hr />
-    </div>
-    <div>
-      <label data-i18next="preferences.settings.language" for="language"></label>
-      <div class="has-select">
-        <select name="language" id="language">
-          <!--Keep languages in the alphabet order-->
-          <option value="ajp">اللهجة الأردنية</option>
-          <option value="bg">Български</option>
-          <option value="be">Беларуская мова</option>
-          <option value="bn">বাংলা</option>
-          <option value="ca">Català</option>
-          <option value="cs">Čeština</option>
-          <option value="da">Dansk</option>
-          <option value="de">Deutsch</option>
-          <option value="el">Ελληνικά</option>
-          <option value="en">English</option>
-          <option value="eo">Esperanto</option>
-          <option value="es">Español</option>
-          <option value="et">Eesti keel</option>
-          <option value="fa">فارسی</option>
-          <option value="fi">Suomi</option>
-          <option value="fil">Wikang Filipino</option>
-          <option value="fr">Français</option>
-          <option value="gl">Galego</option>
-          <option value="gu">ગુજરાતી</option>
-          <option value="he">עברית</option>
-          <option value="hi">हिन्दी</option>
-          <option value="hu">Magyar</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="it">Italiano</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-          <option value="lt">Lietuvių</option>
-          <option value="lv">Latviešu</option>
-          <option value="mk">Македонски</option>
-          <option value="nb-NO">Bokmål</option>
-          <option value="nl">Nederlands</option>
-          <option value="np">नेपाली</option>
-          <option value="pl">Polski</option>
-          <option value="pt">Português</option>
-          <option value="pt-BR">Brasileiro</option>
-          <option value="pu">ਪੰਜਾਬੀ</option>
-          <option value="ro">Română</option>
-          <option value="ru">Русский</option>
-          <option value="si">සිංහල</option>
-          <option value="sk">Slovenčina</option>
-          <option value="sl">Slovenščina</option>
-          <option value="sr">српски језик</option>
-          <option value="sv">Svenska</option>
-          <option value="ta">தமிழ்</option>
-          <option value="th">ภาษาไทย</option>
-          <option value="tr">Türkçe</option>
-          <option value="uk">Українська</option>
-          <option value="vi">Tiếng Việt</option>
-          <option value="yi">ייִדיש</option>
-          <option value="zh-CN">简体中文</option>
-          <option value="zh-TW">正體中文</option>
-        </select>
+      <div class="columns">
+        <div class="group">
+          <div class="row heading miniBreak">
+            <h2><label data-i18next="preferences.schedule.miniBreaks" data-plain for="enableMiniBreaks"></label></h2>
+            <input type="checkbox" role="switch" class="enabletype" value="miniBreak" id="enableMiniBreaks">
+          </div>
+          <div class="row duration">
+            <label data-i18next="preferences.schedule.every" data-plain for="miniBreakEvery"></label>
+            <span class="stepper" data-duration="miniBreakInterval">
+              <button type="button" data-direction="-1" tabindex="-1">−</button>
+              <input type="number" id="miniBreakEvery">
+              <button type="button" data-direction="1" tabindex="-1">+</button>
+            </span>
+            <output for="miniBreakEvery"></output>
+          </div>
+          <div class="row duration">
+            <label data-i18next="preferences.schedule.breakFor" data-plain for="miniBreakFor"></label>
+            <span class="stepper" data-duration="miniBreakDuration">
+              <button type="button" data-direction="-1" tabindex="-1">−</button>
+              <input type="number" id="miniBreakFor">
+              <button type="button" data-direction="1" tabindex="-1">+</button>
+            </span>
+            <output for="miniBreakFor"></output>
+          </div>
+          <div class="row">
+            <label data-i18next="preferences.schedule.showNotificationBeforeMiniBreak" for="showNotificationBeforeMiniBreak"></label>
+            <input type="checkbox" role="switch" value="miniBreakNotification" id="showNotificationBeforeMiniBreak">
+          </div>
+          <div class="row">
+            <label data-i18next="preferences.schedule.enablePostponeMini" for="enablePostponeMini"></label>
+            <input type="checkbox" role="switch" value="miniBreakPostpone" id="enablePostponeMini">
+          </div>
+        </div>
+        <div class="group">
+          <div class="row heading longBreak">
+            <h2><label data-i18next="preferences.schedule.longBreaks" data-plain for="enableLongBreaks"></label></h2>
+            <input type="checkbox" role="switch" class="enabletype" value="longBreak" id="enableLongBreaks">
+          </div>
+          <div class="row duration">
+            <label data-i18next="preferences.schedule.every" data-plain for="longBreakEvery"></label>
+            <span class="stepper" data-duration="longBreakInterval">
+              <button type="button" data-direction="-1" tabindex="-1">−</button>
+              <input type="number" id="longBreakEvery">
+              <button type="button" data-direction="1" tabindex="-1">+</button>
+            </span>
+            <output for="longBreakEvery">
+              <span id="longBreakEveryUnit"></span>
+              <span id="longBreakEveryTime"></span>
+            </output>
+          </div>
+          <div class="slots" aria-hidden="true"></div>
+          <div class="row duration">
+            <label data-i18next="preferences.schedule.breakFor" data-plain for="longBreakFor"></label>
+            <span class="stepper" data-duration="longBreakDuration">
+              <button type="button" data-direction="-1" tabindex="-1">−</button>
+              <input type="number" id="longBreakFor">
+              <button type="button" data-direction="1" tabindex="-1">+</button>
+            </span>
+            <output for="longBreakFor"></output>
+          </div>
+          <div class="row">
+            <label data-i18next="preferences.schedule.showNotificationBeforeLongBreak" for="showNotificationBeforeLongBreak"></label>
+            <input type="checkbox" role="switch" value="longBreakNotification" id="showNotificationBeforeLongBreak">
+          </div>
+          <div class="row">
+            <label data-i18next="preferences.schedule.enablePostponeLong" for="enablePostponeLong"></label>
+            <input type="checkbox" role="switch" value="longBreakPostpone" id="enablePostponeLong">
+          </div>
+        </div>
       </div>
-    </div>
-    <div>
-      <hr />
-    </div>
-    <div>
-      <button type="button" data-i18next="preferences.settings.restoreDefaults"></button>
-    </div>
-  </div>
-  <div class="schedule hidden">
-    <div>
-      <span data-i18next="preferences.schedule.miniBreaks">
-      </span>
-    </div>
-    <div>
-      <p data-i18next="preferences.schedule.miniBreaksInfo">
-      </p>
-    </div>
-    <div>
-      <input type="checkbox" class="enabletype" value="miniBreak" id="enableMiniBreaks">
-      <label data-i18next="preferences.schedule.enableMiniBreaks" for="enableMiniBreaks"></label>
-    </div>
-    <div>
-      <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="miniBreakFor"></label>
-      <span class="stepper" data-duration="miniBreakDuration">
-        <button type="button" data-direction="-1" tabindex="-1">−</button>
-        <input type="number" id="miniBreakFor">
-        <button type="button" data-direction="1" tabindex="-1">+</button>
-      </span>
-      <output for="miniBreakFor"></output>
-    </div>
-    <div>
-      <label data-i18next="preferences.schedule.every" data-same-width-label for="miniBreakEvery"></label>
-      <span class="stepper" data-duration="miniBreakInterval">
-        <button type="button" data-direction="-1" tabindex="-1">−</button>
-        <input type="number" id="miniBreakEvery">
-        <button type="button" data-direction="1" tabindex="-1">+</button>
-      </span>
-      <output for="miniBreakEvery"></output>
-    </div>
-    <div>
-      <input type="checkbox" value="miniBreakNotification" id="showNotificationBeforeMiniBreak">
-      <label data-i18next="preferences.schedule.showNotificationBeforeMiniBreak"
-        for="showNotificationBeforeMiniBreak"></label>
-    </div>
-    <div>
-      <input type="checkbox" value="miniBreakPostpone" id="enablePostponeMini">
-      <label data-i18next="preferences.schedule.enablePostponeMini" for="enablePostponeMini"></label>
-    </div>
-    <div>
-      <hr />
-    </div>
-    <div>
-      <span data-i18next="preferences.schedule.longBreaks">
-      </span>
-    </div>
-    <div>
-      <p data-i18next="preferences.schedule.longBreaksInfo">
-      </p>
-    </div>
-    <div>
-      <input type="checkbox" class="enabletype" value="longBreak" id="enableLongBreaks">
-      <label data-i18next="preferences.schedule.enableLongBreaks" for="enableLongBreaks"></label>
-    </div>
-    <div>
-      <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="longBreakFor"></label>
-      <span class="stepper" data-duration="longBreakDuration">
-        <button type="button" data-direction="-1" tabindex="-1">−</button>
-        <input type="number" id="longBreakFor">
-        <button type="button" data-direction="1" tabindex="-1">+</button>
-      </span>
-      <output for="longBreakFor"></output>
-    </div>
-    <div>
-      <label data-i18next="preferences.schedule.every" data-same-width-label for="longBreakEvery"></label>
-      <span class="stepper" data-duration="longBreakInterval">
-        <button type="button" data-direction="-1" tabindex="-1">−</button>
-        <input type="number" id="longBreakEvery">
-        <button type="button" data-direction="1" tabindex="-1">+</button>
-      </span>
-      <output for="longBreakEvery">
-        <span id="longBreakEveryUnit"></span>
-        <span id="longBreakEveryTime"></span>
-      </output>
-    </div>
-    <div>
-      <input type="checkbox" value="longBreakNotification" id="showNotificationBeforeLongBreak">
-      <label data-i18next="preferences.schedule.showNotificationBeforeLongBreak"
-        for="showNotificationBeforeLongBreak"></label>
-    </div>
-    <div>
-      <input type="checkbox" value="longBreakPostpone" id="enablePostponeLong">
-      <label data-i18next="preferences.schedule.enablePostponeLong" for="enablePostponeLong"></label>
-    </div>
-    <div data-strict-mode>
-      <hr />
-    </div>
-    <div data-strict-mode>
-      <span data-i18next="preferences.schedule.strictMode">
-      </span>
-    </div>
-    <div data-strict-mode>
-      <p data-i18next="preferences.schedule.strictModeInfo">
-      </p>
-    </div>
-    <div data-strict-mode>
-      <input type="checkbox" value="miniBreakStrictMode" id="enableStrictMini">
-      <label data-i18next="preferences.schedule.enableStrictMini" for="enableStrictMini"></label>
-    </div>
-    <div data-strict-mode>
-      <input type="checkbox" value="longBreakStrictMode" id="enableStrictLong">
-      <label data-i18next="preferences.schedule.enableStrictLong" for="enableStrictLong"></label>
-    </div>
-  </div>
-  <div class="theme hidden">
-    <div>
-      <span data-i18next="preferences.theme.appearance">
-      </span>
-    </div>
-    <div class="appearance">
-      <input type="radio" value="#478484" name="longBreakColor" id="greenClouds">
-      <label data-i18next="preferences.theme.greenClouds" for="greenClouds"></label>
-    </div>
-    <div class="appearance">
-      <input type="radio" value="#633738" name="longBreakColor" id="autumnBeBlessed">
-      <label data-i18next="preferences.theme.autumnBeBlessed" for="autumnBeBlessed"></label>
-    </div>
-
-    <div class="appearance">
-      <input type="radio" value="#FFFFFF" name="longBreakColor" id="snowWhite">
-      <label data-i18next="preferences.theme.snowWhite" for="snowWhite"></label>
-    </div>
-    <div class="appearance">
-      <input type="radio" value="#1D1F21" name="longBreakColor" id="graphiteCrystal">
-      <label data-i18next="preferences.theme.graphiteCrystal" for="graphiteCrystal"></label>
-    </div>
-    <div class="appearance">
-      <input type="radio" value="#A49898" name="longBreakColor" id="coffeeKisses">
-      <label data-i18next="preferences.theme.coffeeKisses" for="coffeeKisses"></label>
-    </div>
-    <div class="appearance">
-      <input type="radio" value="#567890" name="longBreakColor" id="morningSwim">
-      <label data-i18next="preferences.theme.morningSwim" for="morningSwim"></label>
-    </div>
-    <div>
-      <input type="checkbox" value="transparentMode" id="enableTransparency">
-      <label data-i18next="preferences.theme.transparentMode" for="enableTransparency"></label>
-    </div>
-    <div>
-      <hr>
-    </div>
-    <div>
-      <span data-i18next="preferences.theme.sounds">
-      </span>
-    </div>
-    <div>
-      <input type="checkbox" class="negative" value="silentNotifications" id="enableSounds">
-      <label data-i18next="preferences.theme.enableSounds" for="enableSounds"></label>
-    </div>
-    <div class="sounds">
-      <input type="radio" value="crystal-glass" name="longBreakEndSound" id="crystalGlass">
-      <label data-i18next="preferences.theme.crystalGlass" for="crystalGlass"></label>
-      <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
-    </div>
-    <div class="sounds">
-      <input type="radio" value="wind-chime" name="longBreakEndSound" id="windChime">
-      <label data-i18next="preferences.theme.windChime" for="windChime"></label>
-      <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
-    </div>
-    <div class="sounds">
-      <input type="radio" value="tic-toc" name="longBreakEndSound" id="ticToc">
-      <label data-i18next="preferences.theme.ticToc" for="ticToc"></label>
-      <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
-    </div>
-    <div class="sounds">
-      <input type="radio" value="reverie" name="longBreakEndSound" id="reverie">
-      <label data-i18next="preferences.theme.reverie" for="reverie"></label>
-      <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
-    </div>
-    <div>
-      <hr>
-    </div>
-    <div>
-      <span data-i18next="preferences.theme.trayIcon">
-      </span>
-    </div>
-    <div>
-      <div class="has-select">
-        <select name="trayIconStyle" id="trayIconStyle">
-          <option value="default" data-i18next="preferences.theme.trayIconStyleDefault"></option>
-          <option value="time" data-i18next="preferences.theme.trayIconStyleTime"></option>
-          <option value="progress" data-i18next="preferences.theme.trayIconStyleProgress"></option>
-        </select>
+      <div class="group" data-strict-mode>
+        <h2 data-i18next="preferences.schedule.strictMode" data-plain></h2>
+        <p data-i18next="preferences.schedule.strictModeInfo"></p>
+        <div class="columns">
+          <div class="row">
+            <label data-i18next="preferences.schedule.enableStrictMini" for="enableStrictMini"></label>
+            <input type="checkbox" role="switch" value="miniBreakStrictMode" id="enableStrictMini">
+          </div>
+          <div class="row">
+            <label data-i18next="preferences.schedule.enableStrictLong" for="enableStrictLong"></label>
+            <input type="checkbox" role="switch" value="longBreakStrictMode" id="enableStrictLong">
+          </div>
+        </div>
       </div>
-    </div>
-    <div>
-      <input type="radio" value="false" name="useMonochromeTrayIcon" id="colour">
-      <label data-i18next="preferences.theme.colour" for="colour"></label>
-    </div>
-    <div>
-      <input type="radio" value="true" name="useMonochromeTrayIcon" id="monochrome">
-      <label data-i18next="preferences.theme.monochrome" for="monochrome"></label>
-    </div>
-  </div>
-  <div class="about hidden">
-    <div>
-      <div>
+    </section>
+    <section class="theme hidden">
+      <h1 data-i18next="preferences.nav.theme"></h1>
+      <div class="group">
+        <h2 data-i18next="preferences.theme.appearance" data-plain></h2>
+        <div class="swatches">
+          <label class="swatch" for="graphiteCrystal">
+            <input type="radio" value="#1D1F21" name="longBreakColor" id="graphiteCrystal">
+            <span data-i18next="preferences.theme.graphiteCrystal"></span>
+          </label>
+          <label class="swatch" for="snowWhite">
+            <input type="radio" value="#FFFFFF" name="longBreakColor" id="snowWhite">
+            <span data-i18next="preferences.theme.snowWhite"></span>
+          </label>
+          <label class="swatch" for="greenClouds">
+            <input type="radio" value="#478484" name="longBreakColor" id="greenClouds">
+            <span data-i18next="preferences.theme.greenClouds"></span>
+          </label>
+          <label class="swatch" for="morningSwim">
+            <input type="radio" value="#567890" name="longBreakColor" id="morningSwim">
+            <span data-i18next="preferences.theme.morningSwim"></span>
+          </label>
+          <label class="swatch" for="autumnBeBlessed">
+            <input type="radio" value="#633738" name="longBreakColor" id="autumnBeBlessed">
+            <span data-i18next="preferences.theme.autumnBeBlessed"></span>
+          </label>
+          <label class="swatch" for="coffeeKisses">
+            <input type="radio" value="#A49898" name="longBreakColor" id="coffeeKisses">
+            <span data-i18next="preferences.theme.coffeeKisses"></span>
+          </label>
+        </div>
+        <div class="row">
+          <label data-i18next="preferences.theme.transparentMode" for="enableTransparency"></label>
+          <input type="checkbox" role="switch" value="transparentMode" id="enableTransparency">
+        </div>
+      </div>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="preferences.theme.sounds" data-plain></h2>
+          <div class="row">
+            <label data-i18next="preferences.theme.enableSounds" for="enableSounds"></label>
+            <input type="checkbox" role="switch" class="negative" value="silentNotifications" id="enableSounds">
+          </div>
+          <div class="row sound">
+            <label class="choice" for="crystalGlass">
+              <input type="radio" value="crystal-glass" name="longBreakEndSound" id="crystalGlass">
+              <span id="crystalGlassName" data-i18next="preferences.theme.crystalGlass"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="crystalGlassName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="windChime">
+              <input type="radio" value="wind-chime" name="longBreakEndSound" id="windChime">
+              <span id="windChimeName" data-i18next="preferences.theme.windChime"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="windChimeName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="ticToc">
+              <input type="radio" value="tic-toc" name="longBreakEndSound" id="ticToc">
+              <span id="ticTocName" data-i18next="preferences.theme.ticToc"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="ticTocName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="reverie">
+              <input type="radio" value="reverie" name="longBreakEndSound" id="reverie">
+              <span id="reverieName" data-i18next="preferences.theme.reverie"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="reverieName"></button>
+          </div>
+        </div>
+        <div class="group">
+          <h2 id="trayIconTitle" data-i18next="preferences.theme.trayIcon" data-plain></h2>
+          <div class="row">
+            <select name="trayIconStyle" id="trayIconStyle" aria-labelledby="trayIconTitle">
+              <option value="default" data-i18next="preferences.theme.trayIconStyleDefault"></option>
+              <option value="time" data-i18next="preferences.theme.trayIconStyleTime"></option>
+              <option value="progress" data-i18next="preferences.theme.trayIconStyleProgress"></option>
+            </select>
+          </div>
+          <div class="choices">
+            <label class="choice" for="colour">
+              <input type="radio" value="false" name="useMonochromeTrayIcon" id="colour">
+              <span data-i18next="preferences.theme.colour"></span>
+            </label>
+            <label class="choice" for="monochrome">
+              <input type="radio" value="true" name="useMonochromeTrayIcon" id="monochrome">
+              <span data-i18next="preferences.theme.monochrome"></span>
+            </label>
+          </div>
+          <div class="row">
+            <label data-i18next="advancedPreferences.toShowTrayIcon" for="toShowTrayIcon"></label>
+            <input type="checkbox" role="switch" value="showTrayIcon" id="toShowTrayIcon">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="settings hidden">
+      <h1 data-i18next="preferences.nav.settings"></h1>
+      <div class="group">
+        <div class="row store-hidden portable-hidden">
+          <label data-i18next="preferences.settings.openAtLogin" for="openAtLogin"></label>
+          <input type="checkbox" role="switch" value="openAtLogin" id="openAtLogin">
+        </div>
+        <div class="row">
+          <label data-i18next="preferences.settings.showIdeas" for="showIdeas"></label>
+          <input type="checkbox" role="switch" value="ideas" id="showIdeas">
+        </div>
+        <div class="row">
+          <label data-i18next="preferences.settings.monitorIdleTime" for="monitorIdleTime"></label>
+          <input type="checkbox" role="switch" value="naturalBreaks" id="monitorIdleTime">
+        </div>
+        <div class="row">
+          <label data-i18next="preferences.settings.monitorDnd" for="monitorDnd"></label>
+          <input type="checkbox" role="switch" class="negative" value="monitorDnd" id="monitorDnd">
+        </div>
+      </div>
+      <div class="group">
+        <div class="row">
+          <span data-i18next="preferences.settings.showBreaksIn" data-plain></span>
+          <div class="choices">
+            <label class="choice" for="window">
+              <input type="radio" value="false" name="fullscreen" id="window">
+              <span data-i18next="preferences.settings.window"></span>
+            </label>
+            <label class="choice" for="fullscreen">
+              <input type="radio" value="true" name="fullscreen" id="fullscreen">
+              <span data-i18next="preferences.settings.fullscreen"></span>
+            </label>
+          </div>
+        </div>
+        <div class="row">
+          <label data-i18next="advancedPreferences.showOnMonitor" data-plain for="breakMonitor"></label>
+          <select id="breakMonitor">
+            <option value="all" data-i18next="preferences.settings.allMonitors"></option>
+            <option value="primary" data-i18next="advancedPreferences.primary"></option>
+            <option value="secondary" data-i18next="preferences.settings.secondaryMonitor"></option>
+            <option value="cursor" data-i18next="advancedPreferences.cursor"></option>
+          </select>
+        </div>
+      </div>
+      <div class="group">
+        <div class="row">
+          <label data-i18next="preferences.settings.language" data-plain for="language"></label>
+          <select name="language" id="language">
+            <!--Keep languages in the alphabet order-->
+            <option value="ajp">اللهجة الأردنية</option>
+            <option value="bg">Български</option>
+            <option value="be">Беларуская мова</option>
+            <option value="bn">বাংলা</option>
+            <option value="ca">Català</option>
+            <option value="cs">Čeština</option>
+            <option value="da">Dansk</option>
+            <option value="de">Deutsch</option>
+            <option value="el">Ελληνικά</option>
+            <option value="en">English</option>
+            <option value="eo">Esperanto</option>
+            <option value="es">Español</option>
+            <option value="et">Eesti keel</option>
+            <option value="fa">فارسی</option>
+            <option value="fi">Suomi</option>
+            <option value="fil">Wikang Filipino</option>
+            <option value="fr">Français</option>
+            <option value="gl">Galego</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="he">עברית</option>
+            <option value="hi">हिन्दी</option>
+            <option value="hu">Magyar</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="lt">Lietuvių</option>
+            <option value="lv">Latviešu</option>
+            <option value="mk">Македонски</option>
+            <option value="nb-NO">Bokmål</option>
+            <option value="nl">Nederlands</option>
+            <option value="np">नेपाली</option>
+            <option value="pl">Polski</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Brasileiro</option>
+            <option value="pu">ਪੰਜਾਬੀ</option>
+            <option value="ro">Română</option>
+            <option value="ru">Русский</option>
+            <option value="si">සිංහල</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="sr">српски језик</option>
+            <option value="sv">Svenska</option>
+            <option value="ta">தமிழ்</option>
+            <option value="th">ภาษาไทย</option>
+            <option value="tr">Türkçe</option>
+            <option value="uk">Українська</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="yi">ייִדיש</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">正體中文</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="restoreDefaults" data-i18next="preferences.settings.restoreDefaults"></button>
+    </section>
+    <section class="advanced hidden">
+      <h1 data-i18next="advancedPreferences.title"></h1>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.appearance" data-plain></h2>
+          <div class="choices">
+            <label class="choice" for="light">
+              <input type="radio" value="light" name="themeSource" id="light">
+              <span data-i18next="advancedPreferences.light"></span>
+            </label>
+            <label class="choice" for="dark">
+              <input type="radio" value="dark" name="themeSource" id="dark">
+              <span data-i18next="advancedPreferences.dark"></span>
+            </label>
+            <label class="choice" for="system">
+              <input type="radio" value="system" name="themeSource" id="system">
+              <span data-i18next="advancedPreferences.system"></span>
+            </label>
+          </div>
+        </div>
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.currentTimeInBreaks" data-plain></h2>
+          <div class="row">
+            <label data-i18next="advancedPreferences.showCurrentTimeInBreaks" for="showCurrentTimeInBreaks"></label>
+            <input type="checkbox" role="switch" value="currentTimeInBreaks" id="showCurrentTimeInBreaks">
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <h2 data-i18next="advancedPreferences.notifications" data-plain></h2>
+        <p data-i18next="advancedPreferences.notificationsInfo"></p>
+        <div class="columns">
+          <div class="row range">
+            <label data-i18next="advancedPreferences.beforeMiniBreak" data-plain for="beforeMiniBreak"></label>
+            <output data-unit="seconds"></output>
+            <input type="range" min="5" max="120" step="5" name="miniBreakNotificationInterval" data-divisor="1000" id="beforeMiniBreak">
+          </div>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.beforeLongBreak" data-plain for="beforeLongBreak"></label>
+            <output data-unit="seconds"></output>
+            <input type="range" min="5" max="120" step="5" name="longBreakNotificationInterval" data-divisor="1000" id="beforeLongBreak">
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <h2 data-i18next="advancedPreferences.breakPostpone" data-plain></h2>
+        <p data-i18next="advancedPreferences.breakPostponeInfo"></p>
+        <div class="columns">
+          <div class="group">
+            <h3 data-i18next="advancedPreferences.miniBreaks" data-plain></h3>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.postponableFor" data-plain for="miniBreakPostponableDurationPercent"></label>
+              <output data-unit="percent"></output>
+              <input type="range" min="5" max="100" step="5" name="miniBreakPostponableDurationPercent" data-divisor="1" id="miniBreakPostponableDurationPercent">
+            </div>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.postponeFor" data-plain for="miniBreakPostponeTime"></label>
+              <output data-unit="minutes"></output>
+              <input type="range" min="1" max="10" step="1" name="miniBreakPostponeTime" data-divisor="60000" id="miniBreakPostponeTime">
+            </div>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.maxPostpones" data-plain for="miniBreakPostponesLimit"></label>
+              <output data-unit="none"></output>
+              <input type="range" min="1" max="5" step="1" name="miniBreakPostponesLimit" data-divisor="1" id="miniBreakPostponesLimit">
+            </div>
+          </div>
+          <div class="group">
+            <h3 data-i18next="advancedPreferences.longBreaks" data-plain></h3>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.postponableFor" data-plain for="longBreakPostponableDurationPercent"></label>
+              <output data-unit="percent"></output>
+              <input type="range" min="5" max="100" step="5" name="longBreakPostponableDurationPercent" data-divisor="1" id="longBreakPostponableDurationPercent">
+            </div>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.postponeFor" data-plain for="longBreakPostponeTime"></label>
+              <output data-unit="minutes"></output>
+              <input type="range" min="1" max="10" step="1" name="longBreakPostponeTime" data-divisor="60000" id="longBreakPostponeTime">
+            </div>
+            <div class="row range">
+              <label data-i18next="advancedPreferences.maxPostpones" data-plain for="longBreakPostponesLimit"></label>
+              <output data-unit="none"></output>
+              <input type="range" min="1" max="5" step="1" name="longBreakPostponesLimit" data-divisor="1" id="longBreakPostponesLimit">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.naturalBreaks" data-plain></h2>
+          <p data-i18next="advancedPreferences.naturalBreaksInfo"></p>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.pauseAfter" data-plain for="pauseAfter"></label>
+            <output data-unit="minutes"></output>
+            <input type="range" min="1" max="10" step="1" name="naturalBreaksInactivityResetTime" data-divisor="60000" id="pauseAfter">
+          </div>
+        </div>
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.pauseUntilMorning" data-plain></h2>
+          <p data-i18next="advancedPreferences.pauseUntilMorningInfo"></p>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.pauseUntil" data-plain for="pauseUntil"></label>
+            <output data-unit="oclock"></output>
+            <input type="range" min="3" max="10" step="1" name="morningHour" data-divisor="1" id="pauseUntil">
+          </div>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.breakWindowSize" data-plain></h2>
+          <p data-i18next="advancedPreferences.breakWindowSizeInfo"></p>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.breakWindowWidth" data-plain for="breakWindowWidth"></label>
+            <output data-unit="percent"></output>
+            <input type="range" min="40" max="99" step="1" name="breakWindowWidth" data-divisor="0.01" id="breakWindowWidth">
+          </div>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.breakWindowHeight" data-plain for="breakWindowHeight"></label>
+            <output data-unit="percent"></output>
+            <input type="range" min="40" max="99" step="1" name="breakWindowHeight" data-divisor="0.01" id="breakWindowHeight">
+          </div>
+        </div>
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.opacityTheme" data-plain></h2>
+          <p data-i18next="advancedPreferences.opacityInfo"></p>
+          <div class="row range">
+            <label data-i18next="advancedPreferences.opacity" data-plain for="opacity"></label>
+            <output data-unit="percent"></output>
+            <input type="range" min="5" max="100" step="5" name="opacity" data-divisor="0.01" id="opacity">
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <h2 data-i18next="advancedPreferences.sounds" data-plain></h2>
+        <div class="row">
+          <label data-i18next="advancedPreferences.miniBreakStartSound" data-plain for="miniBreakStartSound"></label>
+          <select name="miniBreakStartSound" id="miniBreakStartSound">
+            <option value="silence" data-i18next="preferences.theme.silence"></option>
+            <option value="crystal-glass" data-i18next="preferences.theme.crystalGlass"></option>
+            <option value="wind-chime" data-i18next="preferences.theme.windChime"></option>
+            <option value="tic-toc" data-i18next="preferences.theme.ticToc"></option>
+            <option value="reverie" data-i18next="preferences.theme.reverie"></option>
+          </select>
+        </div>
+        <div class="row">
+          <label data-i18next="advancedPreferences.longBreakStartSound" data-plain for="longBreakStartSound"></label>
+          <select name="longBreakStartSound" id="longBreakStartSound">
+            <option value="silence" data-i18next="preferences.theme.silence"></option>
+            <option value="crystal-glass" data-i18next="preferences.theme.crystalGlass"></option>
+            <option value="wind-chime" data-i18next="preferences.theme.windChime"></option>
+            <option value="tic-toc" data-i18next="preferences.theme.ticToc"></option>
+            <option value="reverie" data-i18next="preferences.theme.reverie"></option>
+          </select>
+        </div>
+        <div class="row range">
+          <label data-i18next="advancedPreferences.volume" data-plain for="volume"></label>
+          <output data-unit="percent"></output>
+          <input type="range" min="5" max="100" step="5" name="volume" data-divisor="0.01" id="volume">
+        </div>
+      </div>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.customIdeas" data-plain></h2>
+          <p data-i18next="advancedPreferences.customIdeasInfo"></p>
+          <div class="row">
+            <label data-i18next="advancedPreferences.useIdeasFromSettings" for="useIdeasFromSettings"></label>
+            <input type="checkbox" role="switch" value="useIdeasFromSettings" id="useIdeasFromSettings">
+          </div>
+        </div>
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.showBreaksAsRegularWindowsTitle" data-plain></h2>
+          <p data-i18next="advancedPreferences.showBreaksAsRegularWindowsInfo"></p>
+          <div class="row">
+            <label data-i18next="advancedPreferences.showBreaksAsRegularWindows" for="showBreaksAsRegularWindows"></label>
+            <input type="checkbox" role="switch" value="showBreaksAsRegularWindows" id="showBreaksAsRegularWindows">
+          </div>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.newVersion" data-plain></h2>
+          <div class="row">
+            <label data-i18next="advancedPreferences.newVersionNotification" for="newVersionNotification"></label>
+            <input type="checkbox" role="switch" value="notifyNewVersion" id="newVersionNotification">
+          </div>
+        </div>
+        <div class="group">
+          <h2 data-i18next="advancedPreferences.welcomeWindow" data-plain></h2>
+          <div class="row">
+            <label data-i18next="advancedPreferences.showWelcomeWindow" for="showWelcomeWindow"></label>
+            <input type="checkbox" role="switch" value="isFirstRun" id="showWelcomeWindow">
+          </div>
+        </div>
+      </div>
+      <div class="group win32-hidden linux-hidden">
+        <h2 data-i18next="advancedPreferences.useKioskModeTitle" data-plain></h2>
+        <p data-i18next="advancedPreferences.useKioskModeInfo"></p>
+        <div class="row">
+          <label data-i18next="advancedPreferences.useKioskMode" for="useKioskMode"></label>
+          <input type="checkbox" role="switch" value="useKioskMode" id="useKioskMode">
+        </div>
+      </div>
+    </section>
+    <section class="about hidden">
+      <div class="brand">
         <img src="images/breaksmith.svg" data-has-dark-version alt="Breaksmith logo">
-        <span>Breaksmith</span>
+        <div>
+          <h1>Breaksmith</h1>
+          <p data-i18next="preferences.about.tagline"></p>
+        </div>
       </div>
-      <span data-i18next="preferences.about.tagline"></span>
-    </div>
-    <div>
-      <span data-i18next="preferences.about.version"></span>
-      <span class="version"></span>
-    </div>
-    <div>
-      <input type="checkbox" value="checkNewVersion" id="checkNewVersion">
-      <label data-i18next="preferences.about.checkNewVersion" for="checkNewVersion"></label>
-      <br />(<span data-i18next="preferences.about.latestVersion"></span>
-      <span class="latest-version"></span>)
-    </div>
-    <div>
-      <img src="images/preferences/home.svg" data-has-dark-version alt="Home">
-      <div>
-        <a href="https://github.com/ysntrkc/breaksmith">github.com/ysntrkc/breaksmith</a>
-        <br />
-        <span data-i18next="preferences.about.license"></span>
-        <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE">AGPL-3.0</a>
-        <br />
-        <a href="mailto:yasintarakci42@gmail.com">yasintarakci42@gmail.com</a>
+      <div class="group">
+        <p><span data-i18next="preferences.about.version"></span> <span class="version"></span></p>
+        <div class="row update-check">
+          <div>
+            <label data-i18next="preferences.about.checkNewVersion" for="checkNewVersion"></label>
+            <p><span data-i18next="preferences.about.latestVersion"></span> <span class="latest-version"></span></p>
+          </div>
+          <input type="checkbox" role="switch" value="checkNewVersion" id="checkNewVersion">
+        </div>
       </div>
-    </div>
-    <div class="debug">
-      <div class="hidden">
-        <p id="to-copy">
-          breakPlanner: {reference: <span id="reference"></span>,
-          timeleft: <span id="timeleft"></span>,
-          breakNumber: <span id="breakNumber"></span>,
-          postponesNumber: <span id="postponesNumber"></span>,
-          Do Not Disturb: <span id="donotdisturb"></span>}
-          <br />
-          <span data-preferences-file>
-          settingsFile: <a href="" class="file" id="settingsfile"></a>
-          <br />
-          imagesFolder: <a href="" class="file" id="imagesfolder"></a>
-          <br />
-          audioFolder: <a href="" class="file" id="audiofolder"></a>
-          <br />
-          </span>
-          logsFile: <a href="" class="file" id="logsfile"></a>
-          <br />Node.js: <span id="node"></span>,
-          Chromium: <span id="chrome"></span>,
-          Electron: <span id="electron"></span>
-          <br />OS: <span id="platform"></span><span class="linux-hidden darwin-hidden">,
-            Windows Store: <span id="windowsStore"></span>,
-            Windows Portable: <span id="windowsPortable"></span></span>
-        </p>
+      <div class="group">
+        <p><a href="https://github.com/ysntrkc/breaksmith">github.com/ysntrkc/breaksmith</a></p>
         <p>
-          <button>copy to clipboard</button>
+          <span data-i18next="preferences.about.license"></span>
+          <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE">AGPL-3.0</a>
+        </p>
+        <p><a href="mailto:yasintarakci42@gmail.com">yasintarakci42@gmail.com</a></p>
+        <p>
+          <span data-i18next="preferences.about.basedOn"></span>
+          <a href="https://hovancik.net/stretchly/">Stretchly</a>
+          (© Jan Hovancik, <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE-STRETCHLY">BSD-2-Clause</a>)
+        </p>
+        <p><a data-i18next="preferences.about.supportOriginal" href="https://hovancik.net/stretchly/sponsor"></a></p>
+        <p>
+          <span data-i18next="preferences.about.uiDesignBy"></span>
+          <a href="http://www.colinshanley.com/">Colin Shanley</a>
         </p>
       </div>
-    </div>
-    <div>
-      <span data-i18next="preferences.about.basedOn"></span>
-      <a href="https://hovancik.net/stretchly/">Stretchly</a>
-      (© Jan Hovancik, <a href="https://github.com/ysntrkc/breaksmith/blob/main/LICENSE-STRETCHLY">BSD-2-Clause</a>)
-      <br />
-      <a data-i18next="preferences.about.supportOriginal" href="https://hovancik.net/stretchly/sponsor"></a>
-    </div>
-    <div>
-      <span data-i18next="preferences.about.uiDesignBy"></span>
-      <a href="http://www.colinshanley.com/">Colin Shanley</a>
-    </div>
-  </div>
+      <div class="debug">
+        <div class="hidden">
+          <p id="to-copy">
+            breakPlanner: {reference: <span id="reference"></span>,
+            timeleft: <span id="timeleft"></span>,
+            breakNumber: <span id="breakNumber"></span>,
+            postponesNumber: <span id="postponesNumber"></span>,
+            Do Not Disturb: <span id="donotdisturb"></span>}
+            <br />
+            <span data-preferences-file>
+            settingsFile: <a href="" class="file" id="settingsfile"></a>
+            <br />
+            imagesFolder: <a href="" class="file" id="imagesfolder"></a>
+            <br />
+            audioFolder: <a href="" class="file" id="audiofolder"></a>
+            <br />
+            </span>
+            logsFile: <a href="" class="file" id="logsfile"></a>
+            <br />Node.js: <span id="node"></span>,
+            Chromium: <span id="chrome"></span>,
+            Electron: <span id="electron"></span>
+            <br />OS: <span id="platform"></span><span class="linux-hidden darwin-hidden">,
+              Windows Store: <span id="windowsStore"></span>,
+              Windows Portable: <span id="windowsPortable"></span></span>
+          </p>
+          <p>
+            <button>copy to clipboard</button>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 <script type="module" src="./preferences-renderer.js"></script>
 

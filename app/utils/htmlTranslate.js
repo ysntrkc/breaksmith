@@ -9,7 +9,8 @@ class HtmlTranslate {
         JSON.parse(element.dataset.i18nextOptions)
         element.innerHTML = await window.i18next.t(element.dataset.i18next, JSON.parse(element.dataset.i18nextOptions))
       } else {
-        element.innerHTML = await window.i18next.t(element.dataset.i18next)
+        const text = await window.i18next.t(element.dataset.i18next)
+        element.innerHTML = 'plain' in element.dataset ? text.replace(/\s*[:：]\s*$/, '') : text
       }
     })
     this.document.body.dir = await window.i18next.dir()

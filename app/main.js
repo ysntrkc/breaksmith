@@ -22,6 +22,7 @@ import {
   shouldRelaunchWithX11, shouldSuggestX11OnWayland
 } from './utils/utils.js'
 import IdeasLoader from './utils/ideasLoader.js'
+import { breakSegments } from './utils/rhythm.js'
 import BreaksPlanner from './breaksPlanner.js'
 import AppIcon from './utils/appIcon.js'
 import { UntilMorning } from './utils/untilMorning.js'
@@ -70,6 +71,9 @@ nativeTheme.on('updated', function theThemeHasChanged () {
     return
   }
   updateTray()
+  if (process.platform === 'win32' && preferencesWin) {
+    preferencesWin.setTitleBarOverlay(preferencesTitleBarOverlay())
+  }
 })
 
 let miniBreakIdeas
@@ -84,11 +88,11 @@ let miniBreakWins = null
 let longBreakWins = null
 let preferencesWin = null
 let welcomeWin = null
-let advancedPreferencesWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
 let lastBreak = null
+let breakStarts = []
 let danger = 0
 let updateChecker
 let currentTrayIconPath = null
@@ -583,9 +587,6 @@ async function initialize (isAppStart = true) {
   if (welcomeWin) {
     welcomeWin.webContents.send('renderSettings', settings.store)
   }
-  if (advancedPreferencesWin) {
-    advancedPreferencesWin.webContents.send('renderSettings', settings.store)
-  }
   globalShortcut.unregisterAll()
 
   registerBreakShortcuts({
@@ -782,35 +783,6 @@ function createWelcomeWindow (isAppStart = true) {
   }
 }
 
-function createAdvancedPreferencesWindow () {
-  if (advancedPreferencesWin) {
-    advancedPreferencesWin.show()
-    return
-  }
-  const modalPath = 'file://' + join(__dirname, '/advanced-preferences.html')
-  advancedPreferencesWin = new BrowserWindow({
-    x: displayManager.getDisplayX(-1, 735),
-    y: displayManager.getDisplayY(),
-    width: 735,
-    show: false,
-    autoHideMenuBar: true,
-    icon: windowIconPath(),
-    backgroundColor: 'EDEDED',
-    webPreferences: {
-      preload: join(__dirname, './advanced-preferences-preload.mjs'),
-      sandbox: false
-    }
-  })
-  advancedPreferencesWin.webContents.loadURL(modalPath)
-  advancedPreferencesWin.once('ready-to-show', () => {
-    advancedPreferencesWin.center()
-    advancedPreferencesWin.show()
-  })
-  advancedPreferencesWin.once('closed', () => {
-    advancedPreferencesWin = null
-  })
-}
-
 function planVersionCheck (seconds = 1) {
   if (settings.get('disableAppUpdateFeatures')) return
   if (updateChecker) {
@@ -883,6 +855,7 @@ function startMiniBreak () {
   const idea = nextIdea || (settings.get('ideas') ? miniBreakIdeas.randomElement : [''])
   nextIdea = null
   lastBreak = { type: 'mini', idea }
+  const segments = planBreakSegments('mini')
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -914,7 +887,7 @@ function startMiniBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage, segments]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1048,6 +1021,16 @@ function startMiniBreak () {
   }
 }
 
+function planBreakSegments (type) {
+  const { breakNumber } = breakPlanner
+  const now = Date.now()
+  const position = (breakNumber - 1) % (settings.get('longBreakInterval') + 1) + 1
+  if (position <= 1) breakStarts = []
+  const segments = breakSegments({ type, breakNumber, starts: breakStarts, now, settings: settings.store })
+  breakStarts[position] = now
+  return segments
+}
+
 function startLongBreak () {
   if (longBreakWins) {
     log.warn('Stretchly: Long break already running, not starting Long break')
@@ -1069,6 +1052,7 @@ function startLongBreak () {
   const idea = nextIdea ? (nextIdea.map((val, index) => val || defaultNextIdea[index])) : defaultNextIdea
   nextIdea = null
   lastBreak = { type: 'long', idea }
+  const segments = planBreakSegments('long')
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -1100,7 +1084,7 @@ function startLongBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage, segments]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1461,12 +1445,19 @@ function resumeBreaks (notify = true) {
   updateTray()
 }
 
-function createPreferencesWindow () {
+function preferencesTitleBarOverlay () {
+  return nativeTheme.shouldUseDarkColors
+    ? { color: '#13171a', symbolColor: '#eceff1', height: 40 }
+    : { color: '#e4e8eb', symbolColor: '#1f2933', height: 40 }
+}
+
+function createPreferencesWindow (section = '') {
   if (preferencesWin) {
+    if (section) preferencesWin.webContents.send('show-section', section)
     preferencesWin.show()
     return
   }
-  const modalPath = 'file://' + join(__dirname, '/preferences.html')
+  const modalPath = 'file://' + join(__dirname, '/preferences.html') + (section && `#${section}`)
   const maxHeight = screen
     .getDisplayNearestPoint(screen.getCursorScreenPoint())
     .workAreaSize.height * 0.9
@@ -1475,12 +1466,14 @@ function createPreferencesWindow () {
     show: false,
     backgroundThrottling: false,
     icon: windowIconPath(),
-    width: 600,
-    height: 530,
-    maxHeight: Math.round(maxHeight),
-    x: displayManager.getDisplayX(-1, 600),
-    y: displayManager.getDisplayY(-1, 530),
-    backgroundColor: '#EDEDED',
+    width: 980,
+    height: Math.min(780, Math.round(maxHeight)),
+    minWidth: 720,
+    minHeight: 420,
+    x: displayManager.getDisplayX(-1, 980),
+    y: displayManager.getDisplayY(-1, 780),
+    backgroundColor: preferencesTitleBarOverlay().color,
+    ...(process.platform === 'win32' && { titleBarStyle: 'hidden', titleBarOverlay: preferencesTitleBarOverlay() }),
     webPreferences: {
       preload: join(__dirname, './preferences-preload.mjs'),
       sandbox: false
@@ -1654,7 +1647,7 @@ function getTrayMenuTemplate () {
   }, {
     label: i18next.t('main.advancedPreferences'),
     click: function () {
-      createAdvancedPreferencesWindow()
+      createPreferencesWindow('advanced')
     }
   }, {
     type: 'separator'

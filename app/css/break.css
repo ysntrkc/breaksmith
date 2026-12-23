@@ -14,7 +14,18 @@ body {
 }
 
 body {
+  --break-past: rgba(255, 255, 255, 0.45);
+  --break-well: rgba(255, 255, 255, 0.14);
+  --break-solid: #FFFFFF;
+  --break-solid-text: #1D1F21;
   overflow: hidden;
+}
+
+body.ffffff:not(.has-background-image) {
+  --break-past: #5D7183;
+  --break-well: #E6EAED;
+  --break-solid: #1F2933;
+  --break-solid-text: #FFFFFF;
 }
 
 body.has-background-image {
@@ -24,19 +35,18 @@ body.has-background-image {
 }
 
 .breaks {
-  align-items: center;
   box-sizing: border-box;
   color: #FFFFFF;
-  display: grid;
-  font-family: 'Noto Sans Light', 'Noto Sans Arabic Light',
-    'Noto Sans CJK KR Light',
-    'Noto Sans Devanagari Light',
-    'Noto Sans Gujarati Light', 'Noto Sans Gurmukhi Light',
-    'Noto Sans Hebrew Light';
-  font-weight: 300;
-  grid-template: 85vh 10vh / 100px auto 100px;
-  justify-items: center;
-  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ui-font);
+  height: 100vh;
+  padding: 8vh 6vw 6vh;
+  position: relative;
+}
+
+.ffffff:not(.has-background-image) .breaks {
+  color: #000000;
 }
 
 body.break-health-mode {
@@ -44,100 +54,209 @@ body.break-health-mode {
   transition: box-shadow 450ms ease-out;
 }
 
-.breaks > * {
-  grid-column: 2 / span 1;
+.message {
+  align-items: flex-start;
+  display: flex;
+  flex: 1;
+  gap: 4vw;
+  justify-content: space-between;
+  min-height: 0;
 }
 
-.breaks > :nth-child(1) {
-  text-align: center;
+.ideas {
+  flex: 1;
+  max-width: 980px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-bottom: 0.5em;
 }
 
-.breaks > :nth-child(1) > progress {
-  margin-top: 50px;
+.ideas img {
+  max-height: 40vh;
+  max-width: 100%;
 }
 
-.breaks > :nth-child(1) >  .mini-break-idea {
-  font-size: 30px;
-  letter-spacing: 0.44px;
-  line-height: 46px;
+.mini-break-idea,
+.long-break-idea {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.breaks > :nth-child(1) >  .long-break-idea {
-  font-size: 36px;
-  letter-spacing: 0.52px;
-  line-height: 49px;
+.mini-break-idea {
+  font-size: clamp(28px, 4vw, 72px);
 }
 
-.breaks > :nth-child(1) >  .long-break-text {
-  font-size: 24px;
-  letter-spacing: 0.35px;
-  line-height: 33px;
-  margin-top: 60px;
+.long-break-idea {
+  font-size: clamp(32px, 4.6vw, 88px);
 }
 
-.breaks > :nth-child(2) {
-  font-size: 18px;
-  letter-spacing: 0.26px;
-  line-height: 18px;
+.long-break-text {
+  font-size: clamp(18px, 1.8vw, 32px);
+  line-height: 1.45;
+  margin-top: 2.5vh;
+  max-width: 34em;
 }
 
-.breaks > :nth-child(2) > a:hover {
-  color: #FFFF00;
+.countdown {
+  text-align: end;
 }
 
-.breaks > :nth-child(2) > a img {
-  /* https://codepen.io/sosuke/pen/Pjoqqp */
-  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(288deg) brightness(102%) contrast(102%);
-  height: 20px;
-  padding-left: 20px;
-  width: 20px;
-}
-
-body[dir=rtl] .breaks > :nth-child(2) > a img {
-  padding-left: 0;
-  padding-right: 20px;
-}
-
-.breaks > :nth-child(2) > a:hover img {
-  filter: invert(87%) sepia(71%) saturate(3206%) hue-rotate(359deg) brightness(101%) contrast(103%);
+#progress-clock {
+  font-size: clamp(64px, 10vw, 190px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
 }
 
 #progress-time {
   display: block;
-  font-size: 15px;
-  padding-top: 20px;
+  font-size: clamp(18px, 2vw, 32px);
 }
 
-.ffffff:not(.has-background-image) .breaks {
-  color: #000000;
-}
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) > a:hover {
-  color: #ffffff;
+.without-idea .ideas {
+  display: none;
 }
 
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) > a:hover img,
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) > a:hover {
-  color: #000000;
+.without-idea .message {
+  align-items: center;
 }
 
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) .tiptext,
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) .tiptext  {
-  color: #000000;
-  background-color: #ffffff;
-  border: 1px solid #000000;
+.without-idea .countdown {
+  text-align: start;
 }
 
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) > a img {
-  filter: hue-rotate(288deg) brightness(102%) contrast(102%);
+.without-idea #progress-clock {
+  font-size: min(26vw, 44vh);
 }
 
-.ffffff:not(.has-background-image) .breaks > :nth-child(2) > a:hover img {
-  filter: hue-rotate(359deg) brightness(101%) contrast(103%);
+.segments {
+  display: flex;
+  gap: 6px;
+  margin-top: 4vh;
 }
 
-.breaks > :last-child {
-  bottom: 12px;
+.segment {
+  flex: 1 1 0;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.segment.now {
+  flex-grow: 6;
+  font-weight: 700;
+}
+
+.segment.next.long {
+  flex: 2 0 auto;
+}
+
+.block {
+  background: var(--break-well);
+  border-radius: 10px;
+  height: clamp(56px, 15vh, 150px);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.past .block {
+  background: var(--break-past);
+}
+
+.segment span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+#progress {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+#progress::-webkit-progress-bar {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+#progress::-webkit-progress-value {
+  background: #F07F13;
+  border-radius: 0;
+}
+
+.segments > #progress {
+  height: 15vh;
+}
+
+@media (max-height: 520px) {
+  .breaks {
+    padding-block: 5vh;
+  }
+
+  .segments,
+  .actions {
+    margin-top: 2vh;
+  }
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 4vh;
+  min-height: 48px;
+}
+
+.actions > a {
+  align-items: center;
+  background: var(--break-well);
+  border-radius: 10px;
+  display: inline-flex;
+  font-size: 17px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 24px;
+}
+
+.actions > a:hover {
+  background: var(--break-past);
+}
+
+.ffffff:not(.has-background-image) .actions > a:hover {
+  color: #FFFFFF;
+}
+
+.actions > #close,
+.actions > #finish {
+  background: var(--break-solid);
+  color: var(--break-solid-text);
+}
+
+.actions > #close:hover,
+.actions > #finish:hover {
+  opacity: 0.88;
+}
+
+.actions .tooltip.top .tiptext {
+  font-weight: 400;
+  left: 50%;
+  margin-left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.current-time {
+  bottom: 6vh;
   font-size: 28px;
+  inset-inline-start: 6vw;
+  line-height: 48px;
   position: absolute;
-  right: 12px;
 }

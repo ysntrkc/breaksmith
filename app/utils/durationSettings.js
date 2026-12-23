@@ -28,4 +28,4 @@ function toSaved (name, shown) {
   return name === 'longBreakInterval' ? shown - 1 : shown * durationSettings[name].milliseconds
 }
 
-export { durationSettings, snapToStep, nextStep, toShown, toSaved }
+export { durationSettings, clamp, snapToStep, nextStep, toShown, toSaved }

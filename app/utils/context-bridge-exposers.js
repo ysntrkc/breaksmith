@@ -81,6 +81,8 @@ function exposeStretchly () {
   contextBridge.exposeInMainWorld('stretchly', {
     onTranslate: (callback) => ipcRenderer.on('translate',
       () => callback()),
+    onShowSection: (callback) => ipcRenderer.on('show-section',
+      (_event, name) => callback(name)),
     onPlaySound: (callback) => ipcRenderer.on('play-sound',
       (_event, file, volume) => callback(file, volume)),
     onShowNotification: (callback) => ipcRenderer.on('show-notification',

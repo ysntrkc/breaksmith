@@ -13,30 +13,33 @@
   </head>
   <body>
     <div class="breaks">
-      <div>
-        <div class="mini-break-idea" dir="auto"></div>
-        <progress id='progress' max="10000" aria-hidden="true"></progress>
-        <span id='progress-time' aria-hidden="true"></span>
+      <div class="message">
+        <div class="ideas">
+          <div class="mini-break-idea" dir="auto"></div>
+        </div>
+        <div class="countdown" aria-hidden="true">
+          <div id="progress-clock"></div>
+          <span id="progress-time" class="hidden"></span>
+        </div>
       </div>
-      <div>
-        <a id="postpone" class="tooltip top hidden">
-          <span data-i18next="break.postpone"></span>
-          <img src="images/breaks/break-postpone.svg" />
-          <span class="tiptext"></span>
-        </a>
-        <a id="close" class="tooltip top hidden">
-          <span data-i18next="break.skip"></span>
-          <img src="images/breaks/break-skip.svg" />
-          <span class="tiptext"></span>
-        </a>
-        <a id="finish" class="tooltip top hidden">
-          <span data-i18next="break.finish"></span>
-          <img src="images/breaks/break-finish.svg" />
-          <span class="tiptext"></span>
-        </a>
+      <div class="segments">
+        <progress id="progress" max="10000" aria-hidden="true"></progress>
       </div>
-      <div>
+      <div class="actions">
+          <a id="postpone" class="tooltip top hidden">
+            <span data-i18next="break.postpone"></span>
+            <span class="tiptext"></span>
+          </a>
+          <a id="close" class="tooltip top hidden">
+            <span data-i18next="break.skip"></span>
+            <span class="tiptext"></span>
+          </a>
+          <a id="finish" class="tooltip top hidden">
+            <span data-i18next="break.finish"></span>
+            <span class="tiptext"></span>
+          </a>
       </div>
+      <div class="current-time"></div>
     </div>
   </body>
   <script type="module" src="./miniBreak-renderer.js"></script>

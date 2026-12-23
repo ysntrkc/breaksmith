@@ -2,11 +2,12 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
+import { renderBreakSegments, formatCountdown } from './utils/breakView.js'
 import './platform.js'
 
 window.onload = async (event) => {
   const [idea, started, duration, strictMode, postpone,
-    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage] = await window.breaks.getBreakData()
+    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage, segments = []] = await window.breaks.getBreakData()
 
   applyBreakBackground(backgroundImage)
 
@@ -39,6 +40,8 @@ window.onload = async (event) => {
 
   document.querySelector('.mini-break-idea').innerHTML = window.breaks.sanitizeIdea(idea)
 
+  document.body.classList.toggle('without-idea', ![idea].flat().join(''))
+
   document.querySelectorAll('.mini-break-idea a').forEach(a => {
     a.onclick = (event) => {
       event.preventDefault()
@@ -58,6 +61,7 @@ window.onload = async (event) => {
 
   const progress = document.querySelector('#progress')
   const progressTime = document.querySelector('#progress-time')
+  const progressClock = document.querySelector('#progress-clock')
   const postponeElement = document.querySelector('#postpone')
   const closeElement = document.querySelector('#close')
   const manualFinishElement = document.querySelector('#finish')
@@ -72,9 +76,10 @@ window.onload = async (event) => {
   let manualAwaiting = false
 
   const locale = await window.settings.get('language')
+  await renderBreakSegments(segments, locale)
   const showCurrentTime = await window.settings.get('currentTimeInBreaks')
   const currentTimeFormat = await window.settings.get('currentTimeInBreaksFormat')
-  const currentTimeElement = showCurrentTime ? document.querySelector('.breaks > :last-child') : null
+  const currentTimeElement = showCurrentTime ? document.querySelector('.current-time') : null
 
   if (showCurrentTime) {
     currentTimeElement.style.fontSize = `${await window.settings.get('currentTimeInBreaksFontSize')}px`
@@ -106,9 +111,9 @@ window.onload = async (event) => {
         } else {
           closeElement.classList.add('hidden')
         }
-        progress.value = (100 - passedPercent) * progress.max / 100
+        progress.value = passedPercent * progress.max / 100
         if (secondChanged) {
-          progressTime.innerHTML = await window.utils.formatTimeRemaining(duration - passed, locale)
+          progressClock.textContent = formatCountdown(duration - passed)
         }
       }
     } else {
@@ -121,7 +126,8 @@ window.onload = async (event) => {
   window.breaks.onEnterManualAwait(async (which) => {
     if (which !== 'miniBreak' || manualAwaiting) return
     manualAwaiting = true
-    progress.value = 0
+    progress.value = progress.max
+    progressClock.classList.add('hidden')
     progressTime.classList.remove('hidden')
     postponeElement.classList.add('hidden')
     closeElement.classList.add('hidden')

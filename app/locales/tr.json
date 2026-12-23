@@ -25,7 +25,8 @@
   "break": {
     "title": "Mola zamanı!",
     "skip": "Bu molayı geç",
-    "postpone": "Bu molayı ertele"
+    "postpone": "Bu molayı ertele",
+    "finish": "Bu molayı bitir"
   },
   "preferences": {
     "theme": {
@@ -45,7 +46,11 @@
       "sounds": "Sesler:",
       "transparentMode": "Saydamlığı ayarla",
       "appearance": "Görünüm:",
-      "reverie": "Hayal"
+      "reverie": "Hayal",
+      "silence": "Sessiz",
+      "trayIconStyleDefault": "Varsayılan",
+      "trayIconStyleTime": "Molaya kalan süre",
+      "trayIconStyleProgress": "Molaya kadar ilerleme"
     },
     "about": {
       "tagline": "Mola hatırlatıcı uygulama",
@@ -198,6 +203,7 @@
     "hours_one": "{{count}} saat",
     "hours_other": "{{count}} saat",
     "remaining": "{{count}} kaldı",
+    "elapsed": "{{count}} geçti",
     "inAbout": "{{count}} içerisinde"
   },
   "statusMessages": {
