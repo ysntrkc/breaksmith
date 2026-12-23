@@ -4,6 +4,13 @@
 
 Breaksmith is a break reminder for your computer, based on [Stretchly](https://github.com/hovancik/stretchly) by Jan Hovancik. It adds finer control over when breaks come, how long they last and which monitor shows them.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="graphics/screenshots/preferences-dark.png">
+  <img src="graphics/screenshots/preferences-light.png" width="720" alt="Schedule page of Preferences with a timeline of short and long breaks">
+</picture>
+
+<img src="graphics/screenshots/break.png" width="720" alt="Short break with an idea, a countdown and the times of the next breaks">
+
 - **Break interval:** 5-180 minutes, in steps of 5 minutes
 - **Short breaks:** 5-600 seconds, in steps of 5 seconds
 - **Long breaks:** 10 seconds to 1 hour, in steps of 10 seconds, as every 2nd to 31st break, or turned off
