@@ -10,7 +10,7 @@ To make sure that all works as expected, it's always good idea to check that for
 
 After you make changes to preferences files, some of the values being shown in Preferences or elsewhere might show incorrect value, as the UI is expecting specific values and is not handling cases where user makes manual changes to preferences file.
 
-Some extra preferences can be edited in Advanced Preferences, available from the tray or menu bar. These preferences are marked with *(Advanced Preferences)*.
+Some extra preferences can be edited on the Advanced Preferences page of Preferences, also available from the tray or menu bar. These preferences are marked with *(Advanced Preferences)*.
 
 Preferences marked with ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow) might not work correctly and might break *Breaksmith*. Use at own risk.
 

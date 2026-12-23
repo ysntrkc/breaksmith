@@ -14,10 +14,16 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - Long breaks are set as every 2nd to 31st break, with the resulting time next to it; existing settings keep their rhythm
 - one monitor menu in Preferences: all, primary only, secondary only, or the one with the cursor, plus specific monitors when more than two are connected
 - import of existing Stretchly settings from the Welcome window
+- the Schedule page previews the rhythm of breaks as a timeline, with the number of breaks and their total time in 8 hours
+- break windows show the breaks around the current one with their times
 
 ### Changed
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
 - the texts added by Breaksmith are translated into every selectable language, and no language calls the app Stretchly anymore
+- new look for Preferences and break windows, in light and dark
+- Advanced Preferences are a page of the Preferences window instead of a separate one
+- break windows count down in minutes and seconds; with ideas turned off, the countdown takes their place
+- new settings start with the graphite color for breaks; existing settings keep their color
 - update checks look at Breaksmith releases
 - smaller Windows version: development files, macOS and Linux icons, Chinese, Japanese and Korean fonts (Windows has its own) and unused Chromium languages are left out
 - license is AGPL-3.0; the Stretchly parts keep their BSD 2-Clause notice

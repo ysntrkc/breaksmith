@@ -1,8 +1,8 @@
 import VersionChecker from './utils/versionChecker.js'
-import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
-import { durationSettings, snapToStep, nextStep, toShown, toSaved } from './utils/durationSettings.js'
+import { durationSettings, clamp, snapToStep, nextStep, toShown, toSaved } from './utils/durationSettings.js'
+import { planBreaks, timelineLength, formatClock } from './utils/rhythm.js'
 
 import './platform.js'
 
@@ -10,7 +10,6 @@ const versionChecker = new VersionChecker()
 
 window.onload = async (e) => {
   let versionCheckStarted = false
-  const bounds = await window.stretchly.getWindowBounds()
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
     const imagesWithDarkVersion = document.querySelectorAll('[data-has-dark-version]')
     imagesWithDarkVersion.forEach(image => {
@@ -68,7 +67,6 @@ window.onload = async (e) => {
         document.querySelector('#windowsStore').innerHTML = await window.runtime.windowsStore() || false
         document.querySelector('#windowsPortable').innerHTML = await window.runtime.windowsPortable() || false
       }
-      setWindowHeight()
     }
   }
 
@@ -86,29 +84,25 @@ window.onload = async (e) => {
     setTimeout(() => copiedEl.remove(), 1275)
   }
 
-  document.querySelectorAll('.navigation a').forEach(element => {
-    element.onclick = event => {
-      event.preventDefault()
-      event.target.closest('.navigation').childNodes.forEach(link => {
-        if (link.classList) {
-          link.classList.remove('active')
-        }
-      })
-      event.target.closest('a').classList.add('active')
+  function showSection (name) {
+    document.querySelectorAll('.navigation button').forEach(button => {
+      if (button.dataset.section === name) {
+        button.setAttribute('aria-current', 'page')
+      } else {
+        button.removeAttribute('aria-current')
+      }
+    })
+    document.querySelectorAll('main > section').forEach(section => {
+      section.classList.toggle('hidden', !section.classList.contains(name))
+    })
+    document.querySelector('main').scrollTop = 0
+  }
 
-      const toBeDisplayed = document.querySelector(`.${event.target.closest('[data-section]').getAttribute('data-section')}`)
-      document.querySelectorAll('body > div:not(.custom-message)').forEach(section => {
-        if (section !== toBeDisplayed) {
-          section.classList.add('hidden')
-        } else {
-          section.classList.remove('hidden')
-        }
-      })
-
-      setSameWidths()
-      setWindowHeight()
-    }
+  document.querySelectorAll('.navigation button').forEach(button => {
+    button.onclick = () => showSection(button.dataset.section)
   })
+  window.stretchly.onShowSection(showSection)
+  showSection(window.location.hash.slice(1) || 'schedule')
 
   async function renderMonitorChoice (settings) {
     const select = document.querySelector('#breakMonitor')
@@ -154,6 +148,7 @@ window.onload = async (e) => {
           : unitName
       }
       showLongBreakInterval()
+      renderRhythm()
     }
     const save = value => {
       input.value = value
@@ -166,7 +161,7 @@ window.onload = async (e) => {
 
     Object.assign(input, { min: setting.min, max: setting.max, step: setting.step, value: savedValue })
     show(savedValue)
-    input.oninput = () => show(input.valueAsNumber || savedValue)
+    input.oninput = () => show(clamp(setting, input.valueAsNumber || savedValue))
     input.onchange = () => save(Number.isNaN(input.valueAsNumber) ? savedValue : snapToStep(setting, input.valueAsNumber))
     stepper.querySelectorAll('button').forEach(button => {
       button.onclick = () => save(nextStep(setting, savedValue, Number(button.dataset.direction)))
@@ -194,7 +189,6 @@ window.onload = async (e) => {
     document.querySelectorAll('[data-strict-mode]').forEach(element => {
       element.classList.toggle('hidden', settings.hideStrictModePreferences)
     })
-    document.querySelector('#enablePostponeLong').closest('div').style.marginBottom = settings.hideStrictModePreferences ? '56px' : ''
     document.querySelectorAll('[data-preferences-file]').forEach(element => {
       element.classList.toggle('hidden', settings.hidePreferencesFileLocation)
     })
@@ -210,6 +204,7 @@ window.onload = async (e) => {
           window.settings.saveSetting(checkbox.value,
             isNegative ? !checkbox.checked : checkbox.checked)
           showLongBreakInterval()
+          renderRhythm()
         }
       }
     })
@@ -237,35 +232,40 @@ window.onload = async (e) => {
       }
     })
 
-    document.querySelector('#language').value = settings.language
-    if (attachEvents) {
-      document.querySelector('#language').onchange = (event) => {
-        window.settings.saveSetting('language', event.target.value)
+    document.querySelectorAll('select[name]').forEach(select => {
+      select.value = settings[select.name]
+      if (attachEvents) {
+        select.onchange = () => window.settings.saveSetting(select.name, select.value)
       }
-    }
+    })
 
-    document.querySelector('#trayIconStyle').value = settings.trayIconStyle
-    if (attachEvents) {
-      document.querySelector('#trayIconStyle').onchange = (event) => {
-        window.settings.saveSetting('trayIconStyle', event.target.value)
+    document.querySelectorAll('input[type="range"]').forEach(range => {
+      const { divisor } = range.dataset
+      const output = range.closest('.range').querySelector('output')
+      const showValue = async () => {
+        output.textContent = await window.i18next.t(`utils.${output.dataset.unit}`, { count: parseInt(range.value) })
       }
-    }
+      range.value = Math.round(settings[range.name] / divisor)
+      showValue()
+      if (attachEvents) {
+        range.oninput = showValue
+        range.onchange = () => window.settings.saveSetting(range.name, range.value * divisor)
+      }
+    })
 
     renderMonitorChoice(settings)
 
     Object.keys(durationSettings).forEach(name => { shownDurations[name] = toShown(name, settings[name]) })
     document.querySelectorAll('[data-duration]').forEach(stepper => renderDuration(stepper, settings))
 
+    renderRhythm()
     new HtmlTranslate(document).translate()
-    setWindowHeight()
   }
 
-  document.querySelectorAll('.sounds img').forEach(preview => {
+  document.querySelectorAll('.preview').forEach(preview => {
     preview.onclick = () =>
-      window.stretchly.playSound(preview.closest('div').querySelector('input').value)
+      window.stretchly.playSound(preview.closest('.sound').querySelector('input').value)
   })
-
-  setWindowHeight()
 
   document.querySelectorAll('.enabletype').forEach((element) => {
     element.onclick = async (event) => {
@@ -273,12 +273,13 @@ window.onload = async (e) => {
       if (enabletypeChecked.length === 0) {
         element.checked = true
         window.settings.saveSetting(element.value, element.checked)
+        renderRhythm()
         window.alert(await window.i18next.t('preferences.schedule.cantDisableBoth'))
       }
     }
   })
 
-  document.querySelector('.settings > div > button').onclick = (event) => {
+  document.querySelector('#restoreDefaults').onclick = (event) => {
     window.stretchly.restoreDefaults()
   }
 
@@ -316,27 +317,85 @@ window.onload = async (e) => {
 
   document.querySelector('.version').innerHTML = await window.stretchly.getVersion()
 
-  function setWindowHeight () {
-    const classes = document.querySelector('body').classList
-    const scrollHeight = document.querySelector('body').scrollHeight
-    const availHeight = window.screen.availHeight
-    let height = null
-    if (classes.contains('win32')) {
-      if (scrollHeight + 40 > availHeight) {
-        height = availHeight
-      } else {
-        height = scrollHeight + 40
-      }
-    } else {
-      if (scrollHeight + 32 > availHeight) {
-        height = availHeight
-      } else {
-        height = scrollHeight + 32
-      }
+  function renderRhythm () {
+    const rhythm = {
+      miniBreak: document.querySelector('#enableMiniBreaks').checked,
+      longBreak: document.querySelector('#enableLongBreaks').checked,
+      miniBreakInterval: toMilliseconds('miniBreakInterval'),
+      miniBreakDuration: toMilliseconds('miniBreakDuration'),
+      longBreakDuration: toMilliseconds('longBreakDuration'),
+      every: shownDurations.longBreakInterval
     }
-    if (height) {
-      window.stretchly.setWindowSize(bounds.width, height)
-    }
+    document.querySelector('#enableMiniBreaks').closest('.group').classList.toggle('off', !rhythm.miniBreak)
+    document.querySelector('#enableLongBreaks').closest('.group').classList.toggle('off', !rhythm.longBreak)
+    renderTimeline(rhythm)
+    renderDaySummary(rhythm)
+    renderSlots(rhythm.every)
+  }
+
+  function toMilliseconds (name) {
+    return shownDurations[name] * durationSettings[name].milliseconds
+  }
+
+  function renderTimeline (rhythm) {
+    const length = timelineLength(rhythm)
+    const clock = elapsed => formatClock(new Date(2000, 0, 1, 9).getTime() + elapsed, shownSettings.language)
+    let lastLabelled = -Infinity
+    document.querySelector('.bars').replaceChildren(...planBreaks(rhythm, length).map(({ type, at }) => {
+      const bar = document.createElement('div')
+      const position = at / length * 100
+      bar.className = `bar ${type}`
+      bar.style.insetInlineStart = `${position}%`
+      if (type === 'long' && position - lastLabelled > 11 && position < 96) {
+        lastLabelled = position
+        const label = document.createElement('span')
+        label.textContent = clock(at)
+        bar.append(label)
+      }
+      return bar
+    }))
+    document.querySelector('.hours').replaceChildren(...[0, length / 2, length].map(elapsed => {
+      const hour = document.createElement('span')
+      hour.textContent = clock(elapsed)
+      return hour
+    }))
+  }
+
+  function renderDaySummary (rhythm) {
+    const format = milliseconds => window.utils.formatDuration(milliseconds, shownSettings.language)
+    const workday = 8 * 60 * 60000
+    const breaks = planBreaks(rhythm, workday)
+    const longBreaks = breaks.filter(({ type }) => type === 'long').length
+    const miniBreaks = breaks.length - longBreaks
+    const total = longBreaks * rhythm.longBreakDuration + miniBreaks * rhythm.miniBreakDuration
+    const parts = [
+      ['', `${format(workday)}:`],
+      ['mini', miniBreaks],
+      ['long', longBreaks],
+      ['', `(${format(Math.max(1, Math.round(total / 60000)) * 60000)})`]
+    ].filter(([, text]) => text !== 0).map(([type, text]) => {
+      const part = document.createElement('span')
+      part.className = type
+      part.textContent = text
+      return part
+    })
+    document.querySelector('#daySummary').replaceChildren(...parts)
+  }
+
+  function renderSlots (every) {
+    const { min } = durationSettings.longBreakInterval
+    const last = Math.max(10, every)
+    const stepper = document.querySelector('[data-duration="longBreakInterval"] input')
+    document.querySelector('.slots').replaceChildren(...Array.from({ length: last }, (_, index) => {
+      const number = index + 1
+      const slot = document.createElement('span')
+      slot.className = number === every ? 'long' : number < every ? 'mini' : ''
+      slot.onclick = () => {
+        stepper.value = Math.max(min, number)
+        stepper.onchange()
+      }
+      return slot
+    }))
   }
 
   async function showLongBreakInterval () {

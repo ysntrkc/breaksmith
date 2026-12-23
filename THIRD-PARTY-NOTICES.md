@@ -18,6 +18,8 @@ Breaksmith is based on [Stretchly](https://github.com/hovancik/stretchly) 1.23.0
 
 [Noto Sans](https://fonts.google.com/noto) fonts, [SIL Open Font License 1.1](http://scripts.sil.org/OFL), as stated in the font files.
 
+[Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), Copyright 2021 The Hanken Grotesk Project Authors, SIL Open Font License 1.1. See [HankenGrotesk-OFL.txt](app/css/fonts/HankenGrotesk-OFL.txt).
+
 ## Installer
 
 The Windows installer uses the EnVar NSIS plug-in, zlib license. See [EnVar-LICENSE.txt](build/x86-unicode/EnVar-LICENSE.txt).
