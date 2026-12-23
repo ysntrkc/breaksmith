@@ -1,5 +1,5 @@
 import 'chai/register-should'
-import { durationSettings, snapToStep, nextStep } from '../app/utils/durationSettings.js'
+import { durationSettings, snapToStep, nextStep, toShown, toSaved } from '../app/utils/durationSettings.js'
 
 const { miniBreakInterval, miniBreakDuration, longBreakDuration } = durationSettings
 
@@ -28,5 +28,12 @@ describe('durationSettings', () => {
   it('moves a hand-edited value to the neighbouring step', () => {
     nextStep(longBreakDuration, 25, 1).should.equal(30)
     nextStep(longBreakDuration, 25, -1).should.equal(20)
+  })
+
+  it('shows the Long break interval as every nth break', () => {
+    toShown('longBreakInterval', 3).should.equal(4)
+    toSaved('longBreakInterval', 4).should.equal(3)
+    toShown('miniBreakInterval', 600000).should.equal(10)
+    toSaved('miniBreakInterval', 10).should.equal(600000)
   })
 })

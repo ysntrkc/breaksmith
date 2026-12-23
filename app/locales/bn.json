@@ -8,7 +8,7 @@
     "resume": "বিরতি শুরু করুন",
     "pause": "বিরতি থামান",
     "untilMorning": "সকাল অবধি",
-    "toolTipHeader": "স্ট্রেচলি - বিরতির সময় মনে করানোর অ্যাপ",
+    "toolTipHeader": "Breaksmith - বিরতির সময় মনে করানোর অ্যাপ",
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) সেকেন্ডের মধ্যে ছোটো বিরতি",
     "toMiniBreak": "ছোটো বিরতি",
     "indefinitely": "অনির্দিষ্ট কালের জন্যে",
@@ -49,7 +49,8 @@
       "strictModeInfo": "কঠোর মোড চালু থাকলে আপনি সংক্ষিপ্ত বিরতি বা দীর্ঘ বিরতি—কোনোটিই এড়িয়ে যেতে পারবেন না। মূলত আপনার কাজের শৃঙ্খলা ধরে রাখতেই এটি তৈরি করা হয়েছে।",
       "enableStrictMini": "সংক্ষিপ্ত বিরতির ক্ষেত্রে কঠোর মোড চালু করুন",
       "enableStrictLong": "দীর্ঘ বিরতির ক্ষেত্রে কঠোর মোড চালু করুন",
-      "cantDisableBoth": "উভয় ধরণের বিরতি একসঙ্গে নিষ্ক্রিয় রাখা যাবে না"
+      "cantDisableBoth": "উভয় ধরণের বিরতি একসঙ্গে নিষ্ক্রিয় রাখা যাবে না",
+      "breaksApart_other": "বিরতি"
     },
     "title": "Breaksmith পছন্দসমূহ",
     "settings": {
@@ -61,10 +62,19 @@
       "allScreens": "সব মনিটরে বিরতি দেখান",
       "monitorDnd": "দু নট ডিসটার্ব মোড চালু থাকলেও বিরতি দেখান",
       "language": "ভাষা বাছুন:",
-      "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন"
+      "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন",
+      "allMonitors": "সব মনিটর",
+      "secondaryMonitor": "শুধু দ্বিতীয় মনিটর",
+      "monitorUnplugged": "সংযুক্ত নেই"
     },
     "theme": {
       "appearance": "চেহারা:"
+    },
+    "about": {
+      "license": "লাইসেন্স:",
+      "basedOn": "যার উপর ভিত্তি করে তৈরি:",
+      "supportOriginal": "Stretchly-এর ডেভেলপারকে সহায়তা করুন",
+      "uiDesignBy": "মূল ইন্টারফেস ডিজাইন:"
     }
   },
   "break": {
@@ -77,6 +87,12 @@
     "title": "উন্নত পছন্দসমূহ",
     "beforeLongBreak": "দীর্ঘ বিরতি:",
     "beforeMiniBreak": "সংক্ষিপ্ত বিরতি:",
-    "miniBreaks": "সংক্ষিপ্ত বিরতি:"
+    "miniBreaks": "সংক্ষিপ্ত বিরতি:",
+    "primary": "শুধু প্রধান মনিটর",
+    "cursor": "যে মনিটরে কার্সর আছে"
+  },
+  "welcome": {
+    "importStretchly": "Stretchly-এর সেটিংস আমদানি করুন",
+    "importFailed": "Stretchly-এর সেটিংস আমদানি করা যায়নি।"
   }
 }

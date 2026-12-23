@@ -65,9 +65,9 @@
     "showBreaksAsRegularWindowsInfo": "Vinduer blir fokuserbare, og de er ikke «Alltid på topp» lenger, og de vises også i oppgavefeltet.",
     "showBreaksAsRegularWindows": "Vis pauser som vanlige vinduer",
     "showBreaksAsRegularWindowsTitle": "Oppførsel som vanlig vindu:",
-    "cursor": "Følg musepekeren",
+    "cursor": "Skjermen med musepekeren",
     "showTrayIcon": "Vis ikon i menylinjen",
-    "primary": "Hovedskjermen",
+    "primary": "Kun hovedskjermen",
     "showOnMonitor": "Vis pauser på",
     "screenInfo": "Om du ikke velger å vise pauser på alle skjermer kan du velge hvilken skjerm det skal vises på.",
     "screen": "Vis pauser på enkeltskjerm:",
@@ -92,7 +92,11 @@
       "dot": ".",
       "ourWebsite": "besøk vår nettside",
       "latestVersion": "Siste versjon ",
-      "checkNewVersion": "Se automatisk etter oppdatering"
+      "checkNewVersion": "Se automatisk etter oppdatering",
+      "license": "Lisens:",
+      "basedOn": "Basert på",
+      "supportOriginal": "Støtt utvikleren av Stretchly",
+      "uiDesignBy": "Opprinnelig UI-design:"
     },
     "theme": {
       "monochrome": "Ensfarget",
@@ -135,7 +139,8 @@
       "breakFor": "Pause i:",
       "enableMiniBreaks": "Skru på minipauser",
       "miniBreaksInfo": "Minipauser er korte pauser som tas regelmessig for å la deg ta en strekk og slappe av.",
-      "miniBreaks": "Minipauser:"
+      "miniBreaks": "Minipauser:",
+      "breaksApart_other": "pauser"
     },
     "settings": {
       "restoreDefaults": "Tilbakestill forvalg",
@@ -147,7 +152,10 @@
       "fullscreen": "Fullskjerm",
       "window": "Vindu",
       "showBreaksIn": "Viser pauser i:",
-      "openAtLogin": "Start Breaksmith automatisk ved innlogging"
+      "openAtLogin": "Start Breaksmith automatisk ved innlogging",
+      "allMonitors": "Alle skjermer",
+      "secondaryMonitor": "Kun den andre skjermen",
+      "monitorUnplugged": "ikke tilkoblet"
     },
     "nav": {
       "heart": "Elsker Breaksmith",
@@ -174,7 +182,9 @@
     "openPreferences": "Åpne innstillinger",
     "viewTutorial": "Vis veiledning",
     "breakTimeReminderApp": "Pausepåminnelsesprogrammet",
-    "title": "Velkommen til Breaksmith"
+    "title": "Velkommen til Breaksmith",
+    "importStretchly": "Importer innstillinger fra Stretchly",
+    "importFailed": "Innstillingene fra Stretchly kunne ikke importeres."
   },
   "process": {
     "newVersionAvailable": "Ny versjon tilgjengelig!"

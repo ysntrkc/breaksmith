@@ -709,11 +709,7 @@ function trayIconUseDarkColors () {
 function trayIconPath () {
   const useDarkColors = trayIconUseDarkColors()
   const params = {
-    paused:
-      breakPlanner.isPaused ||
-      breakPlanner.dndManager.isOnDnd ||
-      breakPlanner.naturalBreaksManager.isSchedulerCleared ||
-      breakPlanner.appExclusionsManager.isSchedulerCleared,
+    paused: breakPlanner.isStopped,
     monochrome: settings.get('useMonochromeTrayIcon'),
     inverted: useDarkColors,
     darkMode: useDarkColors,
@@ -1377,7 +1373,7 @@ function startLastBreakAgain () {
     log.info('Stretchly: not starting last break again, a break is running')
     return
   }
-  if (breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared) {
+  if (breakPlanner.isPausedOrBlocked) {
     log.info('Stretchly: not starting last break again, breaks are paused')
     return
   }
@@ -1586,7 +1582,7 @@ function getTrayMenuTemplate () {
     return trayMenu
   }
 
-  if (!(breakPlanner.isPaused || breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared)) {
+  if (!breakPlanner.isPausedOrBlocked) {
     let submenu = []
     if (settings.get('miniBreak')) {
       submenu = submenu.concat([{
@@ -1619,7 +1615,7 @@ function getTrayMenuTemplate () {
         updateTray()
       }
     })
-  } else if (!(breakPlanner.dndManager.isOnDnd || breakPlanner.appExclusionsManager.isSchedulerCleared)) {
+  } else if (!breakPlanner.isPausedOrBlocked) {
     trayMenu.push({
       label: i18next.t('main.pause'),
       submenu: [

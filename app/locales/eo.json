@@ -46,7 +46,10 @@
       "monitorIdleTime": "Observi senokupan tempon (Paŭzigi paŭzojn se sistemo estas senokupa).",
       "monitorDnd": "Montri paŭzojn eĉ en senĝena reĝimo",
       "language": "Elekti lingvon:",
-      "restoreDefaults": "Restaŭri la defaŭltojn"
+      "restoreDefaults": "Restaŭri la defaŭltojn",
+      "allMonitors": "Ĉiuj ekranoj",
+      "secondaryMonitor": "Nur la dua ekrano",
+      "monitorUnplugged": "ne konektita"
     },
     "schedule": {
       "miniBreaks": "Paŭzetoj:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "En Strikta Reĝimo, vi ne povas prokrasti aŭ Paŭzetojn aŭ Longajn Paŭzojn. Ĝi celas helpi disciplinon.",
       "enableStrictMini": "Ŝalti Striktan Reĝimon por Paŭzetoj",
       "enableStrictLong": "Ŝalti Striktan Reĝimon por Longaj Paŭzoj",
-      "cantDisableBoth": "Ne eblas malŝalti ambaŭ specojn de Paŭzoj"
+      "cantDisableBoth": "Ne eblas malŝalti ambaŭ specojn de Paŭzoj",
+      "breaksApart_other": "paŭzojn"
     },
     "theme": {
       "appearance": "Etoso:",
@@ -96,7 +100,11 @@
       "developedBy": "Programis de",
       "janH": "Jan Hovancik",
       "designedBy": "Bildsimbolo kaj interfaca aspektigo de Colin Shanley",
-      "checkNewVersion": "Aŭtomate kontroli ĝisdatigojn de la programo"
+      "checkNewVersion": "Aŭtomate kontroli ĝisdatigojn de la programo",
+      "license": "Permesilo:",
+      "basedOn": "Bazita sur",
+      "supportOriginal": "Subteni la programiston de Stretchly",
+      "uiDesignBy": "Origina fasada dezajno:"
     },
     "heart": {
       "loveStretchly": "Ĉu vi amas vian Breaksmith?",
@@ -155,9 +163,9 @@
     "showBreaksAsRegularWindows": "Montri paŭzojn kiel regulajn fenestrojn",
     "showBreaksAsRegularWindowsTitle": "Agi kiel regula fenestro:",
     "screenInfo": "Se paŭzoj ne montriĝos sur ĉiuj ekranoj, vi povas elekti tiun ekranon, sur kiu montriĝos viaj Paŭzoj.",
-    "primary": "Ĉefekrano",
+    "primary": "Nur la ĉefekrano",
     "screen": "Ekrano por Paŭzoj:",
-    "cursor": "Sekvi kursoron",
+    "cursor": "Ekrano kun la kursoro",
     "showOnMonitor": "Montri Paŭzojn sur",
     "showTrayIcon": "Montri menuzono-ikonon",
     "toShowTrayIcon": "Montri Breaksmith-ikonon en la menuzono",
@@ -188,7 +196,9 @@
     "breakTimeReminderApp": "La aplikaĵo por memorigi pri paŭzoj",
     "viewTutorial": "Spekti instruilon",
     "openPreferences": "Malfermi Agordojn",
-    "getStarted": "Komenci"
+    "getStarted": "Komenci",
+    "importStretchly": "Importi la agordojn de Stretchly",
+    "importFailed": "Ne eblis importi la agordojn de Stretchly."
   },
   "statusMessages": {
     "paused": "Paŭzita",

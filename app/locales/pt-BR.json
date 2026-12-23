@@ -46,7 +46,10 @@
       "monitorIdleTime": "Monitorar tempo ocioso do sistema (pausas são desabilitadas se o sistema estiver ocioso).",
       "monitorDnd": "Mostrar pausas mesmo quando no modo Não Perturbe",
       "language": "Selecionar idioma:",
-      "restoreDefaults": "Restaurar padrões"
+      "restoreDefaults": "Restaurar padrões",
+      "allMonitors": "Todos os monitores",
+      "secondaryMonitor": "Somente o monitor secundário",
+      "monitorUnplugged": "não conectado"
     },
     "schedule": {
       "miniBreaks": "Mini Pausas:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "O Modo Estrito impede você de pular Mini Pausas ou Pausas Longas e foi desenvolvido para auxiliar na disciplina.",
       "enableStrictMini": "Habilitar o Modo Estrito para Mini Pausas",
       "enableStrictLong": "Habilitar o Modo Estrito para Pausas Longas",
-      "cantDisableBoth": "Não é possível desabilitar ambos os tipos de pausas"
+      "cantDisableBoth": "Não é possível desabilitar ambos os tipos de pausas",
+      "breaksApart_other": "pausas"
     },
     "theme": {
       "appearance": "Aparência:",
@@ -95,7 +99,11 @@
       "developedBy": "Desenvolvido por",
       "janH": "Jan Hovancik",
       "designedBy": "Ícone e Interface desenvolvidos por Colin Shanley",
-      "checkNewVersion": "Verificar automaticamente se há atualizações para o aplicativo"
+      "checkNewVersion": "Verificar automaticamente se há atualizações para o aplicativo",
+      "license": "Licença:",
+      "basedOn": "Baseado no",
+      "supportOriginal": "Apoiar o desenvolvedor do Stretchly",
+      "uiDesignBy": "Design original da interface:"
     },
     "heart": {
       "loveStretchly": "Ama o seu Breaksmith?",
@@ -153,8 +161,8 @@
     "showBreaksAsRegularWindowsInfo": "Quando habilitada, a janelas de pausa se tornarão focalizáveis, elas não estarão mais \"Sempre no topo\" e também aparecerão na barra de tarefas.",
     "showBreaksAsRegularWindowsTitle": "Atuar como uma janela comum:",
     "breakWindowSizeInfo": "Que porcentagem da tela a janela de pausa deve esconder?",
-    "cursor": "Seguir cursor",
-    "primary": "Monitor primário",
+    "cursor": "Monitor com o cursor",
+    "primary": "Somente o monitor primário",
     "showOnMonitor": "Mostrar pausas ligado",
     "screenInfo": "Quando a exibição de pausas em todos os monitores estiver desativada, você pode escolher em qual gostaria de mostrar suas pausas.",
     "screen": "Monitor para pausas:",
@@ -193,7 +201,9 @@
     "breakTimeReminderApp": "O aplicativo para lembrá-lo de fazer pausas",
     "viewTutorial": "Veja o Tutorial",
     "openPreferences": "Abrir Preferências",
-    "getStarted": "Vamos começar"
+    "getStarted": "Vamos começar",
+    "importStretchly": "Importar configurações do Stretchly",
+    "importFailed": "Não foi possível importar as configurações do Stretchly."
   },
   "statusMessages": {
     "paused": "Pausado",

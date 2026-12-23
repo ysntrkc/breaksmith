@@ -33,7 +33,10 @@
       "window": "Pestanya",
       "showBreaksIn": "Mostrar pauses en:",
       "language": "Seleccionar idioma:",
-      "restoreDefaults": "Restablir valors predeterminats"
+      "restoreDefaults": "Restablir valors predeterminats",
+      "allMonitors": "Tots els monitors",
+      "secondaryMonitor": "Només el monitor secundari",
+      "monitorUnplugged": "no connectat"
     },
     "schedule": {
       "miniBreaks": "Mini Pauses:",
@@ -52,7 +55,8 @@
       "enablePostponeLong": "Activar Ajornament per a les Pauses Llargues",
       "strictMode": "Mode Estricte:",
       "strictModeInfo": "El Mode Estricte t'impedeix ajornar les Mini Pauses i Pauses Llargues per facilitar la disciplina.",
-      "cantDisableBoth": "No és possible desactivar els dos tipus de pauses"
+      "cantDisableBoth": "No és possible desactivar els dos tipus de pauses",
+      "breaksApart_other": "pauses"
     },
     "theme": {
       "appearance": "Aparença:",
@@ -83,7 +87,11 @@
       "designedBy": "Icona i disseny UI per Colin Shanley",
       "tagline": "L'Aplicació que et recorda fer pauses",
       "latestVersion": "Darrera versió ",
-      "learnMore": "Per saber més de les funcions de Breaksmith, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, "
+      "learnMore": "Per saber més de les funcions de Breaksmith, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, ",
+      "license": "Llicència:",
+      "basedOn": "Basat en",
+      "supportOriginal": "Dona suport al desenvolupador de Stretchly",
+      "uiDesignBy": "Disseny original de la interfície:"
     },
     "heart": {
       "supportStretchly": "Dona suport a Breaksmith",
@@ -129,8 +137,8 @@
     "system": "Sistema",
     "showBreaksAsRegularWindows": "Mostra pauses com finestres normals",
     "showOnMonitor": "Mostrar Pauses a",
-    "primary": "Monitor primari",
-    "cursor": "Seguir cursor",
+    "primary": "Només el monitor primari",
+    "cursor": "Monitor amb el cursor",
     "showTrayIcon": "Mostrar icona a la barra del menú",
     "toShowTrayIcon": "Mostra la icona de Breaksmith a la barra de menú",
     "opacity": "Opacitat:",
@@ -186,7 +194,9 @@
     "viewTutorial": "Veure el Tutorial",
     "openPreferences": "Obrir Preferències",
     "breakTimeReminderApp": "L'Aplicació que et recorda fer pauses",
-    "getStarted": "Començar"
+    "getStarted": "Començar",
+    "importStretchly": "Importar la configuració de Stretchly",
+    "importFailed": "No s'ha pogut importar la configuració de Stretchly."
   },
   "process": {
     "newVersionAvailable": "Nova versió disponible!"

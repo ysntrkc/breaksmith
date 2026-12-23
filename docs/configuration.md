@@ -23,7 +23,7 @@ Here are the preferences editable in Preferences. If values in Preferences do no
 - `miniBreakDuration` - duration of Mini break (ms); Preferences offers 5-600 s in 5 s steps
 - `miniBreakInterval` - interval of Mini break (ms); Preferences offers 5-180 min in 5 min steps
 - `longBreakDuration` - duration of Long break (ms); Preferences offers 10-3600 s in 10 s steps
-- `longBreakInterval` - interval of Long break (Mini breaks)
+- `longBreakInterval` - number of Mini breaks between two Long breaks. Preferences shows this plus one: `3` is "every 4 breaks"
 - `longBreakNotification` - show notification before Long break
 - `miniBreakNotification` - show notification before Mini break
 - `miniBreak` - enable Mini breaks

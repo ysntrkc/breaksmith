@@ -47,7 +47,10 @@
       "monitorIdleTime": "Övervaka systemets inaktivitetstid (nedräkningen pausas när systemet är inaktivt)",
       "monitorDnd": "Visa pauser även när Stör ej är aktiverat",
       "language": "Språk:",
-      "restoreDefaults": "Återställ till standardvärden"
+      "restoreDefaults": "Återställ till standardvärden",
+      "allMonitors": "Alla skärmar",
+      "secondaryMonitor": "Endast sekundär bildskärm",
+      "monitorUnplugged": "inte ansluten"
     },
     "schedule": {
       "miniBreaks": "Korta pauser:",
@@ -66,7 +69,8 @@
       "strictModeInfo": "Strikt läge hindrar dig från att hoppa över korta och långa pauser och hjälper dig att följa pausschemat.",
       "enableStrictMini": "Aktivera strikt läge för korta pauser",
       "enableStrictLong": "Aktivera strikt läge för långa pauser",
-      "cantDisableBoth": "Båda typerna av pauser kan inte inaktiveras samtidigt"
+      "cantDisableBoth": "Båda typerna av pauser kan inte inaktiveras samtidigt",
+      "breaksApart_other": "pauser"
     },
     "theme": {
       "appearance": "Utseende:",
@@ -102,7 +106,11 @@
       "developedBy": "Utvecklad av",
       "janH": "Jan Hovancik",
       "designedBy": "Ikon- och användargränssnittsdesign av Colin Shanley",
-      "checkNewVersion": "Sök automatiskt efter nya versioner"
+      "checkNewVersion": "Sök automatiskt efter nya versioner",
+      "license": "Licens:",
+      "basedOn": "Baserad på",
+      "supportOriginal": "Stöd utvecklaren av Stretchly",
+      "uiDesignBy": "Ursprunglig gränssnittsdesign:"
     },
     "heart": {
       "loveStretchly": "Gillar du Breaksmith?",
@@ -157,12 +165,12 @@
     "light": "Ljust",
     "dark": "Mörkt",
     "system": "System",
-    "cursor": "Följ markören",
+    "cursor": "Skärmen med markören",
     "showBreaksAsRegularWindowsTitle": "Vanliga fönster:",
     "showBreaksAsRegularWindows": "Visa pauser som vanliga fönster",
     "screen": "Skärm för pauser:",
     "showOnMonitor": "Visa pauser på",
-    "primary": "Primär bildskärm",
+    "primary": "Endast primär bildskärm",
     "screenInfo": "När pauser inte visas på alla skärmar kan du välja vilken skärm de ska visas på.",
     "currentTimeInBreaks": "Aktuell tid",
     "showCurrentTimeInBreaks": "Visa aktuell lokal tid i pausfönster",
@@ -198,7 +206,9 @@
     "breakTimeReminderApp": "Appen för pauspåminnelser",
     "viewTutorial": "Visa handledning",
     "openPreferences": "Öppna inställningar",
-    "getStarted": "Kom igång"
+    "getStarted": "Kom igång",
+    "importStretchly": "Importera inställningar från Stretchly",
+    "importFailed": "Inställningarna från Stretchly kunde inte importeras."
   },
   "statusMessages": {
     "paused": "Pausad",

@@ -48,8 +48,8 @@
     "showBreaksAsRegularWindowsInfo": "Kad ieslēgts, Pārtraukumu logiem varēs pa virsu atvērt citas programmas, tie parādīsies rīkjoslā un būs iezīmējami, pārvietojami.",
     "showBreaksAsRegularWindowsTitle": "Darboties kā parastam logam:",
     "showBreaksAsRegularWindows": "Rādīt pārtraukumus kā parastus logus",
-    "cursor": "Sekot kursoram",
-    "primary": "Galvenais monitors",
+    "cursor": "Monitors, kurā ir kursors",
+    "primary": "Tikai galvenais monitors",
     "showOnMonitor": "Rādīt pārtraukumus uz",
     "screenInfo": "Kad pārtraukumus nerāda uz visiem ekrāniem, Jūs varat izvēlēties uz kura ekrāna pārtraukums tiks rādīts.",
     "screen": "Monitors pārtraukumiem:",
@@ -118,7 +118,9 @@
     "openPreferences": "Atvērt Iestatījumus",
     "viewTutorial": "Skatīt pamācību",
     "breakTimeReminderApp": "Pārtraukumu atgādinātājs",
-    "title": "Laipni lūgts Breaksmith"
+    "title": "Laipni lūgts Breaksmith",
+    "importStretchly": "Importēt Stretchly iestatījumus",
+    "importFailed": "Stretchly iestatījumus neizdevās importēt."
   },
   "process": {
     "newVersionAvailable": "Pieejama jauna versija!"
@@ -165,7 +167,11 @@
       "latestVersion": "Jaunākā versija ",
       "version": "Versija ",
       "tagline": "Pārtraukumu atgādinātājs",
-      "checkNewVersion": "Automātiski pārbaudīt lietotnes atjauninājumus"
+      "checkNewVersion": "Automātiski pārbaudīt lietotnes atjauninājumus",
+      "license": "Licence:",
+      "basedOn": "Balstīts uz",
+      "supportOriginal": "Atbalstīt Stretchly izstrādātāju",
+      "uiDesignBy": "Sākotnējais saskarnes dizains:"
     },
     "schedule": {
       "cantDisableBoth": "Izslēgt abus pārtraukumu veidus nav iespējams",
@@ -184,7 +190,10 @@
       "breakFor": "Pārtraukuma garums:",
       "miniBreaksInfo": "Īsie Pārtraukumi ir regulāri pārtraukumi, kuri dod iespēju izstaipīties un atpūst elpu.",
       "enableMiniBreaks": "Ieslēgt Īsos Pārtraukumus",
-      "miniBreaks": "Īsie pārtraukumi:"
+      "miniBreaks": "Īsie pārtraukumi:",
+      "breaksApart_zero": "pārtraukumi",
+      "breaksApart_one": "pārtraukums",
+      "breaksApart_other": "pārtraukumi"
     },
     "settings": {
       "restoreDefaults": "Atgriezt noklusējuma iestādījumus",
@@ -196,7 +205,10 @@
       "fullscreen": "Pa visu ekrānu",
       "window": "Logā",
       "showBreaksIn": "Parādīt pātraukumus:",
-      "openAtLogin": "Ieslēgt Breaksmith automātiski"
+      "openAtLogin": "Ieslēgt Breaksmith automātiski",
+      "allMonitors": "Visi monitori",
+      "secondaryMonitor": "Tikai otrais monitors",
+      "monitorUnplugged": "nav pievienots"
     },
     "title": "Breaksmith Iestatījumi"
   },

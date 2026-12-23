@@ -11,14 +11,19 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 
 ### Added
 - durations are set with - / + buttons and a number box: break interval 5-180 minutes in steps of 5, Mini breaks 5-600 seconds in steps of 5, Long breaks 10-3600 seconds in steps of 10
+- Long breaks are set as every 2nd to 31st break, with the resulting time next to it; existing settings keep their rhythm
 - one monitor menu in Preferences: all, primary only, secondary only, or the one with the cursor, plus specific monitors when more than two are connected
 - import of existing Stretchly settings from the Welcome window
 
 ### Changed
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
+- the texts added by Breaksmith are translated into every selectable language, and no language calls the app Stretchly anymore
 - update checks look at Breaksmith releases
 - smaller Windows version: development files, macOS and Linux icons, Chinese, Japanese and Korean fonts (Windows has its own) and unused Chromium languages are left out
 - license is AGPL-3.0; the Stretchly parts keep their BSD 2-Clause notice
+
+### Fixed
+- tray icon, its tooltip and its menu no longer look paused while breaks are running, for example after resetting breaks in Do Not Disturb mode
 
 ### Removed
 - Stretchly's Sync Preferences window and Microsoft Store packaging

@@ -69,7 +69,9 @@
       "strictModeInfo": "Strict mode prevents you from skipping either Mini breaks or Long breaks and is designed to help discipline.",
       "enableStrictMini": "Enable Strict mode for Mini breaks",
       "enableStrictLong": "Enable Strict mode for Long breaks",
-      "cantDisableBoth": "It is not possible to disable both types of breaks"
+      "cantDisableBoth": "It is not possible to disable both types of breaks",
+      "breaksApart_one": "break",
+      "breaksApart_other": "breaks"
     },
     "theme": {
       "appearance": "Appearance:",

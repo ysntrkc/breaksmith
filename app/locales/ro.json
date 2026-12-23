@@ -58,7 +58,11 @@
       "dot": ".",
       "checkNewVersion": "Verificați automat actualizările aplicației",
       "janH": "Jan Hovancik",
-      "learnMore": "Pentru a afla mai multe despre funcțiile Breaksmith, vizualizați un tutorial, descărcați cea mai recentă versiune sau contactați-ne pentru asistență, "
+      "learnMore": "Pentru a afla mai multe despre funcțiile Breaksmith, vizualizați un tutorial, descărcați cea mai recentă versiune sau contactați-ne pentru asistență, ",
+      "license": "Licență:",
+      "basedOn": "Bazat pe",
+      "supportOriginal": "Susțineți dezvoltatorul Stretchly",
+      "uiDesignBy": "Designul original al interfeței:"
     },
     "heart": {
       "loveStretchly": "Îți place Breaksmith?",
@@ -84,7 +88,10 @@
       "language": "Selectează limba:",
       "restoreDefaults": "Restabiliți setările de bază",
       "showIdeas": "Afișați sfaturi de exerciții în timpul pauzelor",
-      "monitorDnd": "Afișează pauzele chiar și în modul Nu deranja"
+      "monitorDnd": "Afișează pauzele chiar și în modul Nu deranja",
+      "allMonitors": "Toate monitoarele",
+      "secondaryMonitor": "Doar monitorul secundar",
+      "monitorUnplugged": "neconectat"
     },
     "schedule": {
       "miniBreaks": "Pauze scurte:",
@@ -103,7 +110,9 @@
       "enableStrictLong": "Activați modul strict pentru pauzele lungi",
       "cantDisableBoth": "Nu este posibil să dezactivați ambele tipuri de pauze",
       "miniBreaksInfo": "Mini-break-urile sunt pauze scurte luate în mod regulat pentru a vă oferi șansa de a vă întinde și de a vă relaxa.",
-      "longBreaksInfo": "Pauzele lungi sunt luate mai puțin regulat, dar au o durată mai mare, permițându-vă să luați o pauză prelungită de la muncă."
+      "longBreaksInfo": "Pauzele lungi sunt luate mai puțin regulat, dar au o durată mai mare, permițându-vă să luați o pauză prelungită de la muncă.",
+      "breaksApart_few": "pauze",
+      "breaksApart_other": "de pauze"
     }
   },
   "process": {
@@ -114,7 +123,9 @@
     "viewTutorial": "Vezi tutorialul",
     "openPreferences": "Deschide preferințele",
     "getStarted": "Start",
-    "title": "Bun venit la Breaksmith"
+    "title": "Bun venit la Breaksmith",
+    "importStretchly": "Importați setările Stretchly",
+    "importFailed": "Setările Stretchly nu au putut fi importate."
   },
   "advancedPreferences": {
     "title": "Preferințe avansate",
@@ -142,8 +153,8 @@
     "screen": "Monitorizare pentru pauze:",
     "screenInfo": "Când afișarea pauzelor pe toate monitoarele este dezactivată, puteți alege pe care doriți să afișați pauzele.",
     "showOnMonitor": "Arată pauzele pe",
-    "primary": "Monitorul principal",
-    "cursor": "Urmărește cursorul",
+    "primary": "Doar monitorul principal",
+    "cursor": "Monitorul cu cursorul",
     "miniBreaks": "Pauze scurte:",
     "longBreaks": "Pauze lungi:",
     "maxPostpones": "Maximum amânări :",

@@ -40,7 +40,9 @@
     "openPreferences": "Odpri nastavitve",
     "viewTutorial": "Ogled vodiča",
     "breakTimeReminderApp": "Aplikacija za opomnike o premorih",
-    "title": "Dobrodošli v Breaksmith"
+    "title": "Dobrodošli v Breaksmith",
+    "importStretchly": "Uvozi nastavitve Stretchly",
+    "importFailed": "Nastavitev Stretchly ni bilo mogoče uvoziti."
   },
   "process": {
     "newVersionAvailable": "Nova različica na voljo!"
@@ -80,8 +82,8 @@
     "2": "Tretji zaslon",
     "3": "Četrti zaslon",
     "4": "Peti zaslon",
-    "cursor": "Sledi miški",
-    "primary": "Primarni zaslon",
+    "cursor": "Zaslon s kazalcem miške",
+    "primary": "Samo primarni zaslon",
     "showOnMonitor": "Prikaži premore na",
     "screenInfo": "Če onemogočite prikaz premorov na vseh zaslonih, lahko izberete na katerem zaslonu se prikažejo.",
     "screen": "Monitor za premore:",
@@ -153,7 +155,11 @@
       "checkNewVersion": "Samodejno preverjanje za posodobitve",
       "latestVersion": "Najnovejša različica ",
       "version": "Različica ",
-      "tagline": "Aplikacija za opomnike o premorih"
+      "tagline": "Aplikacija za opomnike o premorih",
+      "license": "Licenca:",
+      "basedOn": "Temelji na",
+      "supportOriginal": "Podprite razvijalca Stretchly",
+      "uiDesignBy": "Prvotno oblikovanje vmesnika:"
     },
     "theme": {
       "snowWhite": "Snežno bela",
@@ -196,7 +202,11 @@
       "breakFor": "Premor za:",
       "enableMiniBreaks": "Omogoči Mini premore",
       "miniBreaksInfo": "Mini premori so kratki premori, ki jih opravljate pogosto, da se lahko raztegnete in sprostite.",
-      "miniBreaks": "Mini premori:"
+      "miniBreaks": "Mini premori:",
+      "breaksApart_one": "premorov",
+      "breaksApart_two": "premorov",
+      "breaksApart_few": "premorov",
+      "breaksApart_other": "premorov"
     },
     "settings": {
       "restoreDefaults": "Ponastavi na privzeto",
@@ -208,7 +218,10 @@
       "fullscreen": "Cel zaslon",
       "window": "Okno",
       "showBreaksIn": "Prikaz premora:",
-      "openAtLogin": "Zaženi Breaksmith ob vpisu v sistem"
+      "openAtLogin": "Zaženi Breaksmith ob vpisu v sistem",
+      "allMonitors": "Vsi zasloni",
+      "secondaryMonitor": "Samo sekundarni zaslon",
+      "monitorUnplugged": "ni povezan"
     },
     "nav": {
       "heart": "Ljubim Breaksmith",

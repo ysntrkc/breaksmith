@@ -47,7 +47,10 @@
       "monitorIdleTime": "Távollét figyelése (szünetek felfüggesztve, amíg a rendszer tétlen).",
       "monitorDnd": "Szünetek megjelenítése Ne Zavarjanak Módban is",
       "language": "Nyelv kiválasztása:",
-      "restoreDefaults": "Alapértelmezések visszaállítása"
+      "restoreDefaults": "Alapértelmezések visszaállítása",
+      "allMonitors": "Az összes monitoron",
+      "secondaryMonitor": "Csak a másodlagos monitoron",
+      "monitorUnplugged": "nincs csatlakoztatva"
     },
     "schedule": {
       "miniBreaks": "Rövid szünetek:",
@@ -66,7 +69,8 @@
       "strictModeInfo": "A Szigorú mód megakadályozza, hogy kihagyd a Rövid és/vagy Hosszú szüneteket, fejlesztve ezzel a fegyelmed.",
       "enableStrictMini": "Szigorú mód engedélyezése Rövid szünetekre",
       "enableStrictLong": "Szigorú mód engedélyezése Hosszú szünetekre",
-      "cantDisableBoth": "Nem tudod mindkét típusú szünetet letiltani"
+      "cantDisableBoth": "Nem tudod mindkét típusú szünetet letiltani",
+      "breaksApart_other": "szünetenként"
     },
     "theme": {
       "appearance": "Kinézet:",
@@ -102,7 +106,11 @@
       "developedBy": "Fejlesztette",
       "janH": "Jan Hovancik",
       "designedBy": "Ikont és kinézetet tervezte Colin Shanley",
-      "checkNewVersion": "Frissítés automatikus engedélyezése"
+      "checkNewVersion": "Frissítés automatikus engedélyezése",
+      "license": "Licenc:",
+      "basedOn": "Alapja:",
+      "supportOriginal": "A Stretchly fejlesztőjének támogatása",
+      "uiDesignBy": "Eredeti felhasználói felület:"
     },
     "heart": {
       "loveStretchly": "Szereted a Breaksmitht?",
@@ -158,9 +166,9 @@
     "showCurrentTimeInBreaks": "Mutassa a jelenlegi időt a szünet ablakban",
     "screen": "Monitor a szünetekhez:",
     "screenInfo": "Ha a szünetek megjelenítése az összes monitoron nincs engedélyezve, kiválaszthatod, hogy melyik monitoron szeretnéd a szüneteket megjeleníteni.",
-    "cursor": "Egérmutató követése",
+    "cursor": "Az egérmutatót tartalmazó monitoron",
     "showOnMonitor": "Szünetek megjelenítése",
-    "primary": "Elsődleges monitor",
+    "primary": "Csak az elsődleges monitoron",
     "breakWindowSize": "Szünet ablak mérete",
     "breakWindowSizeInfo": "A képernyő hány százalékát töltse ki a szünet ablak?",
     "opacity": "Áttetszőség:",
@@ -195,7 +203,9 @@
     "breakTimeReminderApp": "A szünet emlékeztető alkalmazás",
     "viewTutorial": "Útmutató megnyitása",
     "openPreferences": "Beállítások megnyitása",
-    "getStarted": "Kezdés"
+    "getStarted": "Kezdés",
+    "importStretchly": "Stretchly beállításainak importálása",
+    "importFailed": "A Stretchly beállításait nem sikerült importálni."
   },
   "statusMessages": {
     "paused": "Felfüggesztve",

@@ -103,7 +103,8 @@
       "cantDisableBoth": "İki çeşit molayı da etkisiz hale getirmek mümkün değil",
       "enableStrictLong": "Uzun Molalar için Sıkı Mod'u Etkinleştir",
       "enableStrictMini": "Kısa Molalar için Sıkı Mod'u Etkinleştir",
-      "longBreaksInfo": "Uzun Molalar, çalışmanızdan daha uzun süre mola vermenizi sağlayan ve daha uzun aralıklarla daha uzun süren molalardır."
+      "longBreaksInfo": "Uzun Molalar, çalışmanızdan daha uzun süre mola vermenizi sağlayan ve daha uzun aralıklarla daha uzun süren molalardır.",
+      "breaksApart_other": "molada bir"
     },
     "heart": {
       "supportStretchly": "Breaksmith'i destekle",

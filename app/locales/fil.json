@@ -33,7 +33,11 @@
       "developedBy": "Binuo ni",
       "designedBy": "Icon at design ng UI ni Colin Shanley",
       "tagline": "Ang app para sa pagpapaalala ng pagpahinga",
-      "janH": "Jan Hovancik"
+      "janH": "Jan Hovancik",
+      "license": "Lisensya:",
+      "basedOn": "Batay sa",
+      "supportOriginal": "Suportahan ang developer ng Stretchly",
+      "uiDesignBy": "Orihinal na disenyo ng UI:"
     },
     "theme": {
       "morningSwim": "Morning swim",
@@ -55,7 +59,7 @@
     },
     "settings": {
       "monitorIdleTime": "Subaybayan ang nakatigil na oras ng system (naka-pause ang mga pahinga kung nakatigil ang system).",
-      "openAtLogin": "Awtomatikong simulan ang breaksmith kapag naglogin",
+      "openAtLogin": "Awtomatikong simulan ang Breaksmith kapag naglogin",
       "fullscreen": "Buong screen",
       "showIdeas": "Ipakita ang mga tip sa pag ehersisyo kapag nasa pahinga",
       "allScreens": "Ipakita ang pahinga sa lahat na mga monitor",
@@ -63,13 +67,16 @@
       "language": "Pumili ng wika:",
       "restoreDefaults": "Ibalik ang defaults",
       "showBreaksIn": "Ipakita ang pahinga sa:",
-      "window": "Bintana"
+      "window": "Bintana",
+      "allMonitors": "Lahat ng monitor",
+      "secondaryMonitor": "Pangalawang monitor lang",
+      "monitorUnplugged": "hindi nakakonekta"
     },
     "heart": {
       "loveStretchly": "Mahal mo ang iyong Breaksmith?",
       "supportStretchly": "Suportahan ang Breaksmith",
       "desc1": "Ang regular na pahinga kapag gumagamit ng computer ay napatunaya sa siyentipikong paraan na mahalaga para sa iyong pisikal at mental na kagalingan.",
-      "desc2": "Libre ang breaksmith. Ngunit maaari mong ipahiram ang iyong suporta sa pamamagitan ng pagbibigay ng donasyon at tulungan kaming patuloy na mapabuti ang Breaksmith at maglabas ng iba pang libreng software."
+      "desc2": "Libre ang Breaksmith. Ngunit maaari mong ipahiram ang iyong suporta sa pamamagitan ng pagbibigay ng donasyon at tulungan kaming patuloy na mapabuti ang Breaksmith at maglabas ng iba pang libreng software."
     },
     "schedule": {
       "enableMiniBreaks": "Paganahin ang Mabilisang Pahinga",
@@ -88,7 +95,9 @@
       "enableStrictMini": "Paganahin ang Istriktong Pamamaraan para sa Mabilisang Pahinga",
       "enableStrictLong": "Paganahin ang Istriktong Pamamaraan para sa Matagalang Pahinga",
       "longBreaksInfo": "Ang Matagalang Pahinga ay minsan lang ginagawa, pero ng matagalan, na nagpapahintulot sa iyo ng matagalang pahinga sa trabaho.",
-      "enablePostponeLong": "Paganahin ang Pagpapaliban para sa Matagalang Pahinga"
+      "enablePostponeLong": "Paganahin ang Pagpapaliban para sa Matagalang Pahinga",
+      "breaksApart_one": "pahinga",
+      "breaksApart_other": "pahinga"
     },
     "title": "Mga Kagustuhan para sa Breaksmith",
     "nav": {
@@ -153,8 +162,8 @@
     "showBreaksAsRegularWindows": "Ipakita ang mga pahinga bilang regular na mga window",
     "screenInfo": "Kapag ang pagpapakita ng mga pahinga sa lahat ng monitor ay hindi pinagana, maaari mong piliin kung saan mo gusto ipakita ang iyong mga Pahinga.",
     "showOnMonitor": "Ipakita ang mga Pahinga sa",
-    "primary": "Pangunahing monitor",
-    "cursor": "Sundin ang cursor"
+    "primary": "Pangunahing monitor lang",
+    "cursor": "Monitor kung nasaan ang cursor"
   },
   "utils": {
     "remaining": "{{count}} na natira",
@@ -180,7 +189,9 @@
     "breakTimeReminderApp": "Ang app ng paalala sa oras ng pahinga",
     "viewTutorial": "Tingnan ang Tutorial",
     "openPreferences": "Buksan ang Mga Kagustuhan",
-    "getStarted": "Magsimula"
+    "getStarted": "Magsimula",
+    "importStretchly": "I-import ang mga setting ng Stretchly",
+    "importFailed": "Hindi ma-import ang mga setting ng Stretchly."
   },
   "statusMessages": {
     "paused": "Sandaling Nakahinto",

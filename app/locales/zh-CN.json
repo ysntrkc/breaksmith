@@ -47,7 +47,10 @@
       "monitorIdleTime": "监控系统闲置时间（系统闲置时暂停休息计时）",
       "monitorDnd": "处于勿扰模式时仍显示休息界面",
       "language": "选择语言：",
-      "restoreDefaults": "还原至默认值"
+      "restoreDefaults": "还原至默认值",
+      "allMonitors": "所有显示器",
+      "secondaryMonitor": "仅副显示器",
+      "monitorUnplugged": "未连接"
     },
     "schedule": {
       "miniBreaks": "小憩：",
@@ -66,7 +69,8 @@
       "strictModeInfo": "开启「严格模式」后将无法跳过小憩或长休，帮助你更好地保持自律。",
       "enableStrictMini": "启用「小憩」的严格模式",
       "enableStrictLong": "启用「长休」的严格模式",
-      "cantDisableBoth": "不能同时关闭小憩和长休"
+      "cantDisableBoth": "不能同时关闭小憩和长休",
+      "breaksApart_other": "次休息"
     },
     "theme": {
       "appearance": "外观：",
@@ -102,7 +106,11 @@
       "developedBy": "开发者",
       "janH": "Jan Hovancik",
       "designedBy": "图标和用户界面由 Colin Shanley 设计",
-      "checkNewVersion": "自动检查更新"
+      "checkNewVersion": "自动检查更新",
+      "license": "许可证：",
+      "basedOn": "基于",
+      "supportOriginal": "支持 Stretchly 的开发者",
+      "uiDesignBy": "原始界面设计："
     },
     "heart": {
       "loveStretchly": "喜欢 Breaksmith 吗？",
@@ -161,8 +169,8 @@
     "showBreaksAsRegularWindows": "以常规窗口显示休息界面",
     "showBreaksAsRegularWindowsInfo": "启用后，休息窗口可以获取焦点，不再始终置顶，同时会显示在任务栏中。",
     "showBreaksAsRegularWindowsTitle": "作为常规窗口：",
-    "cursor": "跟随光标",
-    "primary": "主显示器",
+    "cursor": "光标所在的显示器",
+    "primary": "仅主显示器",
     "showOnMonitor": "显示在",
     "screenInfo": "关闭「在所有显示器上显示休息界面」后，你可以选择要在哪台显示器上显示休息界面。",
     "showCurrentTimeInBreaks": "在休息画面显示当前时间",
@@ -192,7 +200,9 @@
     "breakTimeReminderApp": "休息提醒应用",
     "viewTutorial": "查看教程",
     "openPreferences": "打开偏好设置",
-    "getStarted": "开始使用"
+    "getStarted": "开始使用",
+    "importStretchly": "导入 Stretchly 设置",
+    "importFailed": "无法导入 Stretchly 设置。"
   },
   "statusMessages": {
     "paused": "已暂停",

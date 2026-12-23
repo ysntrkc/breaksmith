@@ -39,7 +39,9 @@
     "openPreferences": "Abrir Preferências",
     "viewTutorial": "Veja o Tutorial",
     "breakTimeReminderApp": "Apps para lembrá-lo de fazer pausas",
-    "title": "Bem-vindo ao Breaksmith"
+    "title": "Bem-vindo ao Breaksmith",
+    "importStretchly": "Importar definições do Stretchly",
+    "importFailed": "Não foi possível importar as definições do Stretchly."
   },
   "process": {
     "newVersionAvailable": "Nova versão disponível!"
@@ -113,8 +115,8 @@
     "screen": "Monitor para pausas:",
     "screenInfo": "Se mostrar pausas em todos os monitores está desativado, pode escolher em qual deles gostaria de mostrar as suas pausas.",
     "showOnMonitor": "Mostrar pausas ligado",
-    "primary": "Monitor primário",
-    "cursor": "Seguir cursor",
+    "primary": "Apenas o monitor primário",
+    "cursor": "Monitor com o cursor",
     "0": "Primeiro monitor",
     "2": "Terceiro monitor",
     "4": "Quinto monitor",
@@ -142,7 +144,11 @@
       "latestVersion": "Última versão ",
       "version": "Versão ",
       "tagline": "App para lembrá-lo de fazer pausas",
-      "checkNewVersion": "Verifique automaticamente atualizações para a aplicação"
+      "checkNewVersion": "Verifique automaticamente atualizações para a aplicação",
+      "license": "Licença:",
+      "basedOn": "Baseado no",
+      "supportOriginal": "Apoiar o programador do Stretchly",
+      "uiDesignBy": "Design original da interface:"
     },
     "theme": {
       "snowWhite": "Branco Neve",
@@ -180,7 +186,8 @@
       "breakFor": "Pausa por:",
       "enableMiniBreaks": "Ativar Mini Pausas",
       "miniBreaksInfo": "Mini Pausas são pausas curtas e frequentes para dar-lhe a uma chance de alongar e relaxar.",
-      "miniBreaks": "Mini Pausas:"
+      "miniBreaks": "Mini Pausas:",
+      "breaksApart_other": "pausas"
     },
     "settings": {
       "restoreDefaults": "Restaurar padrões",
@@ -192,7 +199,10 @@
       "fullscreen": "Ecrã Cheio",
       "window": "Janela",
       "showBreaksIn": "Mostrar as pausas em:",
-      "openAtLogin": "Iniciar Breaksmith automaticamente quando fizer login"
+      "openAtLogin": "Iniciar Breaksmith automaticamente quando fizer login",
+      "allMonitors": "Todos os monitores",
+      "secondaryMonitor": "Apenas o monitor secundário",
+      "monitorUnplugged": "não ligado"
     },
     "nav": {
       "heart": "Amo Breaksmith",

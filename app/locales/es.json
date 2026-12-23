@@ -47,7 +47,10 @@
       "monitorIdleTime": "Supervise el tiempo de inactividad del sistema (los descansos se pausan si el sistema está inactivo).",
       "monitorDnd": "Mostrar pausas incluso en el modo No molestar",
       "language": "Seleccione el idioma:",
-      "restoreDefaults": "Restaurar valores predeterminados"
+      "restoreDefaults": "Restaurar valores predeterminados",
+      "allMonitors": "Todos los monitores",
+      "secondaryMonitor": "Solo el monitor secundario",
+      "monitorUnplugged": "no conectado"
     },
     "schedule": {
       "miniBreaks": "Descansos cortos:",
@@ -66,7 +69,8 @@
       "strictModeInfo": "El modo estricto impide que se salte los Descansos cortos o los Descansos largos y está diseñado para ayudar a mantener la disciplina.",
       "enableStrictMini": "Habilitar Modo estricto para Descansos cortos",
       "enableStrictLong": "Habilitar Modo estricto para Descansos largos",
-      "cantDisableBoth": "No puedes deshabilitar los dos tipos de descansos"
+      "cantDisableBoth": "No puedes deshabilitar los dos tipos de descansos",
+      "breaksApart_other": "descansos"
     },
     "theme": {
       "appearance": "Apariencia:",
@@ -102,7 +106,11 @@
       "developedBy": "Desarrollado por",
       "janH": "Jan Hovancik",
       "designedBy": "Diseño de icono e interfaz de usuario por Colin Shanley",
-      "checkNewVersion": "Comprobar actualizaciones de la app automáticamente"
+      "checkNewVersion": "Comprobar actualizaciones de la app automáticamente",
+      "license": "Licencia:",
+      "basedOn": "Basado en",
+      "supportOriginal": "Apoyar al desarrollador de Stretchly",
+      "uiDesignBy": "Diseño original de la interfaz:"
     },
     "heart": {
       "loveStretchly": "¿Te encanta tu Breaksmith?",
@@ -158,8 +166,8 @@
     "dark": "Oscuro",
     "system": "Sistema",
     "showBreaksAsRegularWindowsTitle": "Comportarse como ventana normal:",
-    "cursor": "Seguir cursor",
-    "primary": "Monitor primario",
+    "cursor": "Monitor con el cursor",
+    "primary": "Solo el monitor primario",
     "showOnMonitor": "Habilitado mostrar los descansos",
     "screenInfo": "Cuando se deshabilita la visualización de pausas en todos los monitores, puede elegir en cuál le gustaría mostrar sus pausas.",
     "screen": "Monitor para descansos:",
@@ -201,7 +209,9 @@
     "breakTimeReminderApp": "Aplicación para notificar cuándo hacer descansos",
     "viewTutorial": "Ver tutorial",
     "openPreferences": "Abrir configuración",
-    "getStarted": "Empezar"
+    "getStarted": "Empezar",
+    "importStretchly": "Importar la configuración de Stretchly",
+    "importFailed": "No se pudo importar la configuración de Stretchly."
   },
   "statusMessages": {
     "paused": "Pausado",

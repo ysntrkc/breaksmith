@@ -3,19 +3,23 @@
     "nav": {
       "schedule": "זמנים",
       "about": "וועגן",
-      "heart": "האב ליב סטרעטשלי",
+      "heart": "האב ליב Breaksmith",
       "settings": "אָפּציעס",
       "theme": "אויסזען"
     },
     "settings": {
       "language": "שפּראַך קלייבן:",
       "window": "פֿענצטער",
-      "fullscreen": "אויף די גאַנצע פאַרשטעלן"
+      "fullscreen": "אויף די גאַנצע פאַרשטעלן",
+      "allMonitors": "אַלע מאָניטאָרן",
+      "secondaryMonitor": "נאָר דער צווייטער מאָניטאָר",
+      "monitorUnplugged": "נישט פֿאַרבונדן"
     },
-    "title": "סטרעטשלי־אָפּציעס",
+    "title": "Breaksmith־אָפּציעס",
     "schedule": {
       "every": "יעדער:",
-      "longBreaks": "לאנג ברעכנער"
+      "longBreaks": "לאנג ברעכנער",
+      "breaksApart_other": "ברעכנער"
     },
     "theme": {
       "greenClouds": "גרין וואָלקן",
@@ -37,10 +41,14 @@
       "latestVersion": "נאַוסטע ווערסיאַ: ",
       "ourWebsite": "אונדזער וועבזייטל בעזוכן",
       "dot": ".",
-      "janH": "יאַן האָוואַנציק"
+      "janH": "יאַן האָוואַנציק",
+      "license": "ליצענץ:",
+      "basedOn": "באַזירט אויף",
+      "supportOriginal": "שטיצט דעם אַנטוויקלער פֿון Stretchly",
+      "uiDesignBy": "אָריגינעלער UI־דיזײַן:"
     },
     "heart": {
-      "loveStretchly": "האָב ליב איר סטרעטשלי?",
+      "loveStretchly": "האָב ליב איר Breaksmith?",
       "supportStretchly": "שטיצט Breaksmith"
     }
   },
@@ -75,13 +83,13 @@
   "main": {
     "longBreakIn": "לאנג ברעכן $t(utils.seconds, {'count': {{seconds}} }) ארום",
     "untilMorning": "ביז מאָרגן",
-    "toolTipHeader": "סטרעטשלי - די ברעכן דערמאָנונג אַפּ",
+    "toolTipHeader": "Breaksmith - די ברעכן דערמאָנונג אַפּ",
     "miniBreakIn": "מיני־ברעכן $t(utils.seconds, {'count': {{seconds}} }) ארום",
     "toLongBreak": "לאנג ברעכן",
     "toMiniBreak": "מיני־ברעכן",
     "pause": "פויז ברעכן",
     "downloadLatestVersion": "אָפּלאָדירן די נואַסט ווערסיע",
-    "quitStretchly": "האַלטן סטרעטשלי",
+    "quitStretchly": "האַלטן Breaksmith",
     "continue": "פֿאָרזעצן",
     "cancel": "קאַנסאַל",
     "preferences": "אָפּציעס"
@@ -94,12 +102,16 @@
     "system": "ווי דאָס סיסטעם",
     "dark": "טונקל",
     "light": "ליכטיק",
-    "sounds": "סאָונדס:"
+    "sounds": "סאָונדס:",
+    "primary": "נאָר דער הויפּט־מאָניטאָר",
+    "cursor": "דער מאָניטאָר מיטן קורסאָר"
   },
   "break": {
     "title": "דאָס איז אַ ברעכן־צייט!"
   },
   "welcome": {
-    "title": "ברוכים־הבאים צו סטרעטשלי"
+    "title": "ברוכים־הבאים צו Breaksmith",
+    "importStretchly": "אימפּאָרטירן די Stretchly־אײַנשטעלונגען",
+    "importFailed": "מען האָט נישט געקענט אימפּאָרטירן די Stretchly־אײַנשטעלונגען."
   }
 }

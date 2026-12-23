@@ -51,7 +51,23 @@
       "appearance": "Изглед:",
       "sounds": "Звукови:"
     },
-    "title": "Подешавања Breaksmith-ја"
+    "title": "Подешавања Breaksmith-ја",
+    "settings": {
+      "allMonitors": "Сви монитори",
+      "secondaryMonitor": "Само други монитор",
+      "monitorUnplugged": "није повезан"
+    },
+    "about": {
+      "license": "Лиценца:",
+      "basedOn": "Засновано на",
+      "supportOriginal": "Подржите програмера Stretchly-ја",
+      "uiDesignBy": "Оригинални дизајн интерфејса:"
+    },
+    "schedule": {
+      "breaksApart_one": "пауза",
+      "breaksApart_few": "паузе",
+      "breaksApart_other": "пауза"
+    }
   },
   "main": {
     "preferences": "Подешавања",
@@ -73,5 +89,13 @@
     "postpone": "Одложи ову паузу",
     "skip": "Прескочи ову паузу",
     "title": "Време је за паузу!"
+  },
+  "advancedPreferences": {
+    "primary": "Само главни монитор",
+    "cursor": "Монитор са курсором"
+  },
+  "welcome": {
+    "importStretchly": "Увези подешавања из Stretchly-ја",
+    "importFailed": "Подешавања из Stretchly-ја нису могла да се увезу."
   }
 }

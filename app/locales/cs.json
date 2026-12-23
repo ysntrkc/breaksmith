@@ -47,7 +47,10 @@
       "monitorIdleTime": "Sledovat čas neaktivity (přestávky se během neaktivity pozastaví).",
       "monitorDnd": "Zobrazovat přestávky i během režimu Nerušit",
       "language": "Vybrat jazyk:",
-      "restoreDefaults": "Obnovit výchozí nastavení"
+      "restoreDefaults": "Obnovit výchozí nastavení",
+      "allMonitors": "Všechny monitory",
+      "secondaryMonitor": "Pouze vedlejší monitor",
+      "monitorUnplugged": "nepřipojen"
     },
     "schedule": {
       "miniBreaks": "Krátké přestávky:",
@@ -66,7 +69,9 @@
       "strictModeInfo": "Přísný režim zabraňuje přeskakování přestávek a pomáhá vám je pravidelně dodržovat.",
       "enableStrictMini": "Zapnout Přísný režim pro Krátké přestávky",
       "enableStrictLong": "Zapnout Přísný režim pro Dlouhé přestávky",
-      "cantDisableBoth": "Není možné vypnout oba druhy přestávek"
+      "cantDisableBoth": "Není možné vypnout oba druhy přestávek",
+      "breaksApart_few": "přestávky",
+      "breaksApart_other": "přestávek"
     },
     "theme": {
       "appearance": "Vzhled:",
@@ -102,7 +107,11 @@
       "developedBy": "Vyvinul",
       "janH": "Ján Hovančík",
       "designedBy": "Ikony a uživatelské rozhraní Colin Shanley",
-      "checkNewVersion": "Automaticky kontrolovat aktualizace aplikace"
+      "checkNewVersion": "Automaticky kontrolovat aktualizace aplikace",
+      "license": "Licence:",
+      "basedOn": "Založeno na",
+      "supportOriginal": "Podpořit vývojáře Stretchly",
+      "uiDesignBy": "Původní návrh rozhraní:"
     },
     "heart": {
       "loveStretchly": "Chcete Breaksmith podpořit?",
@@ -157,8 +166,8 @@
     "light": "Světlý",
     "dark": "Tmavý",
     "system": "Podle systému",
-    "cursor": "Podle polohy kurzoru",
-    "primary": "Hlavní monitor",
+    "cursor": "Monitor s kurzorem",
+    "primary": "Pouze hlavní monitor",
     "showOnMonitor": "Zobrazit přestávky na",
     "screenInfo": "Pokud je zobrazení přestávek na všech monitorech zakázáno, můžete si vybrat, na kterém z nich chcete přestávky zobrazit.",
     "screen": "Monitor pro přestávky:",
@@ -201,7 +210,9 @@
     "breakTimeReminderApp": "Pamatuje na přestávky za vás",
     "viewTutorial": "Prohlédnout si Návod",
     "openPreferences": "Otevřít Nastavení",
-    "getStarted": "Začínáme"
+    "getStarted": "Začínáme",
+    "importStretchly": "Importovat nastavení ze Stretchly",
+    "importFailed": "Nastavení ze Stretchly se nepodařilo importovat."
   },
   "statusMessages": {
     "paused": "Pozastaveny",

@@ -46,7 +46,10 @@
       "monitorIdleTime": "Monitoraggio del tempo di inattività del sistema (le pause vengono interrotte se il sistema è inattivo).",
       "monitorDnd": "Mostra le pause anche in modalità Non disturbare",
       "language": "Scegli lingua:",
-      "restoreDefaults": "Ripristina impostazioni"
+      "restoreDefaults": "Ripristina impostazioni",
+      "allMonitors": "Tutti i monitor",
+      "secondaryMonitor": "Solo il monitor secondario",
+      "monitorUnplugged": "non collegato"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausa:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "La Modalità rigorosa impedisce di saltare ogni tipo di pausa ed è progettato per supportare la tua autodisciplina.",
       "enableStrictMini": "Abilita Modalità rigorosa per le Mini-Pause",
       "enableStrictLong": "Abilita Modalità rigorosa per le Pause",
-      "cantDisableBoth": "Non è possibile disattivare entrambi i tipi di pausa"
+      "cantDisableBoth": "Non è possibile disattivare entrambi i tipi di pausa",
+      "breaksApart_other": "pause"
     },
     "theme": {
       "appearance": "Sfondo:",
@@ -96,7 +100,11 @@
       "developedBy": "Sviluppata da",
       "janH": "Jan Hovancik",
       "designedBy": "Icona e UI-design di Colin Shanley",
-      "checkNewVersion": "Controlla automaticamente gli aggiornamenti della app"
+      "checkNewVersion": "Controlla automaticamente gli aggiornamenti della app",
+      "license": "Licenza:",
+      "basedOn": "Basato su",
+      "supportOriginal": "Sostieni lo sviluppatore di Stretchly",
+      "uiDesignBy": "Design originale dell'interfaccia:"
     },
     "heart": {
       "loveStretchly": "Ti piace Breaksmith?",
@@ -151,8 +159,8 @@
     "light": "Chiaro",
     "dark": "Scuro",
     "system": "Sistema",
-    "cursor": "Segui cursore",
-    "primary": "Monitor principale",
+    "cursor": "Monitor con il cursore",
+    "primary": "Solo il monitor principale",
     "showOnMonitor": "Mostra le pause su",
     "screenInfo": "Quando la visualizzazione delle pause su tutti i monitor è disabilitata, puoi scegliere su quale desideri mostrare le interruzioni.",
     "screen": "Monitorare le pause:",
@@ -194,7 +202,9 @@
     "breakTimeReminderApp": "L'app che ti ricorda quando prenderti una pausa",
     "viewTutorial": "Visualizza il tutorial",
     "openPreferences": "Impostazioni",
-    "getStarted": "Avvia"
+    "getStarted": "Avvia",
+    "importStretchly": "Importa le impostazioni di Stretchly",
+    "importFailed": "Impossibile importare le impostazioni di Stretchly."
   },
   "statusMessages": {
     "paused": "In pausa",

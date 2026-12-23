@@ -40,7 +40,8 @@
       "miniBreaksInfo": "الإستراحات المصغّرة تؤخذ خلال فترات قصيرة للحث على ممارسة التمارين.",
       "enableMiniBreaks": "تشغيل الإستراحات المصغّرة",
       "every": "كُل:",
-      "showNotificationBeforeMiniBreak": "إظهار إشعارات قبل بدء الإستراحات المصغّرة"
+      "showNotificationBeforeMiniBreak": "إظهار إشعارات قبل بدء الإستراحات المصغّرة",
+      "breaksApart_other": "إستراحات"
     },
     "theme": {
       "appearance": "المظهر:",
@@ -76,7 +77,11 @@
       "developedBy": "قام بالتطوير",
       "janH": "جان هوفانتشيك",
       "designedBy": "قام بتصميم الأيقونة و تجربة المستخدم",
-      "dot": "."
+      "dot": ".",
+      "license": "الرخصة:",
+      "basedOn": "مبني على",
+      "supportOriginal": "إدعم مطوّر Stretchly",
+      "uiDesignBy": "التصميم الأصلي للواجهة:"
     },
     "heart": {
       "loveStretchly": "هل تحب Breaksmith؟",
@@ -102,7 +107,10 @@
       "monitorIdleTime": "مراقبة وقت خمول النظام (الإستراحات تتوقف خلال وقت الخمول).",
       "monitorDnd": "إظهار الإستراحات حتى خلال وضع عدم الإزعاج",
       "language": "إختَر لغة:",
-      "restoreDefaults": "إستعادة الوضع الإفتراضي"
+      "restoreDefaults": "إستعادة الوضع الإفتراضي",
+      "allMonitors": "جميع الشاشات",
+      "secondaryMonitor": "الشاشة الثانوية فقط",
+      "monitorUnplugged": "غير متصلة"
     }
   },
   "advancedPreferences": {
@@ -143,13 +151,13 @@
     "showBreaksAsRegularWindows": "إظهار الإستراحات كنوافذ عادية",
     "screen": "مراقبة الإستراحات:",
     "showOnMonitor": "إظهار الإستراحات",
-    "primary": "الشاشة الرئيسية",
+    "primary": "الشاشة الرئيسية فقط",
     "newVersion": "إصدار جديد:",
     "beforeMiniBreak": "الإستراحة المصغّرة:",
     "customIdeas": "أفكار مخصصّة:",
     "customIdeasInfo": "يمكنك إضافة أفكار للإستراحات عن طريق تحرير ملف configuration (للمستخدمين المتقدمين)",
     "useIdeasFromSettings": "إستعمل أفكار للإستراحات من ملف خارجي",
-    "cursor": "تتبّع المؤشر",
+    "cursor": "الشاشة التي عليها المؤشر",
     "pauseUntilMorning": "توقيف حتى الصباح:",
     "pauseUntilMorningInfo": "تحديد ساعة محددة ل \"توقيف حتى الصباح\".",
     "pauseAfter": "توقيف بعد:",
@@ -162,7 +170,7 @@
     "currentTimeInBreaks": "الوقت الحالي",
     "showCurrentTimeInBreaks": "إظهار التوقيت المحلي الحالي في فترة الاستراحة",
     "showTrayIcon": "إظهار أيقونة القائمة",
-    "toShowTrayIcon": "إظهار أيقونة 'سترتشلي' في القائمة"
+    "toShowTrayIcon": "إظهار أيقونة 'Breaksmith' في القائمة"
   },
   "utils": {
     "oclock_one": "{{count}} الساعة",
@@ -186,7 +194,9 @@
     "breakTimeReminderApp": "تطبيق التذكير لأخذ الإستراحات",
     "viewTutorial": "عرض البرنامج التعليمي",
     "openPreferences": "افتح التفضيلات",
-    "getStarted": "البدء"
+    "getStarted": "البدء",
+    "importStretchly": "إستيراد إعدادات Stretchly",
+    "importFailed": "تعذّر إستيراد إعدادات Stretchly."
   },
   "statusMessages": {
     "paused": "متوقف مؤقتًا",

@@ -46,7 +46,10 @@
       "monitorIdleTime": "Hold øje med om computeren bliver brugt eller ej (Nedtælling til pause stoppes)",
       "monitorDnd": "Vis pauser også selvom du er i 'Ikke forstyr tilstand'",
       "language": "Vælg sprog:",
-      "restoreDefaults": "Nulstil til standardindstillinger"
+      "restoreDefaults": "Nulstil til standardindstillinger",
+      "allMonitors": "Alle skærme",
+      "secondaryMonitor": "Kun den sekundære skærm",
+      "monitorUnplugged": "ikke tilsluttet"
     },
     "schedule": {
       "miniBreaks": "Mini pauser:",
@@ -65,7 +68,8 @@
       "strictModeInfo": "Striks tilstand sørger for, at du ikke kan skippe minipauser eller lange pauser.",
       "enableStrictMini": "Tillad Striks tilstand for minipauser",
       "enableStrictLong": "Tillad Striks tilstand for lange pauser",
-      "cantDisableBoth": "Du skal have en af mulighederne sat til"
+      "cantDisableBoth": "Du skal have en af mulighederne sat til",
+      "breaksApart_other": "pauser"
     },
     "theme": {
       "appearance": "Udseende:",
@@ -96,7 +100,11 @@
       "developedBy": "Udviklet af",
       "janH": "Jan Hovancik",
       "designedBy": "Ikon og UI design af Colin Shanley",
-      "checkNewVersion": "Tjek automatisk for app opdateringer"
+      "checkNewVersion": "Tjek automatisk for app opdateringer",
+      "license": "Licens:",
+      "basedOn": "Baseret på",
+      "supportOriginal": "Støt udvikleren af Stretchly",
+      "uiDesignBy": "Oprindeligt UI-design:"
     },
     "heart": {
       "loveStretchly": "Elsker du Breaksmith?",
@@ -157,8 +165,8 @@
     "breakWindowHeight": "Højde:",
     "screenInfo": "Når pauser på alle skærme er slået fra, kan du vælge hvilken skærm de skal vises på.",
     "showOnMonitor": "Vis Pauser på",
-    "primary": "Primære skærm",
-    "cursor": "Følg cursoren",
+    "primary": "Kun den primære skærm",
+    "cursor": "Skærmen med cursoren",
     "currentTimeInBreaks": "Aktuel tid",
     "showCurrentTimeInBreaks": "Vis aktuel lokal tid i pause vindue"
   },
@@ -186,7 +194,9 @@
     "breakTimeReminderApp": "Pause påmindelses app",
     "viewTutorial": "Se vejledning",
     "openPreferences": "Åben præferencer",
-    "getStarted": "Kom igang"
+    "getStarted": "Kom igang",
+    "importStretchly": "Importér indstillinger fra Stretchly",
+    "importFailed": "Indstillingerne fra Stretchly kunne ikke importeres."
   },
   "statusMessages": {
     "paused": "Pauset",

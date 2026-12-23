@@ -2,7 +2,7 @@ import VersionChecker from './utils/versionChecker.js'
 import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
-import { durationSettings, snapToStep, nextStep } from './utils/durationSettings.js'
+import { durationSettings, snapToStep, nextStep, toShown, toSaved } from './utils/durationSettings.js'
 
 import './platform.js'
 
@@ -143,22 +143,24 @@ window.onload = async (e) => {
     const setting = durationSettings[name]
     const input = stepper.querySelector('input')
     const output = stepper.closest('div').querySelector('output')
-    const unitName = formatUnit(setting.unit, settings.language)
-    let savedValue = settings[name] / setting.milliseconds
+    const unitName = setting.unit && formatUnit(setting.unit, settings.language)
+    let savedValue = toShown(name, settings[name])
 
     const show = value => {
-      output.textContent = value >= 60
-        ? `${unitName} (${window.utils.formatDuration(value * setting.milliseconds, settings.language)})`
-        : unitName
-      document.querySelector('#longBreakEvery').closest('div').querySelector('output')
-        .textContent = formatLongBreakInterval()
+      shownDurations[name] = value
+      if (unitName) {
+        output.textContent = value >= 60
+          ? `${unitName} (${window.utils.formatDuration(value * setting.milliseconds, settings.language)})`
+          : unitName
+      }
+      showLongBreakInterval()
     }
     const save = value => {
       input.value = value
       show(value)
       if (value !== savedValue) {
         savedValue = value
-        window.settings.saveSetting(name, value * setting.milliseconds)
+        window.settings.saveSetting(name, toSaved(name, value))
       }
     }
 
@@ -204,9 +206,11 @@ window.onload = async (e) => {
       const isNegative = checkbox.classList.contains('negative')
       checkbox.checked = isNegative ? !settings[checkbox.value] : settings[checkbox.value]
       if (attachEvents) {
-        checkbox.onchange = (event) =>
+        checkbox.onchange = (event) => {
           window.settings.saveSetting(checkbox.value,
             isNegative ? !checkbox.checked : checkbox.checked)
+          showLongBreakInterval()
+        }
       }
     })
 
@@ -249,22 +253,8 @@ window.onload = async (e) => {
 
     renderMonitorChoice(settings)
 
+    Object.keys(durationSettings).forEach(name => { shownDurations[name] = toShown(name, settings[name]) })
     document.querySelectorAll('[data-duration]').forEach(stepper => renderDuration(stepper, settings))
-
-    document.querySelectorAll('input[type="range"]').forEach(range => {
-      const divisor = range.dataset.divisor
-      const output = range.closest('div').querySelector('output')
-      range.value = settings[range.name] / divisor
-      const showValue = () => { output.textContent = formatLongBreakInterval() }
-      showValue()
-      if (attachEvents) {
-        range.onchange = () => {
-          showValue()
-          window.settings.saveSetting(range.name, range.value * divisor)
-        }
-        range.oninput = showValue
-      }
-    })
 
     new HtmlTranslate(document).translate()
     setWindowHeight()
@@ -305,6 +295,7 @@ window.onload = async (e) => {
 
   let displays = await window.stretchly.getDisplays()
   let shownSettings = null
+  const shownDurations = {}
   window.stretchly.onDisplaysChanged(newDisplays => {
     displays = newDisplays
     renderMonitorChoice(shownSettings)
@@ -348,11 +339,16 @@ window.onload = async (e) => {
     }
   }
 
-  function formatLongBreakInterval () {
-    const { milliseconds } = durationSettings.miniBreakInterval
-    const miniBreakInterval = document.querySelector('#miniBreakEvery').valueAsNumber || 0
-    const longBreakInterval = document.querySelector('#longBreakEvery').valueAsNumber
-    return window.utils.formatDuration(
-      miniBreakInterval * (longBreakInterval + 1) * milliseconds, shownSettings.language)
+  async function showLongBreakInterval () {
+    const { miniBreakInterval, longBreakInterval } = shownDurations
+    const format = minutes => window.utils.formatDuration(minutes * 60000, shownSettings.language)
+    const total = format(miniBreakInterval * longBreakInterval)
+    const unit = await window.i18next.t('preferences.schedule.breaksApart', { count: longBreakInterval })
+    if (longBreakInterval !== shownDurations.longBreakInterval) return
+    const miniBreaksEnabled = document.querySelector('#enableMiniBreaks').checked
+    document.querySelector('#longBreakEveryUnit').textContent = miniBreaksEnabled ? unit : ''
+    document.querySelector('#longBreakEveryTime').textContent = miniBreaksEnabled
+      ? `(${total})`
+      : `× ${format(miniBreakInterval)} (${total})`
   }
 }

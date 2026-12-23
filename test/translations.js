@@ -21,4 +21,27 @@ describe('Translations files', () => {
       }).not.toThrow()
     })
   })
+
+  const translation = language => JSON.parse(readFileSync(join(jsonDirectory, `${language}.json`), 'utf8'))
+  const preferencesHtml = readFileSync(join(__dirname, '../app/preferences.html'), 'utf8')
+  const languages = preferencesHtml.match(/<select name="language"[^]*?<\/select>/)[0]
+    .matchAll(/<option value="([^"]+)"/g)
+
+  for (const [, language] of languages) {
+    it(`${language} has the texts added by Breaksmith`, () => {
+      const { preferences, advancedPreferences, welcome } = translation(language)
+      const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
+      const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
+      const texts = [
+        allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
+        advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed
+      ]
+      texts.forEach(text => expect(text).toBeTruthy())
+
+      const plurals = new Intl.PluralRules(language)
+      for (let count = 2; count <= 31; count++) {
+        expect(preferences.schedule[`breaksApart_${plurals.select(count)}`]).toBeTruthy()
+      }
+    })
+  }
 })
