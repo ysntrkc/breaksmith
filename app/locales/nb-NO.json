@@ -518,5 +518,13 @@
       "title": "Offentlig transport",
       "text": "Hvis du bruker offentlig transport regelmessig, kan du stå i stedet for å sitte. Hvis det er mulig, prøv å erstatte så mange av dine daglige turer som mulig med gåing eller sykling."
     }
+  },
+  "presence": {
+    "question": "Er du ved skrivebordet?",
+    "howToAnswer": "Beveg musen eller trykk på en tast for at nedtellingen skal fortsette. Ikke noe svar teller som en pause.",
+    "counted": "Regnet som pause:",
+    "restarted": "Nedtellingen til neste pause startet på nytt.",
+    "wasAtDesk": "Jeg var ved skrivebordet",
+    "askFirst": "Spør først om jeg er ved skrivebordet"
   }
 }

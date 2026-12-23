@@ -520,5 +520,13 @@
       "title": "Užvaldė emocijos?",
       "text": "Išbandykite įsižeminimo pratimą „5-4-3-2-1“: pastebėkite 5 dalykus, kuriuos matote, 4 – paliečiamus, 3 – skleidžiančius garsą, 2 – kvepiančius ir vieną, kurį galėtumėte paragauti."
     }
+  },
+  "presence": {
+    "question": "Ar esate prie stalo?",
+    "howToAnswer": "Pajudinkite pelę arba paspauskite klavišą, kad laikmatis tęstų. Jei neatsakysite, tai bus laikoma pertrauka.",
+    "counted": "Užskaityta kaip pertrauka:",
+    "restarted": "Pertraukų laikmatis prasidėjo iš naujo.",
+    "wasAtDesk": "Buvau prie stalo",
+    "askFirst": "Pirmiausia klausti, ar esu prie stalo"
   }
 }

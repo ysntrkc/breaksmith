@@ -1,6 +1,7 @@
 import 'chai/register-should'
 import { join } from 'path'
 import { rm } from 'node:fs/promises'
+import { vi } from 'vitest'
 import Store from 'electron-store'
 import BreaksPlanner from '../app/breaksPlanner'
 import defaultSettings from '../app/utils/defaultSettings'
@@ -48,5 +49,73 @@ describe('BreaksPlanner', () => {
     planner.reset()
     planner.isStopped.should.equal(false)
     planner.isPausedOrBlocked.should.equal(false)
+  })
+
+  describe('when the user leaves the desk', () => {
+    const minute = 60000
+    let manager
+
+    beforeEach(() => {
+      vi.useFakeTimers()
+      planner.nextBreak()
+      planner.nextBreak()
+      manager = planner.naturalBreaksManager
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    const leaveAndReturn = awayTime => {
+      manager.emit('clearBreakScheduler', true)
+      vi.advanceTimersByTime(awayTime)
+      manager.emit('naturalBreakFinished', awayTime)
+    }
+
+    it('starts over on return', () => {
+      vi.advanceTimersByTime(6 * minute)
+      leaveAndReturn(3 * minute)
+      planner.breakNumber.should.equal(1)
+      planner.timeToNextBreak.should.equal(10 * minute)
+    })
+
+    it('continues as if never stopped when the user was at the desk', () => {
+      vi.advanceTimersByTime(6 * minute)
+      leaveAndReturn(3 * minute)
+      vi.advanceTimersByTime(5000)
+      planner.restoreInterruptedCounter()
+      planner.breakNumber.should.equal(3)
+      planner.timeToNextBreak.should.equal(minute - 5000)
+      planner.progressPercentage.should.equal(91)
+    })
+
+    it('starts the break that was missed meanwhile', () => {
+      let notified = false
+      planner.on('startMiniBreakNotification', () => { notified = true })
+      leaveAndReturn(30 * minute)
+      planner.restoreInterruptedCounter()
+      vi.advanceTimersByTime(1)
+      notified.should.equal(true)
+    })
+
+    it('holds a break that comes due while asking', () => {
+      let notified = false
+      planner.on('startMiniBreakNotification', () => { notified = true })
+      vi.advanceTimersByTime(9 * minute + 45000)
+      manager.emit('askingStarted')
+      vi.advanceTimersByTime(15000)
+      notified.should.equal(false)
+      manager.emit('askingFinished')
+      vi.advanceTimersByTime(1)
+      notified.should.equal(true)
+    })
+
+    it('does not restore a counter after breaks are paused', () => {
+      leaveAndReturn(minute)
+      planner.pause(1)
+      planner.resume()
+      planner.restoreInterruptedCounter()
+      planner.breakNumber.should.equal(1)
+    })
   })
 })

@@ -1,0 +1,64 @@
+* {
+  cursor: default;
+  user-select: none;
+}
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ui-font);
+  height: 100vh;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  padding: 18px 22px 24px;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.away-time {
+  color: var(--long-color);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+p {
+  color: var(--muted-color);
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+
+button {
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 14px;
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+.time-left {
+  background: var(--well-bg);
+  height: 6px;
+  inset: auto 0 0;
+  position: fixed;
+}
+
+.time-left div {
+  background: var(--long-color);
+  height: 100%;
+  transform-origin: left;
+}
+
+[dir=rtl] .time-left div {
+  transform-origin: right;
+}

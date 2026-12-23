@@ -16,6 +16,17 @@ class Scheduler {
     this.timer = setTimeout(this.func, this.delay)
   }
 
+  hold () {
+    clearTimeout(this.timer)
+  }
+
+  copy () {
+    const copy = new Scheduler(this.func, this.delay, this.reference)
+    copy.now = this.now
+    copy.timer = this.timer
+    return copy
+  }
+
   correct () {
     if (this.timer === null) return
     clearTimeout(this.timer)

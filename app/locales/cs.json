@@ -526,5 +526,13 @@
       "title": "Pod tlakem?",
       "text": "Zkuste Techniku Uzemnění 5-4-3-2-1: Pojmenujte 5 věcí, které vidíte, 4 věci, kterých se můžete dotknout, 3 věci, které slyšíte, 2 věci, jejichž vůni cítíte, a 1 věc, kterou můžete ochutnat."
     }
+  },
+  "presence": {
+    "question": "Jste u stolu?",
+    "howToAnswer": "Pohněte myší nebo stiskněte klávesu, aby odpočet pokračoval. Bez odpovědi se to počítá jako přestávka.",
+    "counted": "Započítáno jako přestávka:",
+    "restarted": "Odpočet do přestávky začal znovu.",
+    "wasAtDesk": "Seděl(a) jsem u stolu",
+    "askFirst": "Nejdřív se zeptat, jestli jsem u stolu"
   }
 }

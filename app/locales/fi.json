@@ -242,5 +242,13 @@
     "aan": {
       "text": "Hymyile hetki vain koska olet olemassa."
     }
+  },
+  "presence": {
+    "question": "Oletko työpöydän ääressä?",
+    "howToAnswer": "Liikuta hiirtä tai paina näppäintä, niin ajastin jatkaa. Jos et vastaa, se lasketaan tauoksi.",
+    "counted": "Laskettu tauoksi:",
+    "restarted": "Taukoajastin alkoi alusta.",
+    "wasAtDesk": "Olin työpöydän ääressä",
+    "askFirst": "Kysy ensin, olenko työpöydän ääressä"
   }
 }

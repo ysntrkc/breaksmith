@@ -517,5 +517,13 @@
       "title": "Bunaldınız mı?",
       "text": "5-4-3-2-1 Topraklama Tekniğini deneyin: Görebildiğiniz 5 şeyi, dokunabileceğiniz 4 şeyi, duyabileceğiniz 3 şeyi, koklayabileceğiniz 2 şeyi ve tadabileceğiniz 1 şeyi belirleyin."
     }
+  },
+  "presence": {
+    "question": "Masada mısın?",
+    "howToAnswer": "Sayacın devam etmesi için fareyi oynat ya da bir tuşa bas. Cevap gelmezse mola sayılır.",
+    "counted": "Mola sayıldı:",
+    "restarted": "Mola sayacı baştan başladı.",
+    "wasAtDesk": "Masadaydım",
+    "askFirst": "Önce masada olup olmadığımı sor"
   }
 }

@@ -525,5 +525,13 @@
       "title": "¿Abrumado?",
       "text": "Prueba la técnica 5-4-3-2-1: Identifica 5 cosas que puedes ver, 4 cosas que puedes tocar, 3 cosas que puedes escuchar, 2 cosas que puedes oler y 1 cosa que puedes saborear."
     }
+  },
+  "presence": {
+    "question": "¿Estás en tu escritorio?",
+    "howToAnswer": "Mueve el ratón o pulsa una tecla para que el temporizador siga. Si no respondes, cuenta como descanso.",
+    "counted": "Contado como descanso:",
+    "restarted": "El temporizador de descansos ha vuelto a empezar.",
+    "wasAtDesk": "Estaba en mi escritorio",
+    "askFirst": "Preguntar primero si estoy en mi escritorio"
   }
 }

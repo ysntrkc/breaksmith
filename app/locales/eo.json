@@ -251,5 +251,13 @@
     "abe": {
       "text": "Skuu viajn manojn por malstreĉi."
     }
+  },
+  "presence": {
+    "question": "Ĉu vi estas ĉe la skribotablo?",
+    "howToAnswer": "Movu la muson aŭ premu klavon, por ke la tempomezurilo daŭru. Neniu respondo kalkuliĝas kiel paŭzo.",
+    "counted": "Kalkulita kiel paŭzo:",
+    "restarted": "La paŭza tempomezurilo rekomenciĝis.",
+    "wasAtDesk": "Mi estis ĉe la skribotablo",
+    "askFirst": "Unue demandi, ĉu mi estas ĉe la skribotablo"
   }
 }

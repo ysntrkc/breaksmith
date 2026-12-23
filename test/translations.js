@@ -29,12 +29,14 @@ describe('Translations files', () => {
 
   for (const [, language] of languages) {
     it(`${language} has the texts added by Breaksmith`, () => {
-      const { preferences, advancedPreferences, welcome } = translation(language)
+      const { preferences, advancedPreferences, welcome, presence } = translation(language)
       const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
       const texts = [
         allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
-        advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed
+        advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
+        presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
+        presence.askFirst
       ]
       texts.forEach(text => expect(text).toBeTruthy())
 

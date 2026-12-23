@@ -545,5 +545,13 @@
       "title": "Suhe oči",
       "text": "Da preprečite izsuševanje oči, jih za 3 sekunde zaprite, nato jih za 3 sekunde rahlo priprite in zatem 3-krat počasi pomežiknite. Vajo ponovite od 3- do 5-krat."
     }
+  },
+  "presence": {
+    "question": "Ste za mizo?",
+    "howToAnswer": "Premaknite miško ali pritisnite tipko, da se odštevanje nadaljuje. Če ne odgovorite, to šteje kot premor.",
+    "counted": "Šteto kot premor:",
+    "restarted": "Odštevanje do premora se je začelo znova.",
+    "wasAtDesk": "Bil(a) sem za mizo",
+    "askFirst": "Najprej vprašaj, ali sem za mizo"
   }
 }

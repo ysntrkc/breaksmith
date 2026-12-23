@@ -252,5 +252,13 @@
     "aam": {
       "text": "Tag et øjeblik til at tænke på noget du er taknemlig for."
     }
+  },
+  "presence": {
+    "question": "Er du ved skrivebordet?",
+    "howToAnswer": "Bevæg musen, eller tryk på en tast, så nedtællingen fortsætter. Intet svar tæller som en pause.",
+    "counted": "Talt som en pause:",
+    "restarted": "Nedtællingen til næste pause er startet forfra.",
+    "wasAtDesk": "Jeg var ved skrivebordet",
+    "askFirst": "Spørg først, om jeg er ved skrivebordet"
   }
 }

@@ -514,5 +514,13 @@
       "title": "Visualização imaginativa",
       "text": "Feche os olhos e imagine-se num lugar tranquilo e calmo, como uma praia ou uma floresta, a concentrar-se nas imagens, sons e sensações desse ambiente."
     }
+  },
+  "presence": {
+    "question": "Está à secretária?",
+    "howToAnswer": "Mova o rato ou prima uma tecla para o temporizador continuar. Sem resposta, conta como pausa.",
+    "counted": "Contado como pausa:",
+    "restarted": "O temporizador de pausas recomeçou.",
+    "wasAtDesk": "Estava à secretária",
+    "askFirst": "Perguntar primeiro se estou à secretária"
   }
 }

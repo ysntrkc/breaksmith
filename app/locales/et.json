@@ -528,5 +528,13 @@
   },
   "process": {
     "newVersionAvailable": "Uus versioon on saadaval!"
+  },
+  "presence": {
+    "question": "Kas oled laua taga?",
+    "howToAnswer": "Taimeri jätkamiseks liiguta hiirt või vajuta mõnda klahvi. Kui vastust ei tule, loetakse see pausiks.",
+    "counted": "Loetud pausiks:",
+    "restarted": "Pausi taimer algas uuesti.",
+    "wasAtDesk": "Olin laua taga",
+    "askFirst": "Küsi enne, kas olen laua taga"
   }
 }

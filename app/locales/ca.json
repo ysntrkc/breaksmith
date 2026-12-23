@@ -518,5 +518,13 @@
     "postpone": "Ajornar aquesta pausa",
     "skip": "Saltar aquesta pausa",
     "title": "És temps d'una pausa!"
+  },
+  "presence": {
+    "question": "Ets a l'escriptori?",
+    "howToAnswer": "Mou el ratolí o prem una tecla perquè el temporitzador continuï. Si no respons, compta com a pausa.",
+    "counted": "Comptat com a pausa:",
+    "restarted": "El temporitzador de pauses ha tornat a començar.",
+    "wasAtDesk": "Era a l'escriptori",
+    "askFirst": "Pregunta primer si soc a l'escriptori"
   }
 }

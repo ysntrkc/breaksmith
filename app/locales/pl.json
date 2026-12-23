@@ -450,5 +450,13 @@
     "aas": {
       "title": "Powtarzanie"
     }
+  },
+  "presence": {
+    "question": "Czy jesteś przy biurku?",
+    "howToAnswer": "Porusz myszą lub naciśnij klawisz, aby licznik działał dalej. Brak odpowiedzi liczy się jako przerwa.",
+    "counted": "Zaliczono jako przerwę:",
+    "restarted": "Licznik przerw zaczął od nowa.",
+    "wasAtDesk": "Byłem(-am) przy biurku",
+    "askFirst": "Najpierw pytaj, czy jestem przy biurku"
   }
 }

@@ -518,5 +518,13 @@
       "title": "Túlterhelt?",
       "text": "Próbáld ki az 5-4-3-2-1 technikát: Nevezz meg 5 dolgot, amit láthatsz, 4 dolgot, amit megtapinthatsz, 3 dolgot, amit hallhatsz, 2 dolgot, amit megszagolhatsz, és 1 dolgot, amit megízlelhetsz."
     }
+  },
+  "presence": {
+    "question": "Az asztalnál ülsz?",
+    "howToAnswer": "Mozgasd az egeret vagy nyomj meg egy billentyűt, hogy az időzítő tovább fusson. Ha nem válaszolsz, szünetnek számít.",
+    "counted": "Szünetnek számított:",
+    "restarted": "A szünetek időzítője újraindult.",
+    "wasAtDesk": "Az asztalnál voltam",
+    "askFirst": "Előbb kérdezze meg, hogy az asztalnál vagyok-e"
   }
 }

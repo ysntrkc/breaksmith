@@ -94,6 +94,7 @@ function exposeStretchly () {
     setWindowSize: (width, height) => ipcRenderer.send('set-window-size', width, height),
     restoreDefaults: () => ipcRenderer.send('restore-defaults'),
     closeWindow: () => ipcRenderer.send('close-current-window'),
+    wasAtDesk: () => ipcRenderer.send('was-at-desk'),
     openPreferences: () => ipcRenderer.send('open-preferences'),
     playSound: (name) => ipcRenderer.send('play-sound', name),
     showDebug: () => ipcRenderer.invoke('show-debug'),

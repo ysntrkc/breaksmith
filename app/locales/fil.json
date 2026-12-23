@@ -462,5 +462,13 @@
     "skip": "Ipagpaliban ang pahingang ito",
     "postpone": "Itigil ang pahingang ito",
     "title": "Oras na para magpahinga!"
+  },
+  "presence": {
+    "question": "Nasa mesa ka ba?",
+    "howToAnswer": "Igalaw ang mouse o pumindot ng key para magpatuloy ang timer. Kapag walang sagot, bibilangin itong pahinga.",
+    "counted": "Binilang na pahinga:",
+    "restarted": "Nagsimula ulit ang timer ng pahinga.",
+    "wasAtDesk": "Nasa mesa ako",
+    "askFirst": "Itanong muna kung nasa mesa ako"
   }
 }

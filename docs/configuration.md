@@ -38,6 +38,7 @@ Here are the preferences editable in Preferences. If values in Preferences do no
 - `fullscreen` - show breaks in fullscreen mode
 - `ideas` - show break ideas
 - `naturalBreaks` - monitor idle time
+- `naturalBreaksAsk` - ask whether you are at your desk before idle time counts as a break
 - `allScreens` and `screen` - which monitors show breaks, see [below](#monitor-to-show-breaks-on)
 - `language` - language
 - `useMonochromeTrayIcon` - use monochrome icon
@@ -128,6 +129,12 @@ To use a different theme for Mini breaks, set `miniBreakColor` in the preference
 
 ## Natural breaks inactivity time *(Advanced Preferences)*
 In the preferences file, set `naturalBreaksInactivityResetTime` to your preferred value (in milliseconds greater than than 20000ms). This is an idle time length, after which *Breaksmith* breaks will be paused until the user resumes activity.
+
+Before that, *Breaksmith* asks whether you are at your desk. Any mouse or keyboard input keeps the timer running as if it never stopped. No answer within `naturalBreaksAnswerTime` milliseconds (default `20000`) counts as a break, and the timer starts over when you return. If you were at your desk after all, `I was at my desk` brings the earlier timer back. Set `naturalBreaksAsk` to `false` to pause breaks without asking.
+
+On Windows, idle time does not add up while an app keeps the screen on, as browsers do during a video or a call. The inactivity time starts when the video ends. A video that keeps playing while you are away therefore keeps the timer running too.
+
+There is no prompt on the lock screen, during a break, or while breaks are paused. Locking the computer pauses breaks right away, unless `pauseForSuspendOrLock` is `false`.
 
 You can also set `naturalBreaksCheckInterval` in milliseconds: how often idle time is checked. A higher number means lower CPU and energy usage, but slightly less responsive detection. Default value is `2000` which is 2 seconds.
 

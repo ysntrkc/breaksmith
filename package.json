@@ -108,7 +108,8 @@
         "!app/css/fonts/NotoSansCJK*",
         "!app/images/app-icons/trayMac*",
         "!app/images/app-icons/*{Number,Progress}*.png",
-        "!node_modules/node-desktop-idle-v2/prebuilds/{linux,darwin}*/**"
+        "!node_modules/node-desktop-idle-v2/prebuilds/{linux,darwin}*/**",
+        "!node_modules/koffi/{lib,vendor,doc}/**"
       ],
       "electronLanguages": [
         "en-US",
@@ -178,6 +179,7 @@
     "humanize-duration": "^3.36.1",
     "i18next": "^27.2.16",
     "i18next-fs-backend": "^2.7.4",
+    "koffi": "^3.5.1",
     "luxon": "^3.7.2",
     "meeussunmoon": "^3.1.0",
     "node-desktop-idle-v2": "^1.1.26",
@@ -187,6 +189,7 @@
   },
   "allowScripts": {
     "electron-winstaller@5.4.0": true,
+    "koffi": false,
     "node-desktop-idle-v2@1.1.26": true,
     "windows-focus-assist@1.4.0": true,
     "usocket": true,

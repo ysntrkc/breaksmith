@@ -499,5 +499,13 @@
   },
   "process": {
     "newVersionAvailable": "Có phiên bản mới!"
+  },
+  "presence": {
+    "question": "Bạn có đang ở bàn không?",
+    "howToAnswer": "Di chuyển chuột hoặc nhấn một phím để bộ đếm tiếp tục chạy. Không trả lời sẽ được tính là giải lao.",
+    "counted": "Đã tính là giải lao:",
+    "restarted": "Bộ đếm giải lao đã bắt đầu lại từ đầu.",
+    "wasAtDesk": "Tôi vẫn ở bàn",
+    "askFirst": "Hỏi trước xem tôi có ở bàn không"
   }
 }

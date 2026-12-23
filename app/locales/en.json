@@ -529,5 +529,13 @@
       "title": "Dry eyes",
       "text": "To keep your eyes from drying out, close them for 3 seconds, squint slightly for 3 seconds, then blink slowly 3 times. Repeat 3 to 5 times."
     }
+  },
+  "presence": {
+    "question": "Are you at your desk?",
+    "howToAnswer": "Move the mouse or press a key to keep the timer running. No answer counts as a break.",
+    "counted": "Counted as a break:",
+    "restarted": "The break timer started over.",
+    "wasAtDesk": "I was at my desk",
+    "askFirst": "Ask if I am at my desk first"
   }
 }

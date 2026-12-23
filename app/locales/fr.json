@@ -528,5 +528,13 @@
       "title": "Débordé ?",
       "text": "Essayez la technique d'ancrage 5-4-3-2-1 : identifiez 5 choses que vous pouvez voir, 4 choses que vous pouvez toucher, 3 choses que vous pouvez entendre, 2 choses que vous pouvez sentir et 1 chose que vous pouvez goûter."
     }
+  },
+  "presence": {
+    "question": "Êtes-vous à votre bureau ?",
+    "howToAnswer": "Bougez la souris ou appuyez sur une touche pour que le minuteur continue. Sans réponse, cela compte comme une pause.",
+    "counted": "Compté comme une pause :",
+    "restarted": "Le minuteur des pauses est reparti de zéro.",
+    "wasAtDesk": "J'étais à mon bureau",
+    "askFirst": "Demander d'abord si je suis à mon bureau"
   }
 }
