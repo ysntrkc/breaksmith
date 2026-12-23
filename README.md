@@ -2,20 +2,21 @@
 
 <img src="graphics/app-icon.svg" align="right" width="128" alt="Breaksmith logo">
 
-Breaksmith is a break reminder for your computer, based on [Stretchly](https://github.com/hovancik/stretchly) by Jan Hovancik. It adds finer control over break lengths and over which monitor shows the breaks.
+Breaksmith is a break reminder for your computer, based on [Stretchly](https://github.com/hovancik/stretchly) by Jan Hovancik. It adds finer control over when breaks come, how long they last and which monitor shows them.
 
 - **Break interval:** 5-180 minutes, in steps of 5 minutes
 - **Short breaks:** 5-600 seconds, in steps of 5 seconds
-- **Long breaks:** 10 seconds to 1 hour, in steps of 10 seconds, or turned off
+- **Long breaks:** 10 seconds to 1 hour, in steps of 10 seconds, as every 2nd to 31st break, or turned off
 - **Monitors:** all, primary only, secondary only, or the one with the cursor. If the chosen monitor is unplugged, breaks move to the primary one until it is back.
+- **Languages:** 51, including the texts added by Breaksmith
 
 Breaksmith can be installed next to Stretchly. It has its own settings folder, and the Welcome window can import your Stretchly settings. Quit one of the two apps, or both will remind you.
 
 ## Install on Windows
 
-Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/breaksmith/releases). The installer is not signed, so Windows SmartScreen may ask you to confirm it.
+Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/breaksmith/releases). It is about 105 MB, most of which is Electron. The installer is not signed, so Windows SmartScreen may ask you to confirm it.
 
-Test builds of `main` and of pull requests are attached to each [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run.
+Until the first release is out, or to try the latest changes, open a [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run and download `breaksmith-setup`, or `breaksmith-portable` to run it without installing. This needs a GitHub account.
 
 ## Settings
 
@@ -37,7 +38,13 @@ npm run dist   # build installers into dist/
 
 Pushing a `v*` tag builds the Windows installer and attaches it to a draft release.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
+
 To take in newer Stretchly versions, merge its `trunk` branch. Internal names such as `window.stretchly` and the `Stretchly:` log prefix are kept in the code to make those merges easier.
+
+## Contact
+
+Breaksmith is made by [ysntrkc](https://github.com/ysntrkc). Write to [yasintarakci42@gmail.com](mailto:yasintarakci42@gmail.com), or open an [issue](https://github.com/ysntrkc/breaksmith/issues) for bugs and ideas.
 
 ## License
 
