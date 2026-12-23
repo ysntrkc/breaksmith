@@ -101,9 +101,15 @@ class NaturalBreaksManager extends EventEmitter {
       return
     }
 
-    if (!this.isCounting() || this._isDisplayInUse()) {
+    if (this._isDisplayInUse()) {
       this._stopAsking()
       this._setPresent(now)
+      return
+    }
+
+    // A running break hides the question, but says nothing about the user being here.
+    if (!this.isCounting()) {
+      this._stopAsking()
       return
     }
 
