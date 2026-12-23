@@ -326,5 +326,13 @@
     "abh": {
       "title": "Lēna Elpošana"
     }
+  },
+  "presence": {
+    "question": "Vai esat pie galda?",
+    "howToAnswer": "Pakustiniet peli vai nospiediet taustiņu, lai taimeris turpinātu. Ja atbildes nav, to uzskata par pārtraukumu.",
+    "counted": "Ieskaitīts kā pārtraukums:",
+    "restarted": "Pārtraukumu taimeris sākās no jauna.",
+    "wasAtDesk": "Es biju pie galda",
+    "askFirst": "Vispirms jautāt, vai esmu pie galda"
   }
 }

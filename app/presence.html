@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <title>Breaksmith</title>
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/color-scheme.css">
+    <link rel="stylesheet" type="text/css" href="css/commons.css">
+    <link rel="stylesheet" type="text/css" href="css/presence.css">
+  </head>
+  <body>
+    <main class="asking hidden">
+      <h1 data-i18next="presence.question"></h1>
+      <p data-i18next="presence.howToAnswer"></p>
+    </main>
+    <main class="returned hidden">
+      <h1><span data-i18next="presence.counted"></span> <span class="away-time"></span></h1>
+      <p data-i18next="presence.restarted"></p>
+      <button data-i18next="presence.wasAtDesk"></button>
+    </main>
+    <div class="time-left"><div></div></div>
+  </body>
+  <script type="module" src="./presence-renderer.js"></script>
+</html>

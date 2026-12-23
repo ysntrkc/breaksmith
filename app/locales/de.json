@@ -514,5 +514,13 @@
       "title": "Überfordert?",
       "text": "Probiere die 5-4-3-2-1-Erdungs-Technik: Benenne 5 Sachen die Du sehen kannst, 4 Sachen , die du berühren kannst, 3 Sachen , die Du hören kannst, 2 Sachen , die du riechen kannst und 1 Sache, die du schmecken kannst."
     }
+  },
+  "presence": {
+    "question": "Bist du am Schreibtisch?",
+    "howToAnswer": "Bewege die Maus oder drücke eine Taste, damit der Timer weiterläuft. Keine Antwort zählt als Pause.",
+    "counted": "Als Pause gezählt:",
+    "restarted": "Der Pausen-Timer hat neu begonnen.",
+    "wasAtDesk": "Ich war am Schreibtisch",
+    "askFirst": "Erst fragen, ob ich am Schreibtisch bin"
   }
 }

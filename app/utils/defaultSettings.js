@@ -40,6 +40,8 @@ export default {
   naturalBreaks: true,
   naturalBreaksInactivityResetTime: 300000,
   naturalBreaksCheckInterval: 2000,
+  naturalBreaksAsk: true,
+  naturalBreaksAnswerTime: 20000,
   allScreens: true,
   useIdeasFromSettings: false,
   language: 'en',

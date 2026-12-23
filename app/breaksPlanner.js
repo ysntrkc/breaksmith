@@ -14,7 +14,8 @@ class BreaksPlanner extends EventEmitter {
     this.scheduler = null
     this.isPaused = false
     this.pollersSuspended = false
-    this.naturalBreaksManager = new NaturalBreaksManager(settings)
+    this.interruptedCounter = null
+    this.naturalBreaksManager = new NaturalBreaksManager(settings, () => this.isCounting)
     this.dndManager = new DndManager(settings)
     this.appExclusionsManager = new AppExclusionsManager(settings)
 
@@ -30,18 +31,39 @@ class BreaksPlanner extends EventEmitter {
       this.scheduler.plan()
     })
 
-    this.naturalBreaksManager.on('clearBreakScheduler', () => {
+    this.naturalBreaksManager.on('clearBreakScheduler', (justLeft) => {
       if (!this.isPaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak' && this.scheduler.reference !== null) {
+        if (justLeft) {
+          this.interruptedCounter = {
+            scheduler: this.scheduler.copy(),
+            breakNumber: this.breakNumber,
+            postponesNumber: this.postponesNumber
+          }
+        }
         this.clear()
         log.info('Stretchly: pausing breaks because of idle time')
+        this.emit('updateToolTip')
       }
     })
 
-    this.naturalBreaksManager.on('naturalBreakFinished', () => {
+    this.naturalBreaksManager.on('askingStarted', () => {
+      this.scheduler.hold()
+      this.emit('askingStarted')
+    })
+
+    this.naturalBreaksManager.on('askingFinished', () => {
+      this.correctScheduler()
+      this.emit('askingFinished')
+    })
+
+    this.naturalBreaksManager.on('naturalBreakFinished', (awayTime) => {
       if (!this.isPaused && this.scheduler.reference !== 'finishMiniBreak' && this.scheduler.reference !== 'finishLongBreak' && !this.dndManager.isOnDnd) {
+        const interruptedCounter = this.interruptedCounter
         this.reset()
+        this.interruptedCounter = interruptedCounter
         log.info('Stretchly: resuming breaks after idle time')
         this.emit('updateToolTip')
+        this.emit('returned', awayTime)
       }
     })
 
@@ -207,6 +229,19 @@ class BreaksPlanner extends EventEmitter {
     this.emit('updateToolTip')
   }
 
+  restoreInterruptedCounter () {
+    if (!this.interruptedCounter || !this.isCounting) return
+    const { scheduler, breakNumber, postponesNumber } = this.interruptedCounter
+    this.interruptedCounter = null
+    this.scheduler.cancel()
+    this.breakNumber = breakNumber
+    this.postponesNumber = postponesNumber
+    this.scheduler = scheduler
+    this.scheduler.correct()
+    log.info('Stretchly: restoring breaks from before idle time')
+    this.emit('updateToolTip')
+  }
+
   clear () {
     this.scheduler.cancel()
     this.breakNumber = 0
@@ -227,6 +262,7 @@ class BreaksPlanner extends EventEmitter {
   }
 
   resume () {
+    this.interruptedCounter = null
     this.scheduler.cancel()
     this.isPaused = false
     this.appExclusionsManager.reset()
@@ -250,6 +286,10 @@ class BreaksPlanner extends EventEmitter {
 
   get isStopped () {
     return this.isPaused || !this.scheduler?.reference
+  }
+
+  get isCounting () {
+    return !this.isPaused && Boolean(this.scheduler?.reference?.startsWith('start'))
   }
 
   get isPausedOrBlocked () {

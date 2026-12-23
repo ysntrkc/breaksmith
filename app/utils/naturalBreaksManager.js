@@ -2,16 +2,19 @@ import EventEmitter from 'events'
 import log from 'electron-log/main.js'
 import { desktopIdle } from 'node-desktop-idle-v2'
 import { powerMonitor } from 'electron'
+import isDisplayInUse from './displayInUse.js'
+
+const ASKING_CHECK_INTERVAL = 500
 
 class NaturalBreaksManager extends EventEmitter {
-  constructor (settings) {
+  constructor (settings, isCounting = () => true) {
     super()
     this.settings = settings
+    this.isCounting = isCounting
     this.usingNaturalBreaks = settings.get('naturalBreaks')
     this.naturalBreaksCheckInterval = settings.get('naturalBreaksCheckInterval')
     this.timer = null
-    this.isOnNaturalBreak = false
-    this.isSchedulerCleared = false
+    this.state = 'present'
     // Once powerMonitor reports a non-zero idle time we know it works on this
     // platform. From then on a 0 means "user is active", not "unsupported".
     this.powerMonitorWorks = false
@@ -23,20 +26,30 @@ class NaturalBreaksManager extends EventEmitter {
   start () {
     if (this.timer) return
     this.usingNaturalBreaks = true
+    this.lastPresentAt = Date.now()
+    this.lastIdleTime = 0
     desktopIdle.startMonitoring()
-    this._checkIdleTime()
+    this._checkEvery(this.naturalBreaksCheckInterval)
     log.info('Stretchly: starting Idle time monitoring')
   }
 
   stop () {
     if (!this.timer) return
+    this._stopAsking()
     this.usingNaturalBreaks = false
-    this.isOnNaturalBreak = false
-    this.isSchedulerCleared = false
+    this.state = 'present'
     clearInterval(this.timer)
     this.timer = null
     desktopIdle.stopMonitoring()
     log.info('Stretchly: stopping Idle time monitoring')
+  }
+
+  get isOnNaturalBreak () {
+    return this.state !== 'present'
+  }
+
+  get isSchedulerCleared () {
+    return this.state === 'away'
   }
 
   get idleTime () {
@@ -58,26 +71,87 @@ class NaturalBreaksManager extends EventEmitter {
     return this.powerMonitorWorks ? 0 : getFallbackSeconds()
   }
 
-  _checkIdleTime () {
-    let lastIdleTime = 0
-    this.timer = setInterval(() => {
-      const idleTime = this.idleTime
-      if (!this.isOnNaturalBreak && idleTime > 20000) {
-        this.isOnNaturalBreak = true
-      }
-      if (this.isOnNaturalBreak && idleTime < 20000) {
-        this.isOnNaturalBreak = false
-        if (lastIdleTime > this.settings.get('naturalBreaksInactivityResetTime')) {
-          this.isSchedulerCleared = false
-          this.emit('naturalBreakFinished')
-        }
-      }
-      if (this.isOnNaturalBreak && idleTime > this.settings.get('naturalBreaksInactivityResetTime')) {
-        this.isSchedulerCleared = true
+  _isLocked () {
+    return powerMonitor.getSystemIdleState(1) === 'locked'
+  }
+
+  _isDisplayInUse () {
+    return isDisplayInUse()
+  }
+
+  _checkEvery (interval) {
+    clearInterval(this.timer)
+    this.timer = setInterval(() => this._check(), interval)
+  }
+
+  _check () {
+    const now = Date.now()
+    const idleTime = this.idleTime
+    const hadInput = idleTime < this.lastIdleTime
+    this.lastIdleTime = idleTime
+
+    if (this.state === 'away') {
+      if (hadInput) {
+        const awayTime = now - this.lastPresentAt
+        this._setPresent(now)
+        this.emit('naturalBreakFinished', awayTime)
+      } else {
         this.emit('clearBreakScheduler')
       }
-      lastIdleTime = idleTime
-    }, this.naturalBreaksCheckInterval)
+      return
+    }
+
+    if (!this.isCounting() || this._isDisplayInUse()) {
+      this._stopAsking()
+      this._setPresent(now)
+      return
+    }
+
+    if (this.state === 'asking') {
+      if (hadInput) {
+        log.info('Stretchly: user is still here')
+        this._stopAsking()
+        this._setPresent(now)
+      } else if (this._isLocked() || now - this.askedAt >= this.settings.get('naturalBreaksAnswerTime')) {
+        this._leave()
+      }
+      return
+    }
+
+    this.lastPresentAt = Math.max(this.lastPresentAt, now - idleTime)
+    if (now - this.lastPresentAt > this.settings.get('naturalBreaksInactivityResetTime')) {
+      if (this.settings.get('naturalBreaksAsk') && !this._isLocked()) {
+        this._ask(now)
+      } else {
+        this._leave()
+      }
+    }
+  }
+
+  _setPresent (now) {
+    this.state = 'present'
+    this.lastPresentAt = now
+  }
+
+  _ask (now) {
+    this.state = 'asking'
+    this.askedAt = now
+    this._checkEvery(ASKING_CHECK_INTERVAL)
+    log.info('Stretchly: asking if the user is still here')
+    this.emit('askingStarted')
+  }
+
+  _stopAsking () {
+    if (this.state !== 'asking') return
+    this.state = 'present'
+    this._checkEvery(this.naturalBreaksCheckInterval)
+    this.emit('askingFinished')
+  }
+
+  _leave () {
+    this._stopAsking()
+    this.state = 'away'
+    this.emit('clearBreakScheduler', true)
   }
 }
 

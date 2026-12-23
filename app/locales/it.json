@@ -514,5 +514,13 @@
       "title": "Visualizzazione immaginativa",
       "text": "Chiudi gli occhi e immagina di trovarti in un luogo tranquillo e rilassante, come una spiaggia o una foresta, concentrandoti sulle immagini, i suoni e le sensazioni di quell'ambiente."
     }
+  },
+  "presence": {
+    "question": "Sei alla scrivania?",
+    "howToAnswer": "Muovi il mouse o premi un tasto per far continuare il timer. Se non rispondi, conta come pausa.",
+    "counted": "Contato come pausa:",
+    "restarted": "Il timer delle pause è ripartito da capo.",
+    "wasAtDesk": "Ero alla scrivania",
+    "askFirst": "Chiedi prima se sono alla scrivania"
   }
 }

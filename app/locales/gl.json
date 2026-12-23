@@ -518,5 +518,13 @@
       "title": "Abafado?",
       "text": "Proba a Técnica de conexión a terra 5-4-3-2-1: identifica 5 cousas que poidas ver, 4 cousas que poidas tocar, 3 cousas que poidas oír, 2 cousas que poidas cheirar e 1 cousa que poidas saborear."
     }
+  },
+  "presence": {
+    "question": "Estás no teu escritorio?",
+    "howToAnswer": "Move o rato ou preme unha tecla para que o temporizador continúe. Se non respondes, conta como descanso.",
+    "counted": "Contado como descanso:",
+    "restarted": "O temporizador de descansos comezou de novo.",
+    "wasAtDesk": "Estaba no meu escritorio",
+    "askFirst": "Preguntar primeiro se estou no meu escritorio"
   }
 }

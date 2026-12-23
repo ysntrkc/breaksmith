@@ -528,5 +528,13 @@
       "title": "Torra ögon",
       "text": "För att förhindra att dina ögon torkar ut, slut dem i 3 sekunder, kisa lätt i 3 sekunder och blinka sedan långsamt 3 gånger. Upprepa 3 till 5 gånger."
     }
+  },
+  "presence": {
+    "question": "Är du vid skrivbordet?",
+    "howToAnswer": "Rör musen eller tryck på en tangent så fortsätter nedräkningen. Inget svar räknas som en paus.",
+    "counted": "Räknades som paus:",
+    "restarted": "Nedräkningen till nästa paus började om.",
+    "wasAtDesk": "Jag var vid skrivbordet",
+    "askFirst": "Fråga först om jag är vid skrivbordet"
   }
 }

@@ -534,5 +534,13 @@
       "title": "Vizualizácia",
       "text": "Zatvorte oči a predstavte si, že ste na pokojnom a upokojujúcom mieste, napríklad na pláži alebo v lese. Sústreďte sa na to, čo tam vidíte, počujete a cítite."
     }
+  },
+  "presence": {
+    "question": "Ste pri stole?",
+    "howToAnswer": "Pohnite myšou alebo stlačte kláves, aby odpočet pokračoval. Bez odpovede sa to počíta ako prestávka.",
+    "counted": "Započítané ako prestávka:",
+    "restarted": "Odpočet do prestávky sa začal odznova.",
+    "wasAtDesk": "Bol(a) som pri stole",
+    "askFirst": "Najprv sa spýtať, či som pri stole"
   }
 }

@@ -518,5 +518,13 @@
       "title": "Merasa kewalahan?",
       "text": "Coba Teknik Grounding 5-4-3-2-1: Identifikasi 5 hal yang dapat Anda lihat, 4 hal yang dapat Anda sentuh, 3 hal yang dapat Anda dengar, 2 hal yang dapat Anda cium, dan 1 hal yang dapat Anda rasakan."
     }
+  },
+  "presence": {
+    "question": "Apakah Anda di meja?",
+    "howToAnswer": "Gerakkan mouse atau tekan tombol agar pengatur waktu tetap berjalan. Tanpa jawaban, ini dihitung sebagai istirahat.",
+    "counted": "Dihitung sebagai istirahat:",
+    "restarted": "Pengatur waktu istirahat dimulai dari awal.",
+    "wasAtDesk": "Saya tadi di meja",
+    "askFirst": "Tanyakan dulu apakah saya di meja"
   }
 }

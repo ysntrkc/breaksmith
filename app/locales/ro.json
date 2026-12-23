@@ -302,5 +302,13 @@
     "abb": {
       "text": "Expuneți ochii luminii naturale."
     }
+  },
+  "presence": {
+    "question": "Ești la birou?",
+    "howToAnswer": "Mișcă mouse-ul sau apasă o tastă pentru ca temporizatorul să continue. Lipsa unui răspuns se consideră pauză.",
+    "counted": "Considerat pauză:",
+    "restarted": "Temporizatorul pauzelor a luat-o de la capăt.",
+    "wasAtDesk": "Eram la birou",
+    "askFirst": "Întreabă mai întâi dacă sunt la birou"
   }
 }

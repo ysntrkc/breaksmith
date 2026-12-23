@@ -88,6 +88,7 @@ let miniBreakWins = null
 let longBreakWins = null
 let preferencesWin = null
 let welcomeWin = null
+let presenceWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
@@ -505,6 +506,9 @@ async function initialize (isAppStart = true) {
     breakPlanner.on('updateToolTip', function () {
       updateTray()
     })
+    breakPlanner.on('askingStarted', () => { askIfPresent() })
+    breakPlanner.on('askingFinished', () => { closePresenceWindow() })
+    breakPlanner.on('returned', (awayTime) => { showCountedBreak(awayTime) })
   } else {
     breakPlanner.clear()
     breakPlanner.appExclusionsManager.reinitialize(settings)
@@ -1489,6 +1493,66 @@ function createPreferencesWindow (section = '') {
   })
 }
 
+function askIfPresent () {
+  if (!settings.get('silentNotifications')) {
+    processWin.webContents.send('play-sound', 'wind-chime', settings.get('volume') / 2)
+  }
+  createPresenceWindow({ state: 'asking', duration: settings.get('naturalBreaksAnswerTime') })
+}
+
+function showCountedBreak (awayTime) {
+  if (!settings.get('naturalBreaksAsk')) return
+  const duration = 15000
+  createPresenceWindow({ state: 'returned', duration, awayTime })
+  const win = presenceWin
+  setTimeout(() => {
+    if (win === presenceWin) closePresenceWindow()
+  }, duration)
+}
+
+function createPresenceWindow (query) {
+  closePresenceWindow()
+  const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
+  const width = 400
+  const height = 210
+  const margin = 16
+  presenceWin = new BrowserWindow({
+    x: workArea.x + workArea.width - width - margin,
+    y: workArea.y + workArea.height - height - margin,
+    width,
+    height,
+    show: false,
+    frame: false,
+    resizable: false,
+    focusable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    backgroundThrottling: false,
+    title: 'Breaksmith',
+    icon: windowIconPath(),
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1C2126' : '#FFFFFF',
+    webPreferences: {
+      preload: join(__dirname, './presence-preload.mjs'),
+      sandbox: false
+    }
+  })
+  presenceWin.setAlwaysOnTop(true, 'pop-up-menu')
+  presenceWin.setVisibleOnAllWorkspaces(true)
+  const win = presenceWin
+  win.once('ready-to-show', () => {
+    if (win === presenceWin) win.showInactive()
+  })
+  win.loadFile(join(__dirname, 'presence.html'), {
+    query: Object.fromEntries(Object.entries(query).map(([key, value]) => [key, String(value)]))
+  })
+}
+
+function closePresenceWindow () {
+  const win = presenceWin
+  presenceWin = null
+  if (win && !win.isDestroyed()) win.destroy()
+}
+
 function updateTray () {
   if (process.platform === 'darwin') {
     if (app.dock.isVisible) {
@@ -1684,6 +1748,11 @@ function showNotification (text) {
     settings.get('silentNotifications')
   )
 }
+
+ipcMain.on('was-at-desk', () => {
+  closePresenceWindow()
+  breakPlanner.restoreInterruptedCounter()
+})
 
 ipcMain.on('postpone-mini-break', function (event, source = 'button') {
   log.info(`Stretchly: postponement requested during Mini break (source: ${source})`)

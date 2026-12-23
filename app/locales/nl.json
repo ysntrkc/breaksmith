@@ -511,5 +511,13 @@
       "title": "Overprikkeld?",
       "text": "Probeer de 5-4-3-2-1-oefening: kijk rond en benoem 5 dingen die je ziet, 4 die je kunt aanraken, 3 die je hoort, 2 die je ruikt en 1 die je proeft."
     }
+  },
+  "presence": {
+    "question": "Zit je achter je bureau?",
+    "howToAnswer": "Beweeg de muis of druk op een toets om de timer te laten doorlopen. Geen antwoord telt als pauze.",
+    "counted": "Geteld als pauze:",
+    "restarted": "De pauzetimer is opnieuw begonnen.",
+    "wasAtDesk": "Ik zat achter mijn bureau",
+    "askFirst": "Eerst vragen of ik achter mijn bureau zit"
   }
 }
