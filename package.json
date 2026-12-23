@@ -101,6 +101,18 @@
       "asarUnpack": [
         "node_modules/windows-notification-state/**",
         "node_modules/macos-notification-state/**"
+      ],
+      "files": [
+        "app/**/*",
+        "build/icon.ico",
+        "!app/css/fonts/NotoSansCJK*",
+        "!app/images/app-icons/trayMac*",
+        "!app/images/app-icons/*{Number,Progress}*.png",
+        "!node_modules/node-desktop-idle-v2/prebuilds/{linux,darwin}*/**"
+      ],
+      "electronLanguages": [
+        "en-US",
+        "tr"
       ]
     },
     "portable": {
@@ -108,7 +120,8 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "differentialPackage": false
     },
     "nsisWeb": {
       "oneClick": false,
@@ -127,7 +140,8 @@
         "from": "THIRD-PARTY-NOTICES.md",
         "to": "licenses/THIRD-PARTY-NOTICES.md"
       }
-    ]
+    ],
+    "compression": "maximum"
   },
   "standard": {
     "globals": [

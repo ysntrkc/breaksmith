@@ -17,6 +17,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 ### Changed
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
 - update checks look at Breaksmith releases
+- smaller Windows version: development files, macOS and Linux icons, Chinese, Japanese and Korean fonts (Windows has its own) and unused Chromium languages are left out
 - license is AGPL-3.0; the Stretchly parts keep their BSD 2-Clause notice
 
 ### Removed
