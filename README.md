@@ -25,9 +25,17 @@ Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/bre
 
 Until the first release is out, or to try the latest changes, open a [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run and download `breaksmith-setup`, or `breaksmith-portable` to run it without installing. This needs a GitHub account.
 
+## Install on a Mac
+
+1. Download `Breaksmith-*-mac-arm64.dmg` for Apple Silicon (M1 and later) or `Breaksmith-*-mac-x64.dmg` for Intel from [Releases](https://github.com/ysntrkc/breaksmith/releases). Until the first release is out, open a [Mac build](https://github.com/ysntrkc/breaksmith/actions/workflows/mac-build.yml) run and download `breaksmith-mac-apple-silicon` or `breaksmith-mac-intel`.
+2. Open the file and drag Breaksmith to Applications.
+3. Open Breaksmith. The app is not notarized by Apple, so macOS blocks it the first time. Close the message, go to System Settings → Privacy & Security, scroll down and click **Open Anyway** next to Breaksmith.
+
+Breaksmith lives in the menu bar and has no Dock icon. Breaks do not detect a playing video on a Mac yet, so the "Are you at your desk?" question can appear while you watch one.
+
 ## Settings
 
-Right-click the tray icon to open Preferences. More options are described in [docs/configuration.md](docs/configuration.md). Run `breaksmith help` in a terminal for the command line options.
+Click the tray icon (right-click on Windows) to open Preferences. More options are described in [docs/configuration.md](docs/configuration.md). Run `breaksmith help` in a terminal for the command line options.
 
 A changed duration applies from the next scheduled break.
 
@@ -43,7 +51,7 @@ npm run lint   # check the code style
 npm run dist   # build installers into dist/
 ```
 
-Pushing a `v*` tag builds the Windows installer and attaches it to a draft release.
+Pushing a `v*` tag builds the Windows and Mac installers and attaches them to a draft release.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
