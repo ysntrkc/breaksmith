@@ -12,6 +12,7 @@ Breaksmith is based on [Stretchly](https://github.com/hovancik/stretchly) 1.23.0
 - `silence` by [parcodeisuoni](http://freesound.org/people/parcodeisuoni/), [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/)
 - `wind-chime` by [GnoteSoundz](http://freesound.org/people/GnoteSoundz/), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
 - `tic-toc` by [magundah14](http://freesound.org/people/magundah14/), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
+- `harp`, `koto`, `bell`, `cloud`, `temple`, `calm`, `sparkle`, `sonar`, `doorbell` and `flute` by Aarni Koskela, from [Notifications](https://github.com/akx/Notifications) (there `Enharpment`, `Koto`, `Information_Bell`, `Cloud`, `Jinja`, `Calm`, `Glisten`, `Sonar`, `Doorbell` and `Flit_Flute`), offered under [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) or CC0. Converted to mono WAV, trimmed, and adjusted in volume.
 
 ## Fonts
 
