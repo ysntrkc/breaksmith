@@ -84,7 +84,13 @@ pub fn use_kiosk(_app: &AppHandle, _on: bool) {}
 /// Gives the focus back to the app that had it.
 pub fn give_back_focus(_app: &AppHandle) {
     #[cfg(target_os = "macos")]
-    let _ = _app.hide();
+    let _ = _app.run_on_main_thread(|| {
+        let Some(marker) = objc2::MainThreadMarker::new() else { return };
+        let app = objc2_app_kit::NSApplication::sharedApplication(marker);
+        // Hiding is what gives the focus back. Windows such as the update question return without it.
+        app.hide(None);
+        app.unhideWithoutActivation();
+    });
 }
 
 /// The app has no console of its own, so answers go to the one it was started from.
@@ -92,7 +98,11 @@ pub fn print(text: &str) {
     #[cfg(windows)]
     // SAFETY: fails without harm when there is no console.
     unsafe {
-        windows_sys::Win32::System::Console::AttachConsole(u32::MAX);
+        use windows_sys::Win32::System::Console::{AttachConsole, GetStdHandle, STD_OUTPUT_HANDLE};
+        // A file or a pipe that the answer should go to is already there.
+        if GetStdHandle(STD_OUTPUT_HANDLE).is_null() {
+            AttachConsole(u32::MAX);
+        }
     }
     println!("{text}");
 }
