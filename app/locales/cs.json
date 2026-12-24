@@ -211,9 +211,6 @@
     "elapsed": "{{count}} od začátku",
     "inAbout": "za přibližně {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Je dostupná nová verze!"
-  },
   "welcome": {
     "title": "Vítejte ve Breaksmith",
     "breakTimeReminderApp": "Pamatuje na přestávky za vás",
@@ -543,5 +540,13 @@
     "restarted": "Odpočet do přestávky začal znovu.",
     "wasAtDesk": "Seděl(a) jsem u stolu",
     "askFirst": "Nejdřív se zeptat, jestli jsem u stolu"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} je připraven",
+    "details": "Aktualizace trvá několik sekund a zachová vaše nastavení.",
+    "install": "Aktualizovat a restartovat",
+    "later": "Později",
+    "installing": "Probíhá aktualizace…",
+    "failed": "Aktualizaci se nepodařilo nainstalovat. Můžete si ji také stáhnout sami."
   }
 }

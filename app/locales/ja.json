@@ -201,9 +201,6 @@
     "title": "休憩の時間です！",
     "finish": "休憩を終了する"
   },
-  "process": {
-    "newVersionAvailable": "アプリに更新があります！"
-  },
   "welcome": {
     "title": "Breaksmithにようこそ",
     "breakTimeReminderApp": "休憩時間通知アプリ",
@@ -531,5 +528,13 @@
     "restarted": "休憩タイマーを最初からやり直しました。",
     "wasAtDesk": "席にいました",
     "askFirst": "先に席にいるかどうかを確認する"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} の準備ができました",
+    "details": "更新は数秒で終わり、設定はそのまま残ります。",
+    "install": "更新して再起動",
+    "later": "後で",
+    "installing": "更新中…",
+    "failed": "更新をインストールできませんでした。ご自分でダウンロードすることもできます。"
   }
 }

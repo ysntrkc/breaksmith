@@ -46,6 +46,17 @@ button {
   padding: 0 18px;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.actions button:first-child {
+  background: var(--accent-color);
+  color: #fff;
+}
+
 .time-left {
   background: var(--well-bg);
   height: 6px;

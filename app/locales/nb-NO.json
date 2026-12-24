@@ -195,9 +195,6 @@
     "importStretchly": "Importer innstillinger fra Stretchly",
     "importFailed": "Innstillingene fra Stretchly kunne ikke importeres."
   },
-  "process": {
-    "newVersionAvailable": "Ny versjon tilgjengelig!"
-  },
   "break": {
     "title": "På tide med en pause!",
     "finish": "Avslutt denne pausen",
@@ -535,5 +532,13 @@
     "restarted": "Nedtellingen til neste pause startet på nytt.",
     "wasAtDesk": "Jeg var ved skrivebordet",
     "askFirst": "Spør først om jeg er ved skrivebordet"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} er klar",
+    "details": "Oppdateringen tar noen sekunder og beholder innstillingene dine.",
+    "install": "Oppdater og start på nytt",
+    "later": "Senere",
+    "installing": "Oppdaterer…",
+    "failed": "Oppdateringen kunne ikke installeres. Du kan også laste den ned selv."
   }
 }

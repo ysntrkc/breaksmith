@@ -205,9 +205,6 @@
     "remaining": "Pozostało {{count}}",
     "inAbout": "za około {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Dostępna nowa wersja!"
-  },
   "welcome": {
     "title": "Witaj w Breaksmith",
     "breakTimeReminderApp": "Przerwo-przypominajka",
@@ -467,5 +464,13 @@
     "restarted": "Licznik przerw zaczął od nowa.",
     "wasAtDesk": "Byłem(-am) przy biurku",
     "askFirst": "Najpierw pytaj, czy jestem przy biurku"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} jest gotowy",
+    "details": "Aktualizacja trwa kilka sekund i zachowuje Twoje ustawienia.",
+    "install": "Zaktualizuj i uruchom ponownie",
+    "later": "Później",
+    "installing": "Aktualizowanie…",
+    "failed": "Nie udało się zainstalować aktualizacji. Możesz też pobrać ją samodzielnie."
   }
 }

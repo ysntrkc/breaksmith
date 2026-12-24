@@ -208,9 +208,6 @@
     "hours_one": "{{count}} hour",
     "hours_other": "{{count}} hours"
   },
-  "process": {
-    "newVersionAvailable": "New version is available!"
-  },
   "welcome": {
     "title": "Welcome to Breaksmith",
     "breakTimeReminderApp": "The break time reminder app",
@@ -546,5 +543,13 @@
     "restarted": "The break timer started over.",
     "wasAtDesk": "I was at my desk",
     "askFirst": "Ask if I am at my desk first"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} is ready",
+    "details": "The update takes a few seconds and keeps your settings.",
+    "install": "Update and restart",
+    "later": "Later",
+    "installing": "Updating…",
+    "failed": "The update could not be installed. You can also download it yourself."
   }
 }

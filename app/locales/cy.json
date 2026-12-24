@@ -14,5 +14,13 @@
     "heart": {
       "supportStretchly": "Cefnogi Breaksmith"
     }
+  },
+  "update": {
+    "available": "Mae Breaksmith {{version}} yn barod",
+    "details": "Mae'r diweddariad yn cymryd ychydig eiliadau ac yn cadw eich gosodiadau.",
+    "install": "Diweddaru ac ailgychwyn",
+    "later": "Yn hwyrach",
+    "installing": "Yn diweddaru…",
+    "failed": "Nid oedd modd gosod y diweddariad. Gallwch hefyd ei lawrlwytho eich hun."
   }
 }

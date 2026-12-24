@@ -39,16 +39,18 @@ describe('Translations files', () => {
 
   for (const [, language] of languages) {
     it(`${language} has the texts added by Breaksmith`, () => {
-      const { preferences, advancedPreferences, welcome, presence } = translation(language)
+      const { preferences, advancedPreferences, welcome, presence, update } = translation(language)
       const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
       const texts = [
         allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
         advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
         presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
-        presence.askFirst, ...sounds.map(sound => preferences.theme[sound])
+        presence.askFirst, update.details, update.install, update.later, update.installing, update.failed,
+        ...sounds.map(sound => preferences.theme[sound])
       ]
       texts.forEach(text => expect(text).toBeTruthy())
+      expect(update.available).toContain('{{version}}')
 
       const plurals = new Intl.PluralRules(language)
       for (let count = 2; count <= 31; count++) {
@@ -56,4 +58,12 @@ describe('Translations files', () => {
       }
     })
   }
+})
+
+describe('Version', () => {
+  it('is the same for the app and the packages', () => {
+    const { version } = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf8'))
+    const cargo = readFileSync(join(__dirname, '../src-tauri/Cargo.toml'), 'utf8')
+    expect(cargo).toContain(`version = "${version}"`)
+  })
 })

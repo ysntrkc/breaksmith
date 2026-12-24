@@ -132,7 +132,7 @@ In the preferences file, set `naturalBreaksInactivityResetTime` to your preferre
 
 Before that, *Breaksmith* asks whether you are at your desk. Any mouse or keyboard input keeps the timer running as if it never stopped. No answer within `naturalBreaksAnswerTime` milliseconds (default `20000`) counts as a break, and the timer starts over when you return. If you were at your desk after all, `I was at my desk` brings the earlier timer back. Set `naturalBreaksAsk` to `false` to pause breaks without asking.
 
-On Windows, idle time does not add up while an app keeps the screen on, as browsers do during a video or a call. The inactivity time starts when the video ends. A video that keeps playing while you are away therefore keeps the timer running too.
+On Windows and macOS, idle time does not add up while an app keeps the screen on, as browsers do during a video or a call. The inactivity time starts when the video ends. A video that keeps playing while you are away therefore keeps the timer running too.
 
 There is no prompt on the lock screen, during a break, or while breaks are paused. Locking the computer pauses breaks right away, unless `pauseForSuspendOrLock` is `false`.
 
@@ -144,8 +144,14 @@ In the preferences file, set `monitorDndCheckInterval` in milliseconds: how ofte
 ## Volume for break sounds *(Advanced Preferences)*
 In the preferences file, set `volume` to your preferred value. Default value is `1`, which is 100% volume. Set it, for example, to `0.61` for 61% volume. This applies to both start and end break sounds.
 
+## Available shortcuts
+A shortcut is zero or more modifiers and one key, joined with `+`, such as `CmdOrCtrl+Shift+P`.
+
+- Modifiers: `Ctrl`, `Cmd`, `CmdOrCtrl`, `Alt`, `Option`, `Shift`, `Super`
+- Keys: `A` to `Z`, `0` to `9`, `F1` to `F24`, punctuation such as `,` and `/`, `Space`, `Tab`, `Enter`, `Escape`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `num0` to `num9`, and media keys such as `MediaPlayPause`
+
 ## Postpone/finish break shortcut
-In the preferences file, set `endBreakShortcut` to your preferred value. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
+In the preferences file, set `endBreakShortcut` to your preferred value. We do not validate this input, so please check [Available shortcuts](#available-shortcuts). A shortcut that another application already uses does not work, and the log says so.
 
 If you'd like to disable the shortcut, set value to empty string `""`.
 
@@ -165,7 +171,7 @@ Once enabled, the break behaves normally until it reaches 100%, then the window 
 
 Toggling between Pause breaks and running breaks.
 
-In the preferences file, set `pauseBreaksToggleShortcut` to your preferred value. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
+In the preferences file, set `pauseBreaksToggleShortcut` to your preferred value. We do not validate this input, so please check [Available shortcuts](#available-shortcuts). A shortcut that another application already uses does not work, and the log says so.
 
 If you'd like to disable the shortcut, set value to empty string `""`. That's the default value as well.
 
@@ -182,25 +188,25 @@ In the preferences file, set `pauseBreaksDurations` to define the timed options 
 
 The defaults are 30 minutes, 1 hour, 2 hours and 5 hours, with shortcuts disabled. Use positive multiples of `60000` up to `2147460000`. Invalid entries are skipped; a value that isn't a list falls back to the defaults. Set `[]` to remove timed options and their shortcuts. Until morning and Indefinitely remain available.
 
-Omit `shortcut` or set it to `""` to disable it. See [Electron's accelerator documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for supported shortcuts. Shortcuts already used by other applications may be unavailable. Existing fixed-duration shortcut preferences are migrated automatically into this list.
+Omit `shortcut` or set it to `""` to disable it. See [Available shortcuts](#available-shortcuts). Shortcuts already used by other applications may be unavailable. Existing fixed-duration shortcut preferences are migrated automatically into this list.
 
 The separate `pauseBreaksUntilMorningShortcut` preference sets the Until morning shortcut and defaults to `""` (disabled).
 
 ## Skip to the next break shortcut
 
-In the preferences file, set `skipToNextScheduledBreakShortcut`, `skipToNextMiniBreakShortcut`, `skipToNextLongBreakShortcut` to your preferred value. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
+In the preferences file, set `skipToNextScheduledBreakShortcut`, `skipToNextMiniBreakShortcut`, `skipToNextLongBreakShortcut` to your preferred value. We do not validate this input, so please check [Available shortcuts](#available-shortcuts). A shortcut that another application already uses does not work, and the log says so.
 
 If you'd like to disable the shortcut, set value to empty string `""`. That's the default value as well.
 
 ## Reset breaks shortcut
 
-In the preferences file, set `resetBreaksShortcut` to your preferred value. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
+In the preferences file, set `resetBreaksShortcut` to your preferred value. We do not validate this input, so please check [Available shortcuts](#available-shortcuts). A shortcut that another application already uses does not work, and the log says so.
 
 If you'd like to disable the shortcut, set value to empty string `""`. That's the default value as well.
 
 ## Start last break again shortcut
 
-In the preferences file, set `startLastBreakAgainShortcut` to your preferred value. Like the `breaksmith last` command, it starts the last Mini or Long break again, with the same idea, even if that break was skipped or postponed. It does nothing while a break is running or breaks are paused. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
+In the preferences file, set `startLastBreakAgainShortcut` to your preferred value. Like the `breaksmith last` command, it starts the last Mini or Long break again, with the same idea, even if that break was skipped or postponed. It does nothing while a break is running or breaks are paused. We do not validate this input, so please check [Available shortcuts](#available-shortcuts). A shortcut that another application already uses does not work, and the log says so.
 
 If you'd like to disable the shortcut, set value to empty string `""`. That's the default value as well.
 
@@ -229,7 +235,7 @@ To show local images behind Mini and Long breaks, set these preferences:
 
 Use an absolute folder path, such as `/Users/YourName/Pictures/Breaks` on macOS or `/home/yourname/Pictures/Breaks` on Linux. Escape Windows backslashes as `\\` in JSON. By default, `breakBackgroundImage` is `false` and `breakImageFolder` is empty.
 
-Breaksmith loads the list of PNG, JPG, JPEG and WebP files in that folder at startup, without searching subfolders. The list is refreshed on restart. Flatpak and Snap require a folder accessible from their sandbox.
+Breaksmith loads the list of PNG, JPG, JPEG and WebP files in that folder at startup, without searching subfolders. The list is refreshed on restart.
 
 Images rotate randomly, with one image shared by all screens during each break. A dark overlay keeps the text readable. Opaque images cover theme transparency and macOS background blur.
 
@@ -387,19 +393,15 @@ If you want to hide Strict Mode preferences section from the Preferences window,
 This might be useful for corporate installations.
 
 ## Use X11 backend on Wayland
-On Linux Wayland sessions, all break windows can open on one monitor . If you want Breaksmith to always use the X11 backend (XWayland) instead, set `forceX11OnWayland` to `true`. Breaksmith will then restart itself with `--ozone-platform=x11` on start, however it was launched (autostart, app menu or terminal), so you don't need to edit launcher files.
+On Linux Wayland sessions, all break windows can open on one monitor. If you want Breaksmith to always use X11 (XWayland) instead, set `forceX11OnWayland` to `true` and restart it. Starting it with the environment variable `GDK_BACKEND=x11` does the same once; Breaksmith never changes that variable if it is already set.
 
-This has no effect in the Flatpak build, which already uses X11. A `--ozone-platform` switch on the command line is never overridden: if you start Breaksmith with one, it won't restart, even with `forceX11OnWayland` set to `true`. If Breaksmith starts on Wayland while this is off, it writes a note to the log about features that may not work there.
+X11 does not fully fix global keyboard shortcuts. On GNOME, for example, they register but only work while an X11 window has focus.
 
-The X11 backend does not fully fix global keyboard shortcuts. On GNOME, for example, they register but only work while an X11 window has focus.
-
-## Set automatic start from congfig file
+## Set automatic start from config file
 If you want autostart to work based on the value from config file, set `openAtLogin`.
 
 This might be useful for corporate installations.
 
 ## Known issues
-- On some Wayland setups, global shortcuts can appear configured but fail to work. See [electron/electron#42573](https://github.com/electron/electron/issues/42573). Use the *Breaksmith* icon in the tray or menu bar and the break controls, or quit Breaksmith and restart with `breaksmith --ozone-platform=x11`.
-- Autostart is disabled in the Microsoft Store version of Breaksmith. To use autostart, follow the [Windows setup instructions](#windows) to install Breaksmith from GitHub Releases, or create a shortcut to Breaksmith from `shell:AppsFolder` (Win+R) and move it to the `shell:startup` folder (Win+R).
-- The Snap build may fail to start on native Wayland. Start it with the X11 backend (`breaksmith --ozone-platform=x11`) as a workaround. See [#1693](https://github.com/hovancik/stretchly/issues/1693).
-- Wayland multi-display window placement issue puts all break windows on one monitor; start with X11 backend (`breaksmith --ozone-platform=x11`) if needed, or set [`forceX11OnWayland`](#use-x11-backend-on-wayland) to make Breaksmith do it automatically. See [electron/electron#48749](https://github.com/electron/electron/issues/48749).
+- On Linux Wayland sessions, global shortcuts can appear configured but fail to work. Use the *Breaksmith* icon in the tray and the break controls.
+- On Linux Wayland sessions, all break windows can open on one monitor. See [`forceX11OnWayland`](#use-x11-backend-on-wayland).

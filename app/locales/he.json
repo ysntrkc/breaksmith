@@ -209,9 +209,6 @@
     "importStretchly": "ייבוא ההגדרות של Stretchly",
     "importFailed": "לא ניתן היה לייבא את ההגדרות של Stretchly."
   },
-  "process": {
-    "newVersionAvailable": "גרסה חדשה זמינה!"
-  },
   "utils": {
     "inAbout": "בערך {{count}}",
     "remaining": "נותרו {{count}}",
@@ -543,5 +540,13 @@
     "restarted": "טיימר ההפסקות התחיל מחדש.",
     "wasAtDesk": "הייתי ליד השולחן",
     "askFirst": "לשאול קודם אם אני ליד השולחן"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} מוכן",
+    "details": "העדכון נמשך כמה שניות וההגדרות שלך נשמרות.",
+    "install": "עדכון והפעלה מחדש",
+    "later": "אחר כך",
+    "installing": "מתבצע עדכון…",
+    "failed": "לא ניתן היה להתקין את העדכון. אפשר גם להוריד אותו באופן עצמאי."
   }
 }

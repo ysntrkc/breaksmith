@@ -6,12 +6,5 @@ export default defineConfig({
     pool: "forks",
     include: ['test\/*.?(c|m)[jt]s'],
     fsModuleCache: true,
-    coverage: {
-      enabled: true,
-      clean: true,
-      cleanOnRerun: true,
-      provider: "istanbul",
-      reporter: "lcov"
-    }
   },
 });

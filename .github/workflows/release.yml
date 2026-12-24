@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    uses: ./.github/workflows/windows-build.yml
+    with: { release: true }
+    secrets: inherit
+  mac:
+    uses: ./.github/workflows/mac-build.yml
+    with: { release: true }
+    secrets: inherit
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+    - name: Download the builds
+      uses: actions/download-artifact@v6
+      with:
+        path: out
+        merge-multiple: true
+    - name: Describe the update for installed apps
+      run: node build/latest.mjs out "$GITHUB_REF_NAME"
+    # A draft, so that nobody gets the update before someone looked at it.
+    - name: Create the release
+      run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes out/*
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

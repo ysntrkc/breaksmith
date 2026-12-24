@@ -1,23 +1,16 @@
 {
   "name": "Breaksmith",
-  "desktopName": "io.github.ysntrkc.breaksmith",
   "version": "2.0.0",
   "description": "The break time reminder app",
-  "main": "app/main.js",
   "type": "module",
   "scripts": {
-    "start": "electron .",
-    "dev": "cross-env NODE_ENV=development electron . --trace-warnings --trace-deprecation --enable-logging --remote-debugging-port=9222",
-    "postinstall": "electron-builder install-app-deps",
-    "pack": "electron-builder build --dir",
-    "dist": "electron-builder build",
+    "build:ui": "node ui/build.mjs && node build/licenses.mjs",
+    "start": "npm run build:ui && tauri dev --no-watch",
+    "build": "tauri build",
     "test": "vitest run",
-    "test-single": "vitest run $1",
-    "coverage": "vitest run --coverage",
+    "test:rust": "npm run build:ui && cargo test --manifest-path src-tauri/Cargo.toml",
     "tdd": "vitest --watch test",
-    "lint": "cross-env ./node_modules/.bin/standard",
-    "prepublishOnly": "pinst --disable",
-    "postpublish": "pinst --enable",
+    "lint": "standard",
     "prepare": "husky"
   },
   "repository": {
@@ -36,179 +29,38 @@
     "url": "https://github.com/ysntrkc/breaksmith/issues"
   },
   "homepage": "https://github.com/ysntrkc/breaksmith",
-  "build": {
-    "allowMissingDependencies": false,
-    "appId": "io.github.ysntrkc.breaksmith",
-    "productName": "Breaksmith",
-    "dmg": {
-      "iconSize": 128,
-      "contents": [
-        {
-          "x": 355,
-          "y": 125,
-          "type": "link",
-          "path": "/Applications"
-        },
-        {
-          "x": 155,
-          "y": 125,
-          "type": "file"
-        }
-      ]
-    },
-    "mac": {
-      "category": "public.app-category.healthcare-fitness",
-      "identity": "-",
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "x64",
-            "arm64"
-          ]
-        }
-      ],
-      "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
-      "files": [
-        "app/**/*",
-        "!app/css/fonts/NotoSansCJK*",
-        "!app/images/app-icons/*.ico",
-        "!node_modules/node-desktop-idle-v2/prebuilds/{linux,win32}*/**",
-        "!node_modules/koffi/**",
-        "!node_modules/@koromix/**"
-      ],
-      "electronLanguages": [
-        "en",
-        "tr"
-      ],
-      "extendInfo": {
-        "LSBackgroundOnly": 1,
-        "LSUIElement": 1
-      }
-    },
-    "linux": {
-      "category": "Utility",
-      "syncDesktopName": true,
-      "target": [
-        "AppImage",
-        "deb",
-        "rpm",
-        "freebsd",
-        "pacman",
-        "tar.xz",
-        "apk"
-      ],
-      "asarUnpack": "node_modules/macos-notification-state/**"
-    },
-    "rpm": {
-      "fpm": [
-        "--rpm-rpmbuild-define",
-        "_build_id_links none"
-      ]
-    },
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
-      "asarUnpack": [
-        "node_modules/windows-notification-state/**",
-        "node_modules/macos-notification-state/**"
-      ],
-      "files": [
-        "app/**/*",
-        "build/icon.ico",
-        "!app/css/fonts/NotoSansCJK*",
-        "!app/images/app-icons/trayMac*",
-        "!app/images/app-icons/*{Number,Progress}*.png",
-        "!node_modules/node-desktop-idle-v2/prebuilds/{linux,darwin}*/**",
-        "!node_modules/koffi/{lib,vendor,doc}/**"
-      ],
-      "electronLanguages": [
-        "en-US",
-        "tr"
-      ]
-    },
-    "portable": {
-      "artifactName": "${productName} Portable ${version}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "differentialPackage": false
-    },
-    "nsisWeb": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    },
-    "extraResources": [
-      {
-        "from": "LICENSE",
-        "to": "licenses/LICENSE"
-      },
-      {
-        "from": "LICENSE-STRETCHLY",
-        "to": "licenses/LICENSE-STRETCHLY"
-      },
-      {
-        "from": "THIRD-PARTY-NOTICES.md",
-        "to": "licenses/THIRD-PARTY-NOTICES.md"
-      }
-    ],
-    "compression": "maximum"
-  },
   "standard": {
+    "ignore": [
+      "src-tauri/target",
+      "src-tauri/generated"
+    ],
     "globals": [
       "it",
       "describe",
-      "before",
-      "after",
       "beforeEach",
       "afterEach",
-      "Audio",
-      "fetch",
-      "Notification",
       "alert",
       "__electronLog"
     ]
   },
   "devDependencies": {
-    "@vitest/coverage-istanbul": "^5.1.2",
-    "cross-env": "^10.1.0",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "humanize-duration": "^3.36.1",
     "husky": "^9.1.7",
+    "i18next": "^27.2.16",
     "jsdom": "^31.3.0",
-    "rimraf": "^6.1.6",
+    "luxon": "^3.7.2",
     "standard": "^17.1.2",
     "vitest": "^5.1.2"
   },
-  "dependencies": {
-    "@particle/dbus-next": "^0.11.4",
-    "auto-launch": "^6.0.0-rc1",
-    "dompurify": "^3.5.2",
-    "electron-log": "^5.4.4",
-    "electron-store": "^12.0.0",
-    "humanize-duration": "^3.36.1",
-    "i18next": "^27.2.16",
-    "i18next-fs-backend": "^2.7.4",
-    "koffi": "^3.5.1",
-    "luxon": "^3.7.2",
-    "meeussunmoon": "^3.1.0",
-    "node-desktop-idle-v2": "^1.1.26",
-    "ps-list": "^9.0.0",
-    "semver": "^7.8.6",
-    "windows-focus-assist": "^1.4.0"
-  },
-  "allowScripts": {
-    "electron-winstaller@5.4.0": true,
-    "koffi": false,
-    "node-desktop-idle-v2@1.1.26": true,
-    "windows-focus-assist@1.4.0": true,
-    "usocket": true,
-    "fsevents": true
-  },
   "contributors": [
     "Jan Hovancik <jan@hovancik.net> (author of Stretchly)"
-  ]
+  ],
+  "private": true,
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
+  }
 }

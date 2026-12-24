@@ -207,9 +207,6 @@
     "importStretchly": "Importar la configuració de Stretchly",
     "importFailed": "No s'ha pogut importar la configuració de Stretchly."
   },
-  "process": {
-    "newVersionAvailable": "Nova versió disponible!"
-  },
   "longBreakIdeas": {
     "abi": {
       "title": "Visualització imaginativa",
@@ -535,5 +532,13 @@
     "restarted": "El temporitzador de pauses ha tornat a començar.",
     "wasAtDesk": "Era a l'escriptori",
     "askFirst": "Pregunta primer si soc a l'escriptori"
+  },
+  "update": {
+    "available": "El Breaksmith {{version}} és a punt",
+    "details": "L'actualització tarda uns segons i conserva la configuració.",
+    "install": "Actualitza i reinicia",
+    "later": "Més tard",
+    "installing": "S'està actualitzant…",
+    "failed": "No s'ha pogut instal·lar l'actualització. També la podeu baixar vosaltres mateixos."
   }
 }

@@ -124,9 +124,6 @@
       "breaksApart_other": "de pauze"
     }
   },
-  "process": {
-    "newVersionAvailable": "Noua versiune este disponibilă!"
-  },
   "welcome": {
     "breakTimeReminderApp": "Aplicația care-ți aduce aminte să iei o pauză",
     "viewTutorial": "Vezi tutorialul",
@@ -319,5 +316,13 @@
     "restarted": "Temporizatorul pauzelor a luat-o de la capăt.",
     "wasAtDesk": "Eram la birou",
     "askFirst": "Întreabă mai întâi dacă sunt la birou"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} este gata",
+    "details": "Actualizarea durează câteva secunde și îți păstrează setările.",
+    "install": "Actualizează și repornește",
+    "later": "Mai târziu",
+    "installing": "Se actualizează…",
+    "failed": "Actualizarea nu a putut fi instalată. O poți descărca și singur."
   }
 }
