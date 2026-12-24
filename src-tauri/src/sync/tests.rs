@@ -170,6 +170,8 @@ impl Computer {
                 self.running = None;
                 self.act(now);
             }
+        } else {
+            self.planner.elsewhere = Default::default();
         }
         self.sync.work(&self.settings, &self.history, now);
     }
@@ -718,6 +720,51 @@ fn does_not_talk_when_nothing_happens() {
     let before = versions(&world);
     world.pass(60 * MINUTE);
     assert_eq!(versions(&world), before);
+}
+
+#[test]
+fn gets_everything_when_something_new_arrives_in_between() {
+    let mut world = World::joined(json!({}), 2);
+    world.computers[1].has_network = false;
+    world.pass(SECOND);
+    world.computers[0].settings.set("volume", json!(0.2));
+    world.pass(SECOND);
+    world.computers[1].has_network = true;
+    // The second one asked for what it missed, and before the answer the first one changes something.
+    world.connect(1);
+    world.computers[0].settings.set("language", json!("de"));
+    let time = world.time;
+    world.computers[0].live(time, 0);
+    world.deliver(0);
+    world.pass(2 * SECOND);
+    assert_eq!(world.computers[1].status(), "on");
+    assert_eq!(world.computers[1].settings.get("volume"), 0.2);
+    assert_eq!(world.computers[1].settings.get("language"), "de");
+}
+
+#[test]
+fn notices_that_the_user_left_after_sync_is_turned_off() {
+    let mut world = World::joined(json!({}), 2);
+    world.computers[1].is_used = true;
+    world.pass(MINUTE);
+    world.computers[0].sync.stop();
+    world.computers[0].is_used = false;
+    world.pass(8 * MINUTE);
+    assert!(world.computers[0].planner.is_stopped());
+    assert!(!world.computers[1].planner.is_stopped());
+}
+
+#[test]
+fn shares_the_breaks_of_a_new_statistics_file() {
+    let mut world = World::joined(json!({}), 2);
+    world.pass(12 * MINUTE);
+    world.hang_up(0);
+    let folder = std::env::temp_dir().join(format!("breaksmith-sync-new-file-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    world.computers[0].history = History::load(&folder.join("statistics.db"));
+    world.pass(12 * MINUTE);
+    assert_eq!(world.computers[0].shown().len(), 2);
+    assert_eq!(world.computers[0].shown(), world.computers[1].shown());
 }
 
 #[test]

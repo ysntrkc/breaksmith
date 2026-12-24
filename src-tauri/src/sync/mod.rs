@@ -75,6 +75,8 @@ struct State {
     settings: BTreeMap<String, Setting>,
     timer: Option<Timer>,
     timer_seq: i64,
+    /// Which statistics file the numbers of records below are about.
+    history: String,
     /// Records up to this one are on the server.
     records: i64,
     /// Up to this one also those of other computers go there.
@@ -213,6 +215,7 @@ impl Sync {
             code,
             device: code::new_name(),
             is_known: create,
+            history: history.device(),
             foreign_records: history.last_number(),
             ..State::default()
         };
@@ -355,10 +358,15 @@ impl Sync {
             "items" => {
                 for item in message["items"].as_array().into_iter().flatten() {
                     self.receive(item, settings, history, news);
-                    self.state.seq = self.state.seq.max(item["seq"].as_i64().unwrap_or_default());
                 }
                 self.is_unsaved = true;
-                if let (Some(time), Some(asked)) = (message["time"].as_i64(), self.asked.take()) {
+                let time = message["time"].as_i64();
+                // Something new may arrive before the answer that has the older items.
+                if self.asked.is_none() || time.is_some() {
+                    let seqs = message["items"].as_array().into_iter().flatten().filter_map(|item| item["seq"].as_i64());
+                    self.state.seq = seqs.fold(self.state.seq, i64::max);
+                }
+                if let Some((time, asked)) = time.and_then(|time| Some((time, self.asked.take()?))) {
                     self.state.clock = time - (asked + now) / 2;
                     if message["more"] == true {
                         self.pull(now);
@@ -427,6 +435,14 @@ impl Sync {
             if let Some(group) = &mut self.group {
                 group.theirs = None;
             }
+        }
+        let file = history.device();
+        if !file.is_empty() && self.state.history != file {
+            // A new statistics file. The server brings back what the old one had shared.
+            self.state.history = file;
+            self.state.seq = 0;
+            self.state.records = 0;
+            self.state.foreign_records = history.last_number();
         }
         self.state.is_known = true;
         self.has_records = true;

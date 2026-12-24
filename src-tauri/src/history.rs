@@ -93,6 +93,34 @@ pub struct Record {
     offset: i64,
 }
 
+/// Computers without a connection each record when the user was away from them. Only the time that is in
+/// the records of both was spent away from all of them.
+fn common_absences(records: Vec<Record>) -> Vec<Record> {
+    let (mut absences, mut others): (Vec<_>, Vec<_>) = records.into_iter().partition(|record| record.kind == "away");
+    absences.sort_by(|one, other| one.device.cmp(&other.device));
+    let mut common: Vec<Record> = vec![];
+    for computer in absences.chunk_by(|one, other| one.device == other.device) {
+        let overlaps = |one: &Record, other: &Record| one.started < other.ended && other.started < one.ended;
+        let is_alone = |record: &&Record, all: &[Record]| !all.iter().any(|other| overlaps(record, other));
+        let shared = common.iter().flat_map(|one| {
+            computer.iter().filter(move |other| overlaps(one, other)).map(move |other| {
+                let later = if one.started > other.started { one } else { other };
+                Record { ended: one.ended.min(other.ended), ..later.clone() }
+            })
+        });
+        let alone = common.iter().filter(|record| is_alone(record, computer));
+        let new = computer.iter().filter(|record| is_alone(record, &common));
+        common = shared.chain(alone.chain(new).cloned()).collect();
+    }
+    common.retain(|record| record.ended - record.started >= SHORTEST_ABSENCE);
+    // Every one of them counts, also when two are parts of the same record.
+    for (number, record) in common.iter_mut().enumerate() {
+        record.break_id = format!("away {number}");
+    }
+    others.append(&mut common);
+    others
+}
+
 const COLUMNS: &str = "id, break_id, device, kind, outcome, started_at, ended_at, planned, utc_offset";
 
 fn read_record(row: &rusqlite::Row) -> rusqlite::Result<Record> {
@@ -210,6 +238,13 @@ impl History {
 
     // For sync
 
+    /// The name of this computer in the records. A new file has a new one.
+    pub fn device(&self) -> String {
+        let query = "SELECT device FROM this_computer LIMIT 1";
+        let device = self.connection.as_ref().map(|connection| connection.query_row(query, [], |row| row.get(0)));
+        device.and_then(Result::ok).unwrap_or_default()
+    }
+
     pub fn last_number(&self) -> i64 {
         let query = "SELECT coalesce(max(number), 0) FROM records";
         let number = self.connection.as_ref().map(|connection| connection.query_row(query, [], |row| row.get(0)));
@@ -268,7 +303,7 @@ impl History {
              ORDER BY break_id"
         ))?;
         let rows = statement.query_map([(first - 1) * DAY, (last + 2) * DAY], read_record)?;
-        let records = rows.collect::<rusqlite::Result<Vec<_>>>()?;
+        let records = common_absences(rows.collect::<rusqlite::Result<Vec<_>>>()?);
         let mut found: Vec<(i64, Value)> = records
             .chunk_by(|one, other| one.break_id == other.break_id)
             .filter_map(|records| {
@@ -397,15 +432,25 @@ mod tests {
     #[test]
     fn keeps_records_and_the_computer_when_opened_again() {
         let path = file("again");
-        let device = |history: &History| -> String {
-            history.connection.as_ref().unwrap().query_row("SELECT device FROM this_computer", [], |row| row.get(0)).unwrap()
-        };
         let history = History::load(&path);
         history.add_break(&rest("a", Outcome::Completed, NOON, 5 * MINUTE));
-        let first = device(&history);
+        let first = history.device();
         drop(history);
         let history = History::load(&path);
-        assert_eq!((records(&history).len(), device(&history)), (1, first));
+        assert_eq!((records(&history).len(), history.device()), (1, first));
+    }
+
+    #[test]
+    fn counts_only_time_away_from_all_computers() {
+        let one = History::load(&file("away-one"));
+        let other = History::load(&file("away-other"));
+        one.add_absence(NOON, NOON + 60 * MINUTE);
+        other.add_absence(NOON + 10 * MINUTE, NOON + 20 * MINUTE);
+        other.add_absence(NOON + 30 * MINUTE, NOON + 90 * MINUTE);
+        other.add_absence(NOON + 100 * MINUTE, NOON + 105 * MINUTE);
+        one.merge(&other.unsent(0, 0, 10).into_iter().map(|(_, record)| record).collect::<Vec<_>>());
+        let lengths: Vec<_> = records(&one).iter().map(|record| record["length"].as_i64().unwrap() / MINUTE).collect();
+        assert_eq!(lengths, [10, 30, 5]);
     }
 
     #[test]

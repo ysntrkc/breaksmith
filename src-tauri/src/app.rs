@@ -7,7 +7,7 @@ use crate::i18n::{Count, Texts};
 use crate::icon;
 use crate::images::{self, Backgrounds};
 use crate::monitors::{self, Monitors};
-use crate::planner::{self, Event, Kind, Planner, Step};
+use crate::planner::{self, Elsewhere, Event, Kind, Planner, Step};
 use crate::sensors::{self, Sensors};
 use crate::settings::{self, Settings};
 use crate::shuffled::Shuffled;
@@ -263,8 +263,7 @@ impl App {
         self.backgrounds = Backgrounds::read(&self.settings);
         autostart::set(self.settings.flag("openAtLogin"));
         self.handle.set_theme(windows::theme(&self.settings));
-        shortcuts::unregister_all(&self.handle);
-        self.register_shortcuts();
+        self.renew_shortcuts();
         self.change_language();
         self.emit("render-settings", self.settings.all());
         self.update_tray();
@@ -318,6 +317,8 @@ impl App {
         if let Some(group) = &mut self.sync.group {
             group.set_in_break(is_in_break);
             is_following = group.update(&mut self.planner, &self.settings, time, self.paused_for_lock);
+        } else {
+            self.planner.elsewhere = Elsewhere::default();
         }
         if is_following {
             crate::info!("sync: following the breaks of another computer");
@@ -711,12 +712,7 @@ impl App {
         let is_first = running.started.is_none();
         let started = *running.started.get_or_insert_with(now);
         if is_first {
-            let shortcut = self.settings.text("endBreakShortcut").to_string();
-            let sender = self.sender.clone();
-            shortcuts::register(&self.handle, "endBreakShortcut", &shortcut, move || {
-                let _ = sender.send(Message::Do("end-break".into()));
-            });
-            running.shortcut = shortcut;
+            running.shortcut = register_end_of_break(&self.handle, &self.settings, &self.sender);
         }
         let opacity = if self.settings.flag("transparentMode") { self.settings.number("opacity") } else { 1.0 };
         let color = format!(
@@ -1079,8 +1075,7 @@ impl App {
             }
             "useIdeasFromSettings" | "miniBreakIdeas" | "longBreakIdeas" => self.load_ideas(),
             key if key.ends_with("Shortcut") || key == "pauseBreaksDurations" => {
-                shortcuts::unregister_all(&self.handle);
-                self.register_shortcuts();
+                self.renew_shortcuts();
             }
             "openAtLogin" => autostart::set(value == true),
             "breakHealthMode" if value == false => self.danger = 0,
@@ -1112,6 +1107,15 @@ impl App {
         };
         self.mini_ideas = Shuffled::new(mini);
         self.long_ideas = Shuffled::new(long);
+    }
+
+    /// The preferences for them changed. The one of a break that is on the screen goes on working.
+    fn renew_shortcuts(&mut self) {
+        shortcuts::unregister_all(&self.handle);
+        self.register_shortcuts();
+        if let Some(running) = self.running.as_mut().filter(|running| running.started.is_some()) {
+            running.shortcut = register_end_of_break(&self.handle, &self.settings, &self.sender);
+        }
     }
 
     fn register_shortcuts(&self) {
@@ -1334,4 +1338,13 @@ impl App {
             let _ = sender.send(Message::InstallFailed);
         });
     }
+}
+
+fn register_end_of_break(app: &AppHandle, settings: &Settings, sender: &Sender<Message>) -> String {
+    let shortcut = settings.text("endBreakShortcut").to_string();
+    let sender = sender.clone();
+    shortcuts::register(app, "endBreakShortcut", &shortcut, move || {
+        let _ = sender.send(Message::Do("end-break".into()));
+    });
+    shortcut
 }
