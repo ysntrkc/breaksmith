@@ -46,14 +46,15 @@ check "preferences take the focus ($(front))" 'front | grep -q Breaksmith'
 osascript -e 'tell application "System Events" to keystroke "w" using command down'
 check 'preferences close' 'until_true "[ \$(count) = 1 ]" 5'
 
-(osascript -e 'with timeout of 3 seconds' -e 'tell application "System Events" to tell process "Breaksmith" to click menu bar item 1 of menu bar 2' -e 'end timeout' 2>&1 ||
- osascript -e 'with timeout of 3 seconds' -e 'tell application "System Events" to tell process "Breaksmith" to click menu bar item 1 of menu bar 1' -e 'end timeout' 2>&1) &
-sleep 3; show menu
+icon=$(osascript -e 'tell application "System Events" to tell process "Breaksmith" to get {position, size} of menu bar item 1 of menu bar 2' 2>&1); echo "icon at $icon"
+IFS=', ' read ix iy iw ih <<< "$icon"
+./click $((ix + iw / 2)) $((iy + ih / 2))
+sleep 2; show menu
 osascript -e 'tell application "System Events" to key code 53'; sleep 1
 
 echo "== Update"
 read x y w h layer <<< "$(./windows | awk '$3 == 400' | head -1)"
-./click $((x + 90)) $((y + 165)); sleep 1; show updating
+./click $((x + 90)) $((y + 145)); sleep 1; show updating
 check 'installs the update' 'until_true "$bin version | grep -q 2.0.1" 40'
 sleep 6
 check 'starts again' 'pgrep -x Breaksmith'

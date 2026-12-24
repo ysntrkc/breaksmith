@@ -71,6 +71,8 @@ Check 'command is on the path' ([Environment]::GetEnvironmentVariable('Path', 'U
 $version = cmd /c "$env:LOCALAPPDATA\Breaksmith\bin\breaksmith.cmd" version | Out-String
 Check "command answers: $version" ($version -match '2\.0\.0')
 
+Start-Process cmd "/k `"$env:LOCALAPPDATA\Breaksmith\bin\breaksmith.cmd`" help"; Start-Sleep 4; Show 'console'
+
 "== Run"
 Remove-Item $log -ErrorAction SilentlyContinue
 $server = Start-Process node 'port-check/serve.mjs' -PassThru -RedirectStandardOutput server.txt
@@ -118,7 +120,7 @@ Check 'preferences close' (Wait { @(Windows).Count -eq $count })
 $offer = @(Windows)[0]
 # The first button is at the left bottom.
 $scale = $offer.Width / 400
-[Win]::Click($offer.X + 90 * $scale, $offer.Y + 165 * $scale)
+[Win]::Click($offer.X + 90 * $scale, $offer.Y + 145 * $scale)
 Start-Sleep 1; Show 'updating'
 Check 'installs the update' (Wait { (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.FileVersion -match '2\.0\.1' } 60)
 Check 'starts again' (Wait { Get-Process Breaksmith -ErrorAction SilentlyContinue } 30)
