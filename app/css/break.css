@@ -180,15 +180,16 @@ body.break-health-mode {
   width: 100%;
 }
 
-#progress::-webkit-progress-bar {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+#progress-fill {
+  background: #F07F13;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
 }
 
-#progress::-webkit-progress-value {
-  background: #F07F13;
-  border-radius: 0;
+[dir="rtl"] #progress-fill {
+  transform-origin: right;
 }
 
 .segments > #progress {

@@ -207,25 +207,6 @@ a {
   cursor: pointer;
 }
 
-/* https://css-tricks.com/html5-progress-element/ */
-progress {
-  appearance: none;
-  -webkit-appearance: none;
-  height: 6px;
-  width: min(50vw, 50vh);
-}
-
-progress[value]::-webkit-progress-bar {
-  background: transparent;
-  border: 0.5px solid #bcbcbc;
-  border-radius: 3px;
-}
-
-progress[value]::-webkit-progress-value {
-  background-color: #cecece;
-  border-radius: 3px;
-}
-
 /* https://www.codexworld.com/create-simple-css-tooltip/ */
 .tooltip {
   display: inline-block;

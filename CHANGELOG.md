@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- the bar on the break screen fills smoothly instead of in small jumps; with reduced motion turned on in the system it moves once a second
+
 ## [2.2.0] - 2026-12-24
 
 ### Added
