@@ -43,3 +43,18 @@ jobs:
     - run: bash port-check/build.sh app,dmg
     - uses: actions/upload-artifact@v6
       with: { name: mac, path: "old\nnew" }
+  mac-run:
+    needs: mac
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/download-artifact@v7
+      with: { name: mac }
+    - uses: actions/download-artifact@v7
+      with:
+        name: breaksmith-mac-apple-silicon
+        path: electron
+        run-id: 51548853447
+        github-token: ${{ github.token }}
+    - run: bash port-check/mac.sh
