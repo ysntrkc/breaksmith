@@ -4,15 +4,17 @@ use crate::settings::Settings;
 use chrono::{DateTime, Datelike, Duration, Local, TimeZone, Timelike};
 
 pub fn until_morning(settings: &Settings, now: DateTime<Local>) -> i64 {
-    let morning = if settings.text("morningHour") == "sunrise" {
-        let place = (settings.number("posLatitude"), settings.number("posLongitude"));
-        sunrise(now, place)
-    } else {
-        let hour = settings.number("morningHour").clamp(0.0, 23.0) as u32;
-        at(now, hour)
+    let morning_of = |day| {
+        if settings.text("morningHour") == "sunrise" {
+            sunrise(day, (settings.number("posLatitude"), settings.number("posLongitude")))
+        } else {
+            at(day, settings.number("morningHour").clamp(0.0, 23.0) as u32)
+        }
     };
+    let morning = morning_of(now);
     // The same hour as the morning already counts as past, as in earlier versions.
-    let morning = if now.hour() >= morning.hour() { morning + Duration::days(1) } else { morning };
+    // From noon, a day later is the next date even when the clocks change.
+    let morning = if now.hour() >= morning.hour() { morning_of(at(now, 12) + Duration::days(1)) } else { morning };
     crate::info!("got {morning} as the morning after {now}");
     (morning - now).num_milliseconds().max(60_000)
 }
@@ -59,6 +61,17 @@ mod tests {
         assert_eq!(hours(json!({}), 23), 7.0);
         assert_eq!(hours(json!({}), 2), 4.0);
         assert_eq!(hours(json!({ "morningHour": 8 }), 8), 24.0);
+    }
+
+    #[test]
+    fn keeps_the_hour_when_the_clocks_change() {
+        // Only says something where the clocks change; try it with TZ=America/New_York.
+        let settings = Settings::for_test(json!({}));
+        for day in 1..=365 {
+            let now = at(Local.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap() + Duration::days(day), 22);
+            let morning = now + Duration::milliseconds(until_morning(&settings, now));
+            assert_eq!((morning.hour(), morning.minute()), (6, 0), "{now}");
+        }
     }
 
     #[test]

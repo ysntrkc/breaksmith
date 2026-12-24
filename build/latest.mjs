@@ -5,6 +5,8 @@ import { join } from 'node:path'
 const [folder, tag] = process.argv.slice(2)
 const { version } = JSON.parse(readFileSync(join(import.meta.dirname, '../package.json'), 'utf8'))
 if (tag !== `v${version}`) throw new Error(`The tag is ${tag}, but package.json says ${version}`)
+const { plugins } = JSON.parse(readFileSync(join(import.meta.dirname, '../src-tauri/tauri.conf.json'), 'utf8'))
+if (!plugins.updater.pubkey) throw new Error('Without pubkey in tauri.conf.json, this version could never be updated')
 
 const endings = {
   'windows-x86_64': '.exe.sig',
