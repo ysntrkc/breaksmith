@@ -9,6 +9,7 @@ import { dirname, join } from 'path'
 import { resolveLocalImage } from './utils/imageResolver.js'
 import BackgroundImages from './utils/backgroundImage.js'
 import { resolveLocalAudio } from './utils/audioResolver.js'
+import { replaceRemovedSounds } from './utils/removedSounds.js'
 import { fileURLToPath } from 'url'
 import i18next from 'i18next'
 import Backend from 'i18next-fs-backend'
@@ -473,6 +474,7 @@ async function initialize (isAppStart = true) {
       watch: true
     })
     log.info('Stretchly: loading preferences')
+    replaceRemovedSounds(settings, app.getPath('userData'))
     Store.initRenderer()
     Object.entries(settings.store).forEach(([key, _]) => {
       settings.onDidChange(key, (newValue, oldValue) => {
