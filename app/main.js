@@ -101,6 +101,9 @@ let currentTrayIconPath = null
 let currentTrayMenuTemplate = null
 let trayUpdateIntervalObj = null
 
+// Otherwise macOS turns the menu bar app into a Dock app each time such a window opens.
+const KEEP_OUT_OF_DOCK = { skipTransformProcessType: true }
+
 if (insideWindowsPortable()) {
   const portableDataPath = join(process.env.PORTABLE_EXECUTABLE_DIR, 'Data')
   if (!existsSync(portableDataPath)) {
@@ -996,7 +999,7 @@ function startMiniBreak () {
     miniBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
     if (!useKioskMode) {
-      miniBreakWinLocal.setVisibleOnAllWorkspaces(true)
+      miniBreakWinLocal.setVisibleOnAllWorkspaces(true, KEEP_OUT_OF_DOCK)
     }
     miniBreakWinLocal.setAlwaysOnTop(!showBreaksAsRegularWindows, 'pop-up-menu')
     if (miniBreakWinLocal) {
@@ -1194,7 +1197,7 @@ function startLongBreak () {
     longBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
     if (!useKioskMode) {
-      longBreakWinLocal.setVisibleOnAllWorkspaces(true)
+      longBreakWinLocal.setVisibleOnAllWorkspaces(true, KEEP_OUT_OF_DOCK)
     }
     longBreakWinLocal.setAlwaysOnTop(!showBreaksAsRegularWindows, 'pop-up-menu')
     if (longBreakWinLocal) {
@@ -1539,7 +1542,7 @@ function createPresenceWindow (query) {
     }
   })
   presenceWin.setAlwaysOnTop(true, 'pop-up-menu')
-  presenceWin.setVisibleOnAllWorkspaces(true)
+  presenceWin.setVisibleOnAllWorkspaces(true, KEEP_OUT_OF_DOCK)
   const win = presenceWin
   win.once('ready-to-show', () => {
     if (win === presenceWin) win.showInactive()

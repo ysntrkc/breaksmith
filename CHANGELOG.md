@@ -34,6 +34,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 
 ### Fixed
 - tray icon, its tooltip and its menu no longer look paused while breaks are running, for example after resetting breaks in Do Not Disturb mode
+- on a Mac, the app no longer shows up in the Dock when a break or question opens
 
 ### Removed
 - Stretchly's Sync Preferences window and Microsoft Store packaging
