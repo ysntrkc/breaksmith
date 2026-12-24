@@ -1,0 +1,17 @@
+{
+  "name": "breaksmith-sync",
+  "version": "1.0.0",
+  "description": "The server that keeps Breaksmith the same on several computers",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "start": "wrangler dev",
+    "test": "node --test --test-force-exit test/server.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.4"
+  }
+}
