@@ -24,6 +24,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - the texts added by Breaksmith are translated into every selectable language, and no language calls the app Stretchly anymore
 - new look for Preferences and break windows, in light and dark
 - Advanced Preferences are a page of the Preferences window instead of a separate one
+- Preferences group related settings in cards, and durations have their unit and total on separate lines, so long texts no longer run into each other
 - break windows count down in minutes and seconds; with ideas turned off, the countdown takes their place
 - new settings start with the graphite color for breaks; existing settings keep their color
 - update checks look at Breaksmith releases

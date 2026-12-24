@@ -45,21 +45,23 @@
           </div>
           <div class="row duration">
             <label data-i18next="preferences.schedule.every" data-plain for="miniBreakEvery"></label>
+            <output class="total" for="miniBreakEvery"></output>
             <span class="stepper" data-duration="miniBreakInterval">
               <button type="button" data-direction="-1" tabindex="-1">−</button>
               <input type="number" id="miniBreakEvery">
               <button type="button" data-direction="1" tabindex="-1">+</button>
             </span>
-            <output for="miniBreakEvery"></output>
+            <output class="unit" for="miniBreakEvery"></output>
           </div>
           <div class="row duration">
             <label data-i18next="preferences.schedule.breakFor" data-plain for="miniBreakFor"></label>
+            <output class="total" for="miniBreakFor"></output>
             <span class="stepper" data-duration="miniBreakDuration">
               <button type="button" data-direction="-1" tabindex="-1">−</button>
               <input type="number" id="miniBreakFor">
               <button type="button" data-direction="1" tabindex="-1">+</button>
             </span>
-            <output for="miniBreakFor"></output>
+            <output class="unit" for="miniBreakFor"></output>
           </div>
           <div class="row">
             <label data-i18next="preferences.schedule.showNotificationBeforeMiniBreak" for="showNotificationBeforeMiniBreak"></label>
@@ -77,25 +79,24 @@
           </div>
           <div class="row duration">
             <label data-i18next="preferences.schedule.every" data-plain for="longBreakEvery"></label>
+            <output class="total" for="longBreakEvery"></output>
             <span class="stepper" data-duration="longBreakInterval">
               <button type="button" data-direction="-1" tabindex="-1">−</button>
               <input type="number" id="longBreakEvery">
               <button type="button" data-direction="1" tabindex="-1">+</button>
             </span>
-            <output for="longBreakEvery">
-              <span id="longBreakEveryUnit"></span>
-              <span id="longBreakEveryTime"></span>
-            </output>
+            <output class="unit" for="longBreakEvery"></output>
           </div>
           <div class="slots" aria-hidden="true"></div>
           <div class="row duration">
             <label data-i18next="preferences.schedule.breakFor" data-plain for="longBreakFor"></label>
+            <output class="total" for="longBreakFor"></output>
             <span class="stepper" data-duration="longBreakDuration">
               <button type="button" data-direction="-1" tabindex="-1">−</button>
               <input type="number" id="longBreakFor">
               <button type="button" data-direction="1" tabindex="-1">+</button>
             </span>
-            <output for="longBreakFor"></output>
+            <output class="unit" for="longBreakFor"></output>
           </div>
           <div class="row">
             <label data-i18next="preferences.schedule.showNotificationBeforeLongBreak" for="showNotificationBeforeLongBreak"></label>

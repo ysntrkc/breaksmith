@@ -7,6 +7,10 @@
     --sidebar-bg: #E4E8EB;
     --nav-active-bg: #FFFFFF;
     --well-bg: #EEF1F3;
+    --page-bg: #F3F5F7;
+    --card-bg: #FFFFFF;
+    --card-line: #E1E6EA;
+    --field-bg: #EEF1F3;
     --choice-bg: #FFFFFF;
     --mini-color: #5D7183;
     --long-color: #F07F13;
@@ -44,7 +48,11 @@
     --sidebar-bg: #13171A;
     --nav-active-bg: #2B3238;
     --well-bg: #272D33;
-    --choice-bg: #414B54;
+    --page-bg: #1C2126;
+    --card-bg: #252B31;
+    --card-line: #353D45;
+    --field-bg: #343C44;
+    --choice-bg: #4F5B66;
     --mini-color: #8FA3B4;
     --long-color: #F58A22;
     --accent-color: #C4650A;
