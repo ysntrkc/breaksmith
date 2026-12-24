@@ -3,11 +3,11 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
-        python3 \
-        python3-setuptools \
+        curl \
         pkg-config \
-        libinput-dev \
-        libudev-dev \
+        libasound2-dev \
+        libayatana-appindicator3-dev \
+        libwebkit2gtk-4.1-dev \
         tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && rm -f /etc/sudoers.d/vscode

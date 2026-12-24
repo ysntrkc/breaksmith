@@ -35,7 +35,8 @@
     "resources": {
       "../LICENSE": "licenses/LICENSE",
       "../LICENSE-STRETCHLY": "licenses/LICENSE-STRETCHLY",
-      "../THIRD-PARTY-NOTICES.md": "licenses/THIRD-PARTY-NOTICES.md"
+      "../THIRD-PARTY-NOTICES.md": "licenses/THIRD-PARTY-NOTICES.md",
+      "generated/LICENSES.txt": "licenses/LICENSES.txt"
     },
     "windows": {
       "nsis": {

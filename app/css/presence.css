@@ -52,10 +52,9 @@ button {
   gap: 0 8px;
 }
 
-.actions button + button {
-  background: var(--well-bg);
-  box-shadow: none;
-  color: var(--main-color);
+.actions button:first-child {
+  background: var(--accent-color);
+  color: #fff;
 }
 
 .time-left {
