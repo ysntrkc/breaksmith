@@ -2,7 +2,7 @@ name: Sync server
 
 on:
   push:
-    branches: [main]
+    branches: [main, sync]
     paths: ['server/**', '.github/workflows/sync-server.yml']
   pull_request:
     paths: ['server/**', '.github/workflows/sync-server.yml']
@@ -39,3 +39,6 @@ jobs:
       env:
         CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    - name: Try the deployed server
+      if: github.event_name == 'push'
+      run: node test/live.js wss://breaksmith-sync.ysntrkc.dev
