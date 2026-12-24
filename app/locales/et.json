@@ -561,5 +561,27 @@
     "later": "Hiljem",
     "installing": "Uuendamine…",
     "failed": "Uuendust ei saanud paigaldada. Võid selle ka ise alla laadida."
+  },
+  "sync": {
+    "title": "Sünkroonimine",
+    "info": "Seadistused, statistika ja pausi taimer on kõigis sinu arvutites samad. Andmed on krüptitud ja server ei saa neid lugeda.",
+    "turnOn": "Lülita sisse uue koodiga",
+    "join": "Kasuta teise arvuti koodi",
+    "joinInfo": "See arvuti võtab üle teiste seadistused.",
+    "connect": "Ühenda",
+    "yourCode": "Sünkroonimiskood",
+    "codeInfo": "Sisesta see kood oma teistes arvutites. Igaüks, kellel see on, saab sinu sünkroonitud andmeid näha ja muuta.",
+    "copy": "Kopeeri",
+    "copied": "Kopeeritud",
+    "connected": "Ühendatud",
+    "connecting": "Ühendamine…",
+    "offline": "Ühendus puudub. Pausid jätkuvad nagu tavaliselt.",
+    "online": "Teisi arvuteid võrgus: {{number}}",
+    "local": "Monitorid, taustapildid ja käivitamine sisselogimisel on igas arvutis eraldi.",
+    "replace": "Vaheta kood",
+    "replaceInfo": "Praegune kood lakkab töötamast. Teised arvutid ei sünkrooni enne, kui sisestad seal uue koodi.",
+    "turnOff": "Lülita selles arvutis välja",
+    "unknown": "See kood ei tööta. Kontrolli seda ja proovi uuesti.",
+    "replaced": "Kood vahetati teises arvutis. Sisesta siia uus."
   }
 }

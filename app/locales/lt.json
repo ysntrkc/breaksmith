@@ -553,5 +553,27 @@
     "later": "Vėliau",
     "installing": "Atnaujinama…",
     "failed": "Atnaujinimo įdiegti nepavyko. Galite jį atsisiųsti ir patys."
+  },
+  "sync": {
+    "title": "Sinchronizavimas",
+    "info": "Nuostatos, statistika ir pertraukų laikmatis visuose jūsų kompiuteriuose išlieka vienodi. Duomenys užšifruoti, todėl serveris negali jų perskaityti.",
+    "turnOn": "Įjungti su nauju kodu",
+    "join": "Naudoti kito kompiuterio kodą",
+    "joinInfo": "Šis kompiuteris perims kitų nuostatas.",
+    "connect": "Prisijungti",
+    "yourCode": "Sinchronizavimo kodas",
+    "codeInfo": "Įveskite šį kodą kituose savo kompiuteriuose. Kiekvienas, kas jį turi, gali matyti ir keisti jūsų sinchronizuotus duomenis.",
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota",
+    "connected": "Prisijungta",
+    "connecting": "Jungiamasi…",
+    "offline": "Nėra ryšio. Pertraukos tęsiasi kaip įprasta.",
+    "online": "Kiti prisijungę kompiuteriai: {{number}}",
+    "local": "Monitoriai, fono paveikslėliai ir paleidimas prisijungiant kiekviename kompiuteryje lieka atskiri.",
+    "replace": "Pakeisti kodą",
+    "replaceInfo": "Dabartinis kodas nustos veikti. Kiti kompiuteriai nebus sinchronizuojami, kol juose neįvesite naujo kodo.",
+    "turnOff": "Išjungti šiame kompiuteryje",
+    "unknown": "Šis kodas neveikia. Patikrinkite jį ir bandykite dar kartą.",
+    "replaced": "Kodas pakeistas kitame kompiuteryje. Įveskite čia naują."
   }
 }

@@ -562,5 +562,27 @@
     "later": "Later",
     "installing": "Updating…",
     "failed": "The update could not be installed. You can also download it yourself."
+  },
+  "sync": {
+    "title": "Sync",
+    "info": "Settings, statistics and the break timer stay the same on all your computers. The data is encrypted, so the server cannot read it.",
+    "turnOn": "Turn on with a new code",
+    "join": "Use the code of another computer",
+    "joinInfo": "This computer takes over the settings of the others.",
+    "connect": "Connect",
+    "yourCode": "Sync code",
+    "codeInfo": "Enter this code on your other computers. Anyone who has it can see and change your synced data.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "connected": "Connected",
+    "connecting": "Connecting…",
+    "offline": "No connection. Breaks go on as usual.",
+    "online": "Other computers online: {{number}}",
+    "local": "Monitors, background images and starting at login stay separate on each computer.",
+    "replace": "Replace code",
+    "replaceInfo": "The current code stops working. The other computers no longer sync until you enter the new code there.",
+    "turnOff": "Turn off on this computer",
+    "unknown": "This code does not work. Check it and try again.",
+    "replaced": "The code was replaced on another computer. Enter the new one here."
   }
 }

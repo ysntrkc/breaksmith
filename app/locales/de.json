@@ -547,5 +547,27 @@
     "later": "Später",
     "installing": "Wird aktualisiert…",
     "failed": "Das Update konnte nicht installiert werden. Du kannst es auch selbst herunterladen."
+  },
+  "sync": {
+    "title": "Synchronisierung",
+    "info": "Einstellungen, Statistik und Pausen-Timer sind auf allen deinen Computern gleich. Die Daten sind verschlüsselt, der Server kann sie nicht lesen.",
+    "turnOn": "Mit einem neuen Code einschalten",
+    "join": "Code eines anderen Computers verwenden",
+    "joinInfo": "Dieser Computer übernimmt die Einstellungen der anderen.",
+    "connect": "Verbinden",
+    "yourCode": "Sync-Code",
+    "codeInfo": "Gib diesen Code auf deinen anderen Computern ein. Wer ihn hat, kann deine synchronisierten Daten sehen und ändern.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "connected": "Verbunden",
+    "connecting": "Verbindung wird hergestellt…",
+    "offline": "Keine Verbindung. Die Pausen laufen wie gewohnt weiter.",
+    "online": "Andere Computer online: {{number}}",
+    "local": "Bildschirme, Hintergrundbilder und der Autostart bleiben auf jedem Computer getrennt.",
+    "replace": "Code ersetzen",
+    "replaceInfo": "Der aktuelle Code funktioniert dann nicht mehr. Die anderen Computer werden erst wieder synchronisiert, wenn du dort den neuen Code eingibst.",
+    "turnOff": "Auf diesem Computer ausschalten",
+    "unknown": "Dieser Code funktioniert nicht. Prüfe ihn und versuche es noch einmal.",
+    "replaced": "Der Code wurde auf einem anderen Computer ersetzt. Gib hier den neuen ein."
   }
 }

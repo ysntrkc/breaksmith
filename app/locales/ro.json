@@ -335,5 +335,27 @@
     "later": "Mai târziu",
     "installing": "Se actualizează…",
     "failed": "Actualizarea nu a putut fi instalată. O poți descărca și singur."
+  },
+  "sync": {
+    "title": "Sincronizare",
+    "info": "Setările, statisticile și temporizatorul pauzelor rămân la fel pe toate calculatoarele tale. Datele sunt criptate, iar serverul nu le poate citi.",
+    "turnOn": "Activează cu un cod nou",
+    "join": "Folosește codul altui calculator",
+    "joinInfo": "Acest calculator preia setările celorlalte.",
+    "connect": "Conectează",
+    "yourCode": "Cod de sincronizare",
+    "codeInfo": "Introdu acest cod pe celelalte calculatoare ale tale. Oricine îl are poate vedea și modifica datele tale sincronizate.",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "connected": "Conectat",
+    "connecting": "Se conectează…",
+    "offline": "Fără conexiune. Pauzele continuă ca de obicei.",
+    "online": "Alte calculatoare online: {{number}}",
+    "local": "Monitoarele, imaginile de fundal și pornirea la autentificare rămân separate pe fiecare calculator.",
+    "replace": "Înlocuiește codul",
+    "replaceInfo": "Codul actual nu va mai funcționa. Celelalte calculatoare nu se vor sincroniza până nu introduci acolo codul nou.",
+    "turnOff": "Dezactivează pe acest calculator",
+    "unknown": "Acest cod nu funcționează. Verifică-l și încearcă din nou.",
+    "replaced": "Codul a fost înlocuit pe alt calculator. Introdu-l aici pe cel nou."
   }
 }

@@ -550,5 +550,27 @@
     "later": "Daha sonra",
     "installing": "Güncelleniyor…",
     "failed": "Güncelleme kurulamadı. İstersen kendin de indirebilirsin."
+  },
+  "sync": {
+    "title": "Eşitleme",
+    "info": "Ayarların, istatistiklerin ve mola sayacın bütün bilgisayarlarında aynı kalır. Veriler şifrelidir, sunucu onları okuyamaz.",
+    "turnOn": "Yeni bir kodla aç",
+    "join": "Başka bir bilgisayarın kodunu kullan",
+    "joinInfo": "Bu bilgisayar diğerlerinin ayarlarını alır.",
+    "connect": "Bağlan",
+    "yourCode": "Eşitleme kodu",
+    "codeInfo": "Bu kodu diğer bilgisayarlarına gir. Koda sahip olan herkes eşitlenen verilerini görebilir ve değiştirebilir.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "connected": "Bağlı",
+    "connecting": "Bağlanıyor…",
+    "offline": "Bağlantı yok. Molalar her zamanki gibi devam eder.",
+    "online": "Çevrimiçi diğer bilgisayarlar: {{number}}",
+    "local": "Monitörler, arka plan görselleri ve oturum açınca başlama her bilgisayarda ayrı kalır.",
+    "replace": "Kodu değiştir",
+    "replaceInfo": "Şimdiki kod çalışmaz olur. Yeni kodu girene kadar diğer bilgisayarlar eşitlenmez.",
+    "turnOff": "Bu bilgisayarda kapat",
+    "unknown": "Bu kod çalışmıyor. Kontrol edip yeniden dene.",
+    "replaced": "Kod başka bir bilgisayarda değiştirildi. Yenisini buraya gir."
   }
 }

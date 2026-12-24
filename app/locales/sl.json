@@ -578,5 +578,27 @@
     "later": "Pozneje",
     "installing": "Posodabljanje…",
     "failed": "Posodobitve ni bilo mogoče namestiti. Prenesete jo lahko tudi sami."
+  },
+  "sync": {
+    "title": "Sinhronizacija",
+    "info": "Nastavitve, statistika in odštevanje do premora ostanejo enaki na vseh vaših računalnikih. Podatki so šifrirani, zato jih strežnik ne more prebrati.",
+    "turnOn": "Vklopi z novo kodo",
+    "join": "Uporabi kodo drugega računalnika",
+    "joinInfo": "Ta računalnik prevzame nastavitve drugih.",
+    "connect": "Poveži",
+    "yourCode": "Koda za sinhronizacijo",
+    "codeInfo": "Vnesite to kodo na svojih drugih računalnikih. Kdor jo ima, lahko vidi in spreminja vaše sinhronizirane podatke.",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "connected": "Povezano",
+    "connecting": "Povezovanje…",
+    "offline": "Ni povezave. Premori se nadaljujejo kot običajno.",
+    "online": "Drugi povezani računalniki: {{number}}",
+    "local": "Monitorji, slike ozadja in zagon ob prijavi ostanejo ločeni na vsakem računalniku.",
+    "replace": "Zamenjaj kodo",
+    "replaceInfo": "Trenutna koda ne bo več delovala. Drugi računalniki se ne bodo sinhronizirali, dokler tam ne vnesete nove kode.",
+    "turnOff": "Izklopi na tem računalniku",
+    "unknown": "Ta koda ne deluje. Preverite jo in poskusite znova.",
+    "replaced": "Koda je bila zamenjana na drugem računalniku. Tukaj vnesite novo."
   }
 }

@@ -360,5 +360,27 @@
     "later": "Vēlāk",
     "installing": "Notiek atjaunināšana…",
     "failed": "Atjauninājumu neizdevās instalēt. Varat to arī lejupielādēt pats."
+  },
+  "sync": {
+    "title": "Sinhronizācija",
+    "info": "Iestatījumi, statistika un pārtraukumu taimeris visos jūsu datoros paliek vienādi. Dati ir šifrēti, un serveris tos nevar izlasīt.",
+    "turnOn": "Ieslēgt ar jaunu kodu",
+    "join": "Izmantot cita datora kodu",
+    "joinInfo": "Šis dators pārņems pārējo iestatījumus.",
+    "connect": "Savienot",
+    "yourCode": "Sinhronizācijas kods",
+    "codeInfo": "Ievadiet šo kodu pārējos savos datoros. Ikviens, kam tas ir, var redzēt un mainīt jūsu sinhronizētos datus.",
+    "copy": "Kopēt",
+    "copied": "Nokopēts",
+    "connected": "Savienots",
+    "connecting": "Notiek savienošana…",
+    "offline": "Nav savienojuma. Pārtraukumi turpinās kā parasti.",
+    "online": "Citi datori tiešsaistē: {{number}}",
+    "local": "Monitori, fona attēli un palaišana pēc pieteikšanās katrā datorā paliek atsevišķi.",
+    "replace": "Nomainīt kodu",
+    "replaceInfo": "Pašreizējais kods vairs nedarbosies. Pārējie datori nesinhronizēsies, līdz tajos ievadīsiet jauno kodu.",
+    "turnOff": "Izslēgt šajā datorā",
+    "unknown": "Šis kods nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.",
+    "replaced": "Kods tika nomainīts citā datorā. Ievadiet šeit jauno."
   }
 }

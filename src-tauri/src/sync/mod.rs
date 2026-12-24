@@ -20,11 +20,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
 
 /// Where the app finds the server, unless `syncServer` in the preferences file names another one.
-/// Without a server there is no sync, and the app does not mention it.
-const SERVER: &str = match option_env!("BREAKSMITH_SYNC_SERVER") {
-    Some(server) => server,
-    None => "",
-};
+const SERVER: &str = "wss://breaksmith-sync.ysntrkc.workers.dev";
 
 /// These belong to one computer: its monitors, files and programs, and how it was set up.
 const LOCAL_SETTINGS: [&str; 17] = [

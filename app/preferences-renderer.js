@@ -4,6 +4,7 @@ import { durationSettings, clamp, snapToStep, nextStep, toShown, toSaved } from 
 import { planBreaks, timelineLength, formatClock } from './utils/rhythm.js'
 
 import createStatistics from './utils/statisticsView.js'
+import createSyncView from './utils/syncView.js'
 import './platform.js'
 
 window.onload = async (e) => {
@@ -249,6 +250,7 @@ window.onload = async (e) => {
 
     renderRhythm()
     renderStatistics()
+    renderSync()
     new HtmlTranslate(document).translate()
   }
 
@@ -304,6 +306,7 @@ window.onload = async (e) => {
   }
 
   const renderStatistics = createStatistics(document.querySelector('.statistics'), () => shownSettings.language)
+  const renderSync = createSyncView(document.querySelector('.sync'), document.querySelector('[data-section="sync"]'))
 
   const initialSettings = await window.settings.currentSettings()
   renderSettings(initialSettings, true)

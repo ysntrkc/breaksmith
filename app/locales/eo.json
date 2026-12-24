@@ -284,5 +284,27 @@
     "later": "Poste",
     "installing": "Ĝisdatigante…",
     "failed": "Ne eblis instali la ĝisdatigon. Vi ankaŭ povas elŝuti ĝin mem."
+  },
+  "sync": {
+    "title": "Sinkronigo",
+    "info": "Agordoj, statistiko kaj la paŭza tempomezurilo restas samaj en ĉiuj viaj komputiloj. La datumoj estas ĉifritaj, do la servilo ne povas legi ilin.",
+    "turnOn": "Ŝalti per nova kodo",
+    "join": "Uzi la kodon de alia komputilo",
+    "joinInfo": "Ĉi tiu komputilo transprenas la agordojn de la aliaj.",
+    "connect": "Konekti",
+    "yourCode": "Sinkroniga kodo",
+    "codeInfo": "Enigu ĉi tiun kodon en viaj aliaj komputiloj. Kiu ajn havas ĝin, povas vidi kaj ŝanĝi viajn sinkronigitajn datumojn.",
+    "copy": "Kopii",
+    "copied": "Kopiita",
+    "connected": "Konektita",
+    "connecting": "Konektante…",
+    "offline": "Neniu konekto. Paŭzoj daŭras kiel kutime.",
+    "online": "Aliaj komputiloj konektitaj: {{number}}",
+    "local": "Ekranoj, fonaj bildoj kaj lanĉo ĉe ensaluto restas apartaj en ĉiu komputilo.",
+    "replace": "Anstataŭigi la kodon",
+    "replaceInfo": "La nuna kodo ĉesos funkcii. La aliaj komputiloj ne sinkroniĝos, ĝis vi enigos tie la novan kodon.",
+    "turnOff": "Malŝalti en ĉi tiu komputilo",
+    "unknown": "Ĉi tiu kodo ne funkcias. Kontrolu ĝin kaj provu denove.",
+    "replaced": "La kodo estis anstataŭigita en alia komputilo. Enigu la novan ĉi tie."
   }
 }

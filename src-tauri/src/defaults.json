@@ -554,6 +554,7 @@
  "pauseBreaksUntilMorningShortcut": "",
  "screen": "primary",
  "breakContentScreen": "all",
+ "syncServer": "",
  "trayIconStyle": "default",
  "currentTimeInBreaks": false,
  "currentTimeInBreaksFontSize": 28,

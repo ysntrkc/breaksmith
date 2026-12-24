@@ -561,5 +561,27 @@
     "later": "Plus tard",
     "installing": "Mise à jour…",
     "failed": "La mise à jour n'a pas pu être installée. Vous pouvez aussi la télécharger vous-même."
+  },
+  "sync": {
+    "title": "Synchronisation",
+    "info": "Les préférences, les statistiques et le minuteur des pauses restent identiques sur tous vos ordinateurs. Les données sont chiffrées et le serveur ne peut pas les lire.",
+    "turnOn": "Activer avec un nouveau code",
+    "join": "Utiliser le code d'un autre ordinateur",
+    "joinInfo": "Cet ordinateur reprend les préférences des autres.",
+    "connect": "Connecter",
+    "yourCode": "Code de synchronisation",
+    "codeInfo": "Saisissez ce code sur vos autres ordinateurs. Toute personne qui le possède peut voir et modifier vos données synchronisées.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "connected": "Connecté",
+    "connecting": "Connexion…",
+    "offline": "Pas de connexion. Les pauses continuent comme d'habitude.",
+    "online": "Autres ordinateurs en ligne : {{number}}",
+    "local": "Les écrans, les images de fond et le lancement à l'ouverture de session restent propres à chaque ordinateur.",
+    "replace": "Remplacer le code",
+    "replaceInfo": "Le code actuel ne fonctionnera plus. Les autres ordinateurs ne seront plus synchronisés tant que vous n'y aurez pas saisi le nouveau code.",
+    "turnOff": "Désactiver sur cet ordinateur",
+    "unknown": "Ce code ne fonctionne pas. Vérifiez-le et réessayez.",
+    "replaced": "Le code a été remplacé sur un autre ordinateur. Saisissez le nouveau ici."
   }
 }

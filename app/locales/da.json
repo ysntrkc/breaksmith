@@ -285,5 +285,27 @@
     "later": "Senere",
     "installing": "Opdaterer…",
     "failed": "Opdateringen kunne ikke installeres. Du kan også selv hente den."
+  },
+  "sync": {
+    "title": "Synkronisering",
+    "info": "Indstillinger, statistik og nedtællingen til pauser er ens på alle dine computere. Dataene er krypterede, så serveren kan ikke læse dem.",
+    "turnOn": "Slå til med en ny kode",
+    "join": "Brug koden fra en anden computer",
+    "joinInfo": "Denne computer overtager de andres indstillinger.",
+    "connect": "Forbind",
+    "yourCode": "Synkroniseringskode",
+    "codeInfo": "Indtast koden på dine andre computere. Alle, der har den, kan se og ændre dine synkroniserede data.",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "connected": "Forbundet",
+    "connecting": "Forbinder…",
+    "offline": "Ingen forbindelse. Pauserne fortsætter som normalt.",
+    "online": "Andre computere online: {{number}}",
+    "local": "Skærme, baggrundsbilleder og start ved login er separate på hver computer.",
+    "replace": "Udskift koden",
+    "replaceInfo": "Den nuværende kode holder op med at virke. De andre computere synkroniserer ikke, før du indtaster den nye kode der.",
+    "turnOff": "Slå fra på denne computer",
+    "unknown": "Koden virker ikke. Kontrollér den, og prøv igen.",
+    "replaced": "Koden blev udskiftet på en anden computer. Indtast den nye her."
   }
 }

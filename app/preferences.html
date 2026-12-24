@@ -18,6 +18,7 @@
   <nav class="navigation">
     <button type="button" data-section="schedule" data-i18next="preferences.nav.schedule"></button>
     <button type="button" data-section="statistics" data-i18next="preferences.statistics.title"></button>
+    <button type="button" class="hidden" data-section="sync" data-i18next="sync.title"></button>
     <button type="button" data-section="theme" data-i18next="preferences.nav.theme"></button>
     <button type="button" data-section="settings" data-i18next="preferences.nav.settings"></button>
     <button type="button" data-section="advanced" data-i18next="advancedPreferences.title"></button>
@@ -144,6 +145,40 @@
         </div>
         <dl class="counts"></dl>
         <p data-i18next="preferences.statistics.awayInfo"></p>
+      </div>
+    </section>
+    <section class="sync hidden">
+      <h1 data-i18next="sync.title"></h1>
+      <p data-i18next="sync.info"></p>
+      <button type="button" class="start" data-sync="off" data-i18next="sync.turnOn"></button>
+      <form class="group" data-sync="off">
+        <h2><label for="syncCode" data-i18next="sync.join"></label></h2>
+        <p data-i18next="sync.joinInfo"></p>
+        <div class="row">
+          <input type="text" id="syncCode" dir="ltr" required maxlength="60" autocomplete="off" spellcheck="false"
+            placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XX" aria-describedby="syncProblem">
+          <button type="submit" data-i18next="sync.connect"></button>
+        </div>
+        <p id="syncProblem" class="problem hidden" role="alert"></p>
+      </form>
+      <div class="group hidden" data-sync="on">
+        <div class="row status" role="status">
+          <span></span>
+          <output></output>
+        </div>
+      </div>
+      <div class="group hidden" data-sync="on">
+        <h2 data-i18next="sync.yourCode"></h2>
+        <p data-i18next="sync.codeInfo"></p>
+        <div class="row">
+          <code dir="ltr"></code>
+          <button type="button" class="copy"></button>
+        </div>
+      </div>
+      <p data-i18next="sync.local"></p>
+      <div class="actions hidden" data-sync="on">
+        <button type="button" class="replace" data-i18next="sync.replace"></button>
+        <button type="button" class="stop" data-i18next="sync.turnOff"></button>
       </div>
     </section>
     <section class="theme hidden">

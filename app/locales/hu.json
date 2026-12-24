@@ -551,5 +551,27 @@
     "later": "Később",
     "installing": "Frissítés…",
     "failed": "A frissítést nem sikerült telepíteni. Magad is letöltheted."
+  },
+  "sync": {
+    "title": "Szinkronizálás",
+    "info": "A beállítások, a statisztika és a szünetek időzítője minden számítógépeden ugyanaz marad. Az adatok titkosítva vannak, a kiszolgáló nem tudja elolvasni őket.",
+    "turnOn": "Bekapcsolás új kóddal",
+    "join": "Másik számítógép kódjának használata",
+    "joinInfo": "Ez a számítógép átveszi a többi beállításait.",
+    "connect": "Csatlakozás",
+    "yourCode": "Szinkronizálási kód",
+    "codeInfo": "Írd be ezt a kódot a többi számítógépeden. Akinél megvan, az láthatja és módosíthatja a szinkronizált adataidat.",
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "connected": "Csatlakozva",
+    "connecting": "Csatlakozás…",
+    "offline": "Nincs kapcsolat. A szünetek a megszokott módon folytatódnak.",
+    "online": "További elérhető számítógépek: {{number}}",
+    "local": "A monitorok, a háttérképek és a bejelentkezéskori indítás minden számítógépen külön marad.",
+    "replace": "Kód cseréje",
+    "replaceInfo": "A jelenlegi kód nem működik tovább. A többi számítógép addig nem szinkronizál, amíg be nem írod rajtuk az új kódot.",
+    "turnOff": "Kikapcsolás ezen a számítógépen",
+    "unknown": "Ez a kód nem működik. Ellenőrizd, és próbáld újra.",
+    "replaced": "A kódot egy másik számítógépen kicserélték. Írd be ide az újat."
   }
 }

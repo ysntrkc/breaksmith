@@ -551,5 +551,27 @@
     "later": "Més tard",
     "installing": "S'està actualitzant…",
     "failed": "No s'ha pogut instal·lar l'actualització. També la podeu baixar vosaltres mateixos."
+  },
+  "sync": {
+    "title": "Sincronització",
+    "info": "La configuració, les estadístiques i el temporitzador de pauses són iguals a tots els teus ordinadors. Les dades estan xifrades i el servidor no les pot llegir.",
+    "turnOn": "Activa amb un codi nou",
+    "join": "Utilitza el codi d'un altre ordinador",
+    "joinInfo": "Aquest ordinador adopta la configuració dels altres.",
+    "connect": "Connecta",
+    "yourCode": "Codi de sincronització",
+    "codeInfo": "Introdueix aquest codi als altres ordinadors. Qualsevol persona que el tingui pot veure i canviar les teves dades sincronitzades.",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "connected": "Connectat",
+    "connecting": "S'està connectant…",
+    "offline": "Sense connexió. Les pauses continuen com sempre.",
+    "online": "Altres ordinadors en línia: {{number}}",
+    "local": "Els monitors, les imatges de fons i l'inici automàtic són independents a cada ordinador.",
+    "replace": "Substitueix el codi",
+    "replaceInfo": "El codi actual deixa de funcionar. Els altres ordinadors no se sincronitzaran fins que hi introdueixis el codi nou.",
+    "turnOff": "Desactiva en aquest ordinador",
+    "unknown": "Aquest codi no funciona. Comprova'l i torna-ho a provar.",
+    "replaced": "El codi s'ha substituït en un altre ordinador. Introdueix aquí el nou."
   }
 }

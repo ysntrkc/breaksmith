@@ -276,5 +276,27 @@
     "later": "Myöhemmin",
     "installing": "Päivitetään…",
     "failed": "Päivitystä ei voitu asentaa. Voit myös ladata sen itse."
+  },
+  "sync": {
+    "title": "Synkronointi",
+    "info": "Asetukset, tilastot ja taukoajastin pysyvät samoina kaikilla tietokoneillasi. Tiedot on salattu, eikä palvelin voi lukea niitä.",
+    "turnOn": "Ota käyttöön uudella koodilla",
+    "join": "Käytä toisen tietokoneen koodia",
+    "joinInfo": "Tämä tietokone ottaa käyttöön muiden asetukset.",
+    "connect": "Yhdistä",
+    "yourCode": "Synkronointikoodi",
+    "codeInfo": "Anna tämä koodi muilla tietokoneillasi. Kuka tahansa, jolla koodi on, voi nähdä synkronoidut tietosi ja muuttaa niitä.",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
+    "connected": "Yhdistetty",
+    "connecting": "Yhdistetään…",
+    "offline": "Ei yhteyttä. Tauot jatkuvat tavalliseen tapaan.",
+    "online": "Muita tietokoneita verkossa: {{number}}",
+    "local": "Näytöt, taustakuvat ja käynnistys kirjautuessa pysyvät erillisinä jokaisella tietokoneella.",
+    "replace": "Vaihda koodi",
+    "replaceInfo": "Nykyinen koodi lakkaa toimimasta. Muut tietokoneet eivät synkronoidu, ennen kuin annat niillä uuden koodin.",
+    "turnOff": "Poista käytöstä tällä tietokoneella",
+    "unknown": "Tämä koodi ei toimi. Tarkista se ja yritä uudelleen.",
+    "replaced": "Koodi vaihdettiin toisella tietokoneella. Anna uusi koodi tähän."
   }
 }

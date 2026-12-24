@@ -397,6 +397,15 @@ On Linux Wayland sessions, all break windows can open on one monitor. If you wan
 
 X11 does not fully fix global keyboard shortcuts. On GNOME, for example, they register but only work while an X11 window has focus.
 
+## Sync
+The Sync page of Preferences connects computers with a code. Everything is encrypted with it before it goes to the server; [server/README.md](../server/README.md) says what the server can see.
+
+These preferences stay separate on each computer: `allScreens`, `screen`, `breakContentScreen`, `openAtLogin`, `breakBackgroundImage`, `breakImageFolder`, `appExclusions`, `useKioskMode`, `syncServer` and those that hide parts of Preferences.
+
+`syncServer` is empty for Breaksmith's own server. To use yours, set its address, such as `"syncServer": "wss://breaksmith-sync.example.workers.dev"`.
+
+The code and what sync has to remember are in `sync.json`, in the same folder as the preferences file. Do not share this file.
+
 ## Statistics file
 Breaks are remembered in `statistics.db`, an SQLite file in the same folder as the preferences file. "Restore defaults" does not touch it. To start over, quit *Breaksmith* and delete the file.
 

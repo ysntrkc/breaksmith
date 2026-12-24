@@ -90,6 +90,15 @@ window.stretchly = {
   showDebug: question('debug')
 }
 
+window.sync = {
+  get: question('sync'),
+  onChanged: callback => listen('sync-changed', callback),
+  start: () => act('start-sync')(),
+  join: act('join-sync'),
+  stop: () => act('stop-sync')(),
+  replaceCode: () => act('replace-sync-code')()
+}
+
 window.utils = {
   formatKeyboardShortcut: utils.formatKeyboardShortcut,
   formatCurrentTime: utils.formatCurrentTime,

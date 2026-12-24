@@ -547,5 +547,27 @@
     "later": "Mais tarde",
     "installing": "Atualizando…",
     "failed": "Não foi possível instalar a atualização. Você também pode baixá-la manualmente."
+  },
+  "sync": {
+    "title": "Sincronização",
+    "info": "Configurações, estatísticas e o temporizador de pausas ficam iguais em todos os seus computadores. Os dados são criptografados e o servidor não consegue lê-los.",
+    "turnOn": "Ativar com um novo código",
+    "join": "Usar o código de outro computador",
+    "joinInfo": "Este computador assume as configurações dos outros.",
+    "connect": "Conectar",
+    "yourCode": "Código de sincronização",
+    "codeInfo": "Digite este código nos seus outros computadores. Qualquer pessoa que o tenha pode ver e alterar seus dados sincronizados.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "connected": "Conectado",
+    "connecting": "Conectando…",
+    "offline": "Sem conexão. As pausas continuam normalmente.",
+    "online": "Outros computadores on-line: {{number}}",
+    "local": "Monitores, imagens de fundo e início ao fazer login ficam separados em cada computador.",
+    "replace": "Substituir o código",
+    "replaceInfo": "O código atual deixará de funcionar. Os outros computadores não serão sincronizados até você digitar o novo código neles.",
+    "turnOff": "Desativar neste computador",
+    "unknown": "Este código não funciona. Verifique-o e tente novamente.",
+    "replaced": "O código foi substituído em outro computador. Digite o novo aqui."
   }
 }
