@@ -407,7 +407,7 @@ These preferences stay separate on each computer: `allScreens`, `screen`, `break
 The code and what sync has to remember are in `sync.json`, in the same folder as the preferences file. Do not share this file.
 
 ## Statistics file
-Breaks are remembered in `statistics.db`, an SQLite file in the same folder as the preferences file. "Restore defaults" does not touch it. To start over, quit *Breaksmith* and delete the file.
+Breaks are remembered in `statistics.db`, an SQLite file in the same folder as the preferences file. "Restore defaults" does not touch it. To start over, quit *Breaksmith* and delete the file. While sync is on, the other computers bring the breaks back.
 
 A break that was postponed counts once, with how it ended. Time away from the desk (an unanswered "Are you at your desk?", or a locked screen for at least a minute) is counted separately; absences of more than 4 hours are not shown. Locking the screen during a break and staying away until its end counts as a taken break.
 
