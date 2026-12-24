@@ -136,16 +136,17 @@ window.onload = async (e) => {
     const name = stepper.dataset.duration
     const setting = durationSettings[name]
     const input = stepper.querySelector('input')
-    const output = stepper.closest('div').querySelector('output')
+    const row = stepper.closest('.duration')
     const unitName = setting.unit && formatUnit(setting.unit, settings.language)
     let savedValue = toShown(name, settings[name])
 
     const show = value => {
       shownDurations[name] = value
       if (unitName) {
-        output.textContent = value >= 60
-          ? `${unitName} (${window.utils.formatDuration(value * setting.milliseconds, settings.language)})`
-          : unitName
+        row.querySelector('.unit').textContent = unitName
+        row.querySelector('.total').textContent = value >= 60
+          ? window.utils.formatDuration(value * setting.milliseconds, settings.language)
+          : ''
       }
       showLongBreakInterval()
       renderRhythm()
@@ -405,9 +406,8 @@ window.onload = async (e) => {
     const unit = await window.i18next.t('preferences.schedule.breaksApart', { count: longBreakInterval })
     if (longBreakInterval !== shownDurations.longBreakInterval) return
     const miniBreaksEnabled = document.querySelector('#enableMiniBreaks').checked
-    document.querySelector('#longBreakEveryUnit').textContent = miniBreaksEnabled ? unit : ''
-    document.querySelector('#longBreakEveryTime').textContent = miniBreaksEnabled
-      ? `(${total})`
-      : `× ${format(miniBreakInterval)} (${total})`
+    const row = document.querySelector('[data-duration="longBreakInterval"]').closest('.duration')
+    row.querySelector('.unit').textContent = miniBreaksEnabled ? unit : `× ${format(miniBreakInterval)}`
+    row.querySelector('.total').textContent = total
   }
 }

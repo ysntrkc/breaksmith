@@ -1471,11 +1471,11 @@ function createPreferencesWindow (section = '') {
     backgroundThrottling: false,
     icon: windowIconPath(),
     width: 980,
-    height: Math.min(780, Math.round(maxHeight)),
+    height: Math.min(830, Math.round(maxHeight)),
     minWidth: 720,
     minHeight: 420,
     x: displayManager.getDisplayX(-1, 980),
-    y: displayManager.getDisplayY(-1, 780),
+    y: displayManager.getDisplayY(-1, 830),
     backgroundColor: preferencesTitleBarOverlay().color,
     ...(process.platform === 'win32' && { titleBarStyle: 'hidden', titleBarOverlay: preferencesTitleBarOverlay() }),
     webPreferences: {
