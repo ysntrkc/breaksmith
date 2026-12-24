@@ -13,6 +13,8 @@ beforeEach(async () => {
     url: 'file:///app/miniBreak.html'
   })
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }))
+  // jsdom has no animations.
+  dom.window.Element.prototype.animate = () => ({ currentTime: 0, finish () {} })
   vi.stubGlobal('window', dom.window)
   vi.stubGlobal('document', dom.window.document)
   vi.stubGlobal('__electronLog', { error: vi.fn() })

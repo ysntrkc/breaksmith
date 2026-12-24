@@ -2,6 +2,7 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
+import createBreakProgress from './utils/breakProgress.js'
 import { renderBreakSegments, formatCountdown } from './utils/breakView.js'
 import './platform.js'
 
@@ -59,7 +60,6 @@ window.onload = async (event) => {
     }
   })
 
-  const progress = document.querySelector('#progress')
   const progressTime = document.querySelector('#progress-time')
   const progressClock = document.querySelector('#progress-clock')
   const postponeElement = document.querySelector('#postpone')
@@ -76,7 +76,9 @@ window.onload = async (event) => {
   let manualAwaiting = false
 
   const locale = await window.settings.get('language')
+  const progressFill = document.querySelector('#progress-fill')
   await renderBreakSegments(segments, locale)
+  const progress = createBreakProgress(progressFill, started, duration)
   const showCurrentTime = await window.settings.get('currentTimeInBreaks')
   const currentTimeFormat = await window.settings.get('currentTimeInBreaksFormat')
   const currentTimeElement = showCurrentTime ? document.querySelector('.current-time') : null
@@ -111,7 +113,7 @@ window.onload = async (event) => {
         } else {
           closeElement.classList.add('hidden')
         }
-        progress.value = passedPercent * progress.max / 100
+        progress.sync()
         if (secondChanged) {
           progressClock.textContent = formatCountdown(duration - passed)
         }
@@ -126,7 +128,7 @@ window.onload = async (event) => {
   window.breaks.onEnterManualAwait(async (which) => {
     if (which !== 'miniBreak' || manualAwaiting) return
     manualAwaiting = true
-    progress.value = progress.max
+    progress.finish()
     progressClock.classList.add('hidden')
     progressTime.classList.remove('hidden')
     postponeElement.classList.add('hidden')
