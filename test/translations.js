@@ -43,13 +43,17 @@ describe('Translations files', () => {
       const { title, taken, rate, time, skipped, postponed, away, awayInfo, empty } = preferences.statistics
       const {
         allMonitors, secondaryMonitor, monitorUnplugged,
-        breakText, breakTextOn, breakTextOff, breakTextFixed, breakTextInfo
+        breakText, breakTextOn, breakTextOff, breakTextFixed, breakTextInfo,
+        corner, cornerInfo, cornerDndInfo, cornerTopLeft, cornerTopRight, cornerBottomLeft, cornerBottomRight
       } = preferences.settings
+      const { windowCorners, windowCornersInfo, squareCorners, roundedCorners } = preferences.theme
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
       const texts = [
         allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
         advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
         breakText, breakTextOn, breakTextOff, breakTextFixed, breakTextInfo,
+        corner, cornerInfo, cornerDndInfo, cornerTopLeft, cornerTopRight, cornerBottomLeft, cornerBottomRight,
+        windowCorners, windowCornersInfo, squareCorners, roundedCorners,
         presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
         presence.askFirst, update.details, update.install, update.later, update.installing, update.failed,
         title, taken, rate, time, skipped, postponed, away, awayInfo, empty,

@@ -163,6 +163,10 @@
       "sonar": "Sonar",
       "doorbell": "Campainha",
       "flute": "Flauta",
+      "windowCorners": "Cantos da janela de pausa",
+      "windowCornersInfo": "Não se aplica às pausas em ecrã cheio.",
+      "squareCorners": "Retos",
+      "roundedCorners": "Arredondados",
       "windChime": "Sino dos ventos",
       "crystalGlass": "Copo de Cristal",
       "enableSounds": "Ativar sons",
@@ -212,7 +216,14 @@
       "breakTextOn": "Ligado",
       "breakTextOff": "Desligado",
       "breakTextFixed": "Texto fixo",
-      "breakTextInfo": "Escreva o texto a mostrar durante as pausas"
+      "breakTextInfo": "Escreva o texto a mostrar durante as pausas",
+      "corner": "Canto do ecrã",
+      "cornerInfo": "O resto do ecrã fica livre. Os cliques passam para a aplicação por baixo, exceto nos botões.",
+      "cornerDndInfo": "Também aparece quando um jogo em ecrã cheio ativa o modo Não Perturbe.",
+      "cornerTopLeft": "Em cima à esquerda",
+      "cornerTopRight": "Em cima à direita",
+      "cornerBottomLeft": "Em baixo à esquerda",
+      "cornerBottomRight": "Em baixo à direita"
     },
     "nav": {
       "heart": "Amo Breaksmith",

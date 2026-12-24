@@ -81,6 +81,21 @@ pub fn use_kiosk(app: &AppHandle, on: bool) {
 #[cfg(not(target_os = "macos"))]
 pub fn use_kiosk(_app: &AppHandle, _on: bool) {}
 
+/// Only on the Mac a click on a window that takes no focus still makes its app the active one.
+#[cfg(target_os = "macos")]
+pub fn is_active(app: &AppHandle) -> bool {
+    let is_active = crate::monitors::on_main(app, |_| {
+        let marker = objc2::MainThreadMarker::new()?;
+        Some(objc2_app_kit::NSApplication::sharedApplication(marker).isActive())
+    });
+    is_active.flatten().unwrap_or(false)
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn is_active(_app: &AppHandle) -> bool {
+    false
+}
+
 /// Gives the focus back to the app that had it.
 pub fn give_back_focus(_app: &AppHandle) {
     #[cfg(target_os = "macos")]

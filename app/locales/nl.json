@@ -53,7 +53,14 @@
       "breakTextOn": "Aan",
       "breakTextOff": "Uit",
       "breakTextFixed": "Vaste tekst",
-      "breakTextInfo": "Schrijf de tekst die tijdens de pauzes wordt getoond"
+      "breakTextInfo": "Schrijf de tekst die tijdens de pauzes wordt getoond",
+      "corner": "Hoek van het scherm",
+      "cornerInfo": "De rest van het scherm blijft vrij. Klikken gaan naar de app eronder, behalve op de knoppen.",
+      "cornerDndInfo": "Verschijnt ook als een spel op volledig scherm Niet Storen inschakelt.",
+      "cornerTopLeft": "Linksboven",
+      "cornerTopRight": "Rechtsboven",
+      "cornerBottomLeft": "Linksonder",
+      "cornerBottomRight": "Rechtsonder"
     },
     "schedule": {
       "miniBreaks": "Mini pauzes:",
@@ -97,6 +104,10 @@
       "sonar": "Sonar",
       "doorbell": "Deurbel",
       "flute": "Fluit",
+      "windowCorners": "Hoeken van het pauzevenster",
+      "windowCornersInfo": "Geldt niet voor pauzes op volledig scherm.",
+      "squareCorners": "Recht",
+      "roundedCorners": "Afgerond",
       "trayIcon": "Menubalk icoon:",
       "colour": "Kleur",
       "monochrome": "Monochroom",

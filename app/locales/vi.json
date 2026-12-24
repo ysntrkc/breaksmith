@@ -52,7 +52,14 @@
       "breakTextOn": "Bật",
       "breakTextOff": "Tắt",
       "breakTextFixed": "Văn bản cố định",
-      "breakTextInfo": "Viết nội dung sẽ hiển thị trong lúc giải lao"
+      "breakTextInfo": "Viết nội dung sẽ hiển thị trong lúc giải lao",
+      "corner": "Góc màn hình",
+      "cornerInfo": "Phần còn lại của màn hình vẫn trống. Các cú nhấp chuyển đến ứng dụng bên dưới, trừ khi nhấp vào nút.",
+      "cornerDndInfo": "Cũng xuất hiện khi trò chơi toàn màn hình bật chế độ Không làm phiền.",
+      "cornerTopLeft": "Trên bên trái",
+      "cornerTopRight": "Trên bên phải",
+      "cornerBottomLeft": "Dưới bên trái",
+      "cornerBottomRight": "Dưới bên phải"
     },
     "schedule": {
       "enableMiniBreaks": "Kích hoạt Giải lao ngắn",
@@ -99,6 +106,10 @@
       "sonar": "Sonar",
       "doorbell": "Chuông cửa",
       "flute": "Sáo",
+      "windowCorners": "Góc của cửa sổ Giải lao",
+      "windowCornersInfo": "Không áp dụng cho Giải lao toàn màn hình.",
+      "squareCorners": "Vuông",
+      "roundedCorners": "Bo tròn",
       "colour": "Màu sắc",
       "snowWhite": "Trắng tuyết"
     },

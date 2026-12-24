@@ -56,6 +56,10 @@
       "sonar": "Сонар",
       "doorbell": "Звоно на вратима",
       "flute": "Флаута",
+      "windowCorners": "Углови прозора паузе",
+      "windowCornersInfo": "Не важи за паузе преко целог екрана.",
+      "squareCorners": "Прави",
+      "roundedCorners": "Заобљени",
       "windChime": "Звончићи",
       "appearance": "Изглед:",
       "sounds": "Звукови:"
@@ -69,7 +73,14 @@
       "breakTextOn": "Укључено",
       "breakTextOff": "Искључено",
       "breakTextFixed": "Сталан текст",
-      "breakTextInfo": "Напишите текст који ће се приказивати током пауза"
+      "breakTextInfo": "Напишите текст који ће се приказивати током пауза",
+      "corner": "Угао екрана",
+      "cornerInfo": "Остатак екрана остаје слободан. Кликови иду апликацији испод, осим на дугмад.",
+      "cornerDndInfo": "Појављује се и када игра преко целог екрана укључи режим „Не узнемиравај“.",
+      "cornerTopLeft": "Горе лево",
+      "cornerTopRight": "Горе десно",
+      "cornerBottomLeft": "Доле лево",
+      "cornerBottomRight": "Доле десно"
     },
     "about": {
       "license": "Лиценца:",

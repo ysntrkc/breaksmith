@@ -23,8 +23,9 @@ use std::path::PathBuf;
 const SERVER: &str = "wss://breaksmith-sync.ysntrkc.dev";
 
 /// These belong to one computer: its monitors, files and programs, and how it was set up.
-const LOCAL_SETTINGS: [&str; 17] = [
-    "screen", "allScreens", "breakContentScreen", "openAtLogin", "_migratedOpenAtLogin", "isFirstRun",
+const LOCAL_SETTINGS: [&str; 19] = [
+    "screen", "allScreens", "breakContentScreen", "breakInCorner", "breakCorner",
+    "openAtLogin", "_migratedOpenAtLogin", "isFirstRun",
     "breakBackgroundImage", "breakImageFolder", "appExclusions", "appExclusionsCheckInterval",
     "forceX11OnWayland", "syncServer", "disableAppUpdateFeatures", "customPreferencesMessage",
     "hidePreferencesFileLocation", "hideStrictModePreferences", "useKioskMode",

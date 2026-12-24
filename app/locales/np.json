@@ -52,7 +52,14 @@
       "breakTextOn": "खुला",
       "breakTextOff": "बन्द",
       "breakTextFixed": "निश्चित पाठ",
-      "breakTextInfo": "ब्रेकको बखत देखाउने पाठ लेख्नुहोस्"
+      "breakTextInfo": "ब्रेकको बखत देखाउने पाठ लेख्नुहोस्",
+      "corner": "स्क्रिनको कुना",
+      "cornerInfo": "स्क्रिनको बाँकी भाग खाली रहन्छ। बटनबाहेकका क्लिक तलको एपमा जान्छन्।",
+      "cornerDndInfo": "फूल स्क्रिन गेमले डु नट डिस्टर्ब सुरु गर्दा पनि देखिन्छ।",
+      "cornerTopLeft": "माथि बायाँ",
+      "cornerTopRight": "माथि दायाँ",
+      "cornerBottomLeft": "तल बायाँ",
+      "cornerBottomRight": "तल दायाँ"
     },
     "schedule": {
       "miniBreaks": "छोटो ब्रेक ।",
@@ -97,6 +104,10 @@
       "sonar": "सोनार",
       "doorbell": "ढोकाको घण्टी",
       "flute": "बाँसुरी",
+      "windowCorners": "ब्रेक विन्डोका कुनाहरू",
+      "windowCornersInfo": "फूल स्क्रिन ब्रेकमा लागू हुँदैन।",
+      "squareCorners": "चारकुने",
+      "roundedCorners": "गोलो",
       "trayIcon": "मेनूबार आइकन:",
       "colour": "रंग",
       "monochrome": "मोनोक्रोम"

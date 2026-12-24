@@ -53,7 +53,14 @@
       "breakTextOn": "Päällä",
       "breakTextOff": "Pois",
       "breakTextFixed": "Oma teksti",
-      "breakTextInfo": "Kirjoita taukojen aikana näytettävä teksti"
+      "breakTextInfo": "Kirjoita taukojen aikana näytettävä teksti",
+      "corner": "Näytön kulmassa",
+      "cornerInfo": "Muu näyttö pysyy vapaana. Napsautukset menevät alla olevaan sovellukseen, paitsi painikkeiden kohdalla.",
+      "cornerDndInfo": "Näkyy myös, kun koko näytön peli ottaa Älä häiritse -tilan käyttöön.",
+      "cornerTopLeft": "Ylhäällä vasemmalla",
+      "cornerTopRight": "Ylhäällä oikealla",
+      "cornerBottomLeft": "Alhaalla vasemmalla",
+      "cornerBottomRight": "Alhaalla oikealla"
     },
     "schedule": {
       "miniBreaks": "Minitauot:",
@@ -98,6 +105,10 @@
       "sonar": "Kaikuluotain",
       "doorbell": "Ovikello",
       "flute": "Huilu",
+      "windowCorners": "Taukoikkunan kulmat",
+      "windowCornersInfo": "Ei koske koko näytön taukoja.",
+      "squareCorners": "Suorat",
+      "roundedCorners": "Pyöristetyt",
       "trayIcon": "Valikon kuvake:",
       "colour": "Värillinen",
       "monochrome": "Mustavalkoinen",

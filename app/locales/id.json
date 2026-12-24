@@ -37,6 +37,10 @@
       "sonar": "Sonar",
       "doorbell": "Bel pintu",
       "flute": "Seruling",
+      "windowCorners": "Sudut jendela istirahat",
+      "windowCornersInfo": "Tidak berlaku untuk istirahat layar penuh.",
+      "squareCorners": "Siku",
+      "roundedCorners": "Membulat",
       "windChime": "Lonceng angin",
       "crystalGlass": "Gelas kristal",
       "enableSounds": "Aktifkan suara",
@@ -92,7 +96,14 @@
       "breakTextOn": "Aktif",
       "breakTextOff": "Nonaktif",
       "breakTextFixed": "Teks tetap",
-      "breakTextInfo": "Tulis teks yang ditampilkan saat istirahat"
+      "breakTextInfo": "Tulis teks yang ditampilkan saat istirahat",
+      "corner": "Sudut layar",
+      "cornerInfo": "Bagian layar lainnya tetap bebas. Klik diteruskan ke aplikasi di bawahnya, kecuali pada tombol.",
+      "cornerDndInfo": "Juga muncul saat gim layar penuh mengaktifkan Jangan Ganggu.",
+      "cornerTopLeft": "Kiri atas",
+      "cornerTopRight": "Kanan atas",
+      "cornerBottomLeft": "Kiri bawah",
+      "cornerBottomRight": "Kanan bawah"
     },
     "nav": {
       "heart": "Suka Breaksmith",

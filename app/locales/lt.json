@@ -48,6 +48,10 @@
       "sonar": "Sonaras",
       "doorbell": "Durų skambutis",
       "flute": "Fleita",
+      "windowCorners": "Pertraukos lango kampai",
+      "windowCornersInfo": "Netaikoma pertraukoms visame ekrane.",
+      "squareCorners": "Statūs",
+      "roundedCorners": "Suapvalinti",
       "windChime": "Vėjo skambesys",
       "crystalGlass": "Krištolo stiklas",
       "enableSounds": "Įjungti garsus",
@@ -111,7 +115,14 @@
       "breakTextOn": "Įjungta",
       "breakTextOff": "Išjungta",
       "breakTextFixed": "Pastovus tekstas",
-      "breakTextInfo": "Įrašykite tekstą, kuris bus rodomas per pertraukas"
+      "breakTextInfo": "Įrašykite tekstą, kuris bus rodomas per pertraukas",
+      "corner": "Ekrano kampe",
+      "cornerInfo": "Likusi ekrano dalis lieka laisva. Paspaudimai patenka į apačioje esančią programą, išskyrus ant mygtukų.",
+      "cornerDndInfo": "Rodoma ir tada, kai viso ekrano žaidimas įjungia „netrukdymo“ veikseną.",
+      "cornerTopLeft": "Viršuje kairėje",
+      "cornerTopRight": "Viršuje dešinėje",
+      "cornerBottomLeft": "Apačioje kairėje",
+      "cornerBottomRight": "Apačioje dešinėje"
     },
     "nav": {
       "heart": "Prisidėk / paremk",

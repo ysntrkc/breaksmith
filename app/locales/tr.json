@@ -48,6 +48,10 @@
       "sonar": "Sonar",
       "doorbell": "Kapı zili",
       "flute": "Flüt",
+      "windowCorners": "Mola penceresinin köşeleri",
+      "windowCornersInfo": "Tam ekran molalarda geçerli değildir.",
+      "squareCorners": "Köşeli",
+      "roundedCorners": "Yuvarlak",
       "snowWhite": "Kar beyazı",
       "monochrome": "Siyah beyaz",
       "colour": "Renk",
@@ -94,7 +98,14 @@
       "breakTextOn": "Açık",
       "breakTextOff": "Kapalı",
       "breakTextFixed": "Sabit metin",
-      "breakTextInfo": "Molalarda görünecek metni yazın"
+      "breakTextInfo": "Molalarda görünecek metni yazın",
+      "corner": "Ekranın köşesi",
+      "cornerInfo": "Ekranın geri kalanı açık kalır. Düğmeler dışındaki tıklamalar alttaki uygulamaya gider.",
+      "cornerDndInfo": "Tam ekran bir oyun Rahatsız Etme modunu açtığında da görünür.",
+      "cornerTopLeft": "Sol üst",
+      "cornerTopRight": "Sağ üst",
+      "cornerBottomLeft": "Sol alt",
+      "cornerBottomRight": "Sağ alt"
     },
     "nav": {
       "heart": "Breaksmith'i Seviyor Musun",

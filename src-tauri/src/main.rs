@@ -2,6 +2,7 @@
 
 mod app;
 mod autostart;
+mod clicks;
 mod commands;
 mod dnd;
 mod exclusions;

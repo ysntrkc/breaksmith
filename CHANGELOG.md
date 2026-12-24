@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Linux version as `.deb` and `.rpm` packages of about 9 MB, with updates from the app. Breaks wait for videos and calls, a locked screen counts as time away, and windows go to the chosen monitor on Wayland too
 - on Linux, opening Breaksmith while it runs shows Preferences, for desktops without tray icons
 - the text of breaks can be your own: `Break text` in Preferences is on (the texts of the app), off, or a fixed text (`useFixedText`, `fixedText`)
+- breaks can appear in a corner of the screen instead of covering it, for example during a game (`breakInCorner`, `breakCorner`). They take no focus, let clicks through except on their buttons, and also come when Windows turns on Do Not Disturb for a full screen app
+- the break window can have rounded corners, in Preferences > Theme (`roundedBreakWindow`)
 
 ### Changed
 - on Linux, `forceX11OnWayland` is on by default, because Wayland does not let apps place their windows

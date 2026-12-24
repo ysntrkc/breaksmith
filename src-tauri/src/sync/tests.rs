@@ -386,6 +386,8 @@ fn shares_settings_except_those_of_one_computer() {
     let mut world = World::new(json!({}), 2);
     world.computers[0].settings.set("volume", json!(0.3));
     world.computers[0].settings.set("screen", json!("secondary"));
+    world.computers[0].settings.set("breakInCorner", json!(true));
+    world.computers[0].settings.set("roundedBreakWindow", json!(true));
     world.computers[1].settings.set("volume", json!(0.7));
     world.computers[1].settings.set("language", json!("tr"));
     let first = &mut world.computers[0];
@@ -398,6 +400,8 @@ fn shares_settings_except_those_of_one_computer() {
     assert_eq!(value(&world, 1, "volume"), 0.3);
     assert_eq!(value(&world, 1, "language"), "en");
     assert_eq!(value(&world, 1, "screen"), "primary");
+    assert_eq!(value(&world, 1, "breakInCorner"), false);
+    assert_eq!(value(&world, 1, "roundedBreakWindow"), true);
 
     // Changes without a connection come together. The later one of the same setting stays.
     world.computers[0].has_network = false;

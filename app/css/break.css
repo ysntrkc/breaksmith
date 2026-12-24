@@ -262,3 +262,95 @@ body.break-health-mode {
   line-height: 48px;
   position: absolute;
 }
+
+/* The color of the body would otherwise fill the whole window, also behind round corners. */
+.rounded,
+.rounded body {
+  contain: paint;
+}
+
+.rounded body {
+  border-radius: 24px;
+}
+
+.in-corner .breaks {
+  padding: 20px 20px 16px;
+}
+
+.in-corner .message {
+  gap: 16px;
+}
+
+.in-corner .mini-break-idea,
+.in-corner .long-break-idea {
+  font-size: max(13px, calc(21px * var(--text-scale, 1)));
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.in-corner .long-break-text {
+  font-size: max(13px, calc(15px * var(--text-scale, 1)));
+  line-height: 1.35;
+  margin-top: 4px;
+}
+
+.in-corner .ideas img {
+  max-height: 80px;
+}
+
+.in-corner #progress-clock {
+  font-size: 40px;
+}
+
+.in-corner #progress-time {
+  font-size: 15px;
+  max-width: 130px;
+}
+
+.in-corner .without-idea #progress-clock {
+  font-size: 72px;
+}
+
+.in-corner .segments {
+  margin-top: 10px;
+}
+
+.in-corner .segment:not(.now) {
+  display: none;
+}
+
+.in-corner .block {
+  border-radius: 6px;
+  height: 12px;
+  margin: 0;
+}
+
+/* The name of the break stands next to the buttons. */
+.in-corner .segment span {
+  bottom: 16px;
+  font-size: 14px;
+  inset-inline-start: 20px;
+  line-height: 36px;
+  position: absolute;
+}
+
+.in-corner .actions {
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 36px;
+}
+
+.in-corner .actions > a {
+  border-radius: 8px;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.in-corner .current-time {
+  bottom: auto;
+  font-size: 15px !important;
+  inset-inline: auto 20px;
+  line-height: 20px;
+  top: 58px;
+}

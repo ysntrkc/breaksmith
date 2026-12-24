@@ -140,6 +140,10 @@
       "sonar": "Sonārs",
       "doorbell": "Durvju zvans",
       "flute": "Flauta",
+      "windowCorners": "Pārtraukuma loga stūri",
+      "windowCornersInfo": "Neattiecas uz pārtraukumiem pa visu ekrānu.",
+      "squareCorners": "Taisni",
+      "roundedCorners": "Noapaļoti",
       "crystalGlass": "Kristāla stikls",
       "enableSounds": "Ieslēgt skaņas",
       "sounds": "Skaņas:",
@@ -219,7 +223,14 @@
       "breakTextOn": "Ieslēgts",
       "breakTextOff": "Izslēgts",
       "breakTextFixed": "Nemainīgs teksts",
-      "breakTextInfo": "Ierakstiet tekstu, ko rādīt pārtraukumos"
+      "breakTextInfo": "Ierakstiet tekstu, ko rādīt pārtraukumos",
+      "corner": "Ekrāna stūrī",
+      "cornerInfo": "Pārējā ekrāna daļa paliek brīva. Klikšķi nonāk zem loga esošajā lietotnē, izņemot uz pogām.",
+      "cornerDndInfo": "Parādās arī tad, kad pilnekrāna spēle ieslēdz \"Do Not Disturb\" režīmu.",
+      "cornerTopLeft": "Augšā pa kreisi",
+      "cornerTopRight": "Augšā pa labi",
+      "cornerBottomLeft": "Apakšā pa kreisi",
+      "cornerBottomRight": "Apakšā pa labi"
     },
     "title": "Breaksmith Iestatījumi",
     "statistics": {

@@ -53,7 +53,14 @@
       "breakTextOn": "Til",
       "breakTextOff": "Fra",
       "breakTextFixed": "Fast tekst",
-      "breakTextInfo": "Skriv den tekst, der skal vises i pauserne"
+      "breakTextInfo": "Skriv den tekst, der skal vises i pauserne",
+      "corner": "Hjørne af skærmen",
+      "cornerInfo": "Resten af skærmen forbliver fri. Klik går videre til appen nedenunder, undtagen på knapperne.",
+      "cornerDndInfo": "Vises også, når et spil i fuld skærm slår Forstyr ikke til.",
+      "cornerTopLeft": "Øverst til venstre",
+      "cornerTopRight": "Øverst til højre",
+      "cornerBottomLeft": "Nederst til venstre",
+      "cornerBottomRight": "Nederst til højre"
     },
     "schedule": {
       "miniBreaks": "Mini pauser:",
@@ -101,7 +108,11 @@
       "sparkle": "Glimt",
       "sonar": "Sonar",
       "doorbell": "Dørklokke",
-      "flute": "Fløjte"
+      "flute": "Fløjte",
+      "windowCorners": "Pausevinduets hjørner",
+      "windowCornersInfo": "Gælder ikke for pauser i fuld skærm.",
+      "squareCorners": "Firkantede",
+      "roundedCorners": "Afrundede"
     },
     "about": {
       "tagline": "Pause påmindelses app",

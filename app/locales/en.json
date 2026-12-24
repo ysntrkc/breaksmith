@@ -54,7 +54,14 @@
       "breakTextOn": "On",
       "breakTextOff": "Off",
       "breakTextFixed": "Fixed text",
-      "breakTextInfo": "Write the text to show during breaks"
+      "breakTextInfo": "Write the text to show during breaks",
+      "corner": "Screen corner",
+      "cornerInfo": "The rest of the screen stays free. Clicks go to the app below, except on the buttons.",
+      "cornerDndInfo": "Also appears when a full screen game turns on Do Not Disturb.",
+      "cornerTopLeft": "Top left",
+      "cornerTopRight": "Top right",
+      "cornerBottomLeft": "Bottom left",
+      "cornerBottomRight": "Bottom right"
     },
     "schedule": {
       "miniBreaks": "Mini breaks:",
@@ -100,6 +107,10 @@
       "sonar": "Sonar",
       "doorbell": "Doorbell",
       "flute": "Flute",
+      "windowCorners": "Corners of the break window",
+      "windowCornersInfo": "Does not apply to full screen breaks.",
+      "squareCorners": "Square",
+      "roundedCorners": "Rounded",
       "silence": "Silence",
       "trayIcon": "Menubar (Tray):",
       "colour": "Colour",

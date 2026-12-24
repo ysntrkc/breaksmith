@@ -54,7 +54,14 @@
       "breakTextOn": "Be",
       "breakTextOff": "Ki",
       "breakTextFixed": "Saját szöveg",
-      "breakTextInfo": "Írja be a szünetek alatt megjelenő szöveget"
+      "breakTextInfo": "Írja be a szünetek alatt megjelenő szöveget",
+      "corner": "Képernyő sarkában",
+      "cornerInfo": "A képernyő többi része szabad marad. A kattintások az alatta lévő alkalmazáshoz jutnak, kivéve a gombokon.",
+      "cornerDndInfo": "Akkor is megjelenik, ha egy teljes képernyős játék bekapcsolja a Ne zavarjanak módot.",
+      "cornerTopLeft": "Bal felső",
+      "cornerTopRight": "Jobb felső",
+      "cornerBottomLeft": "Bal alsó",
+      "cornerBottomRight": "Jobb alsó"
     },
     "schedule": {
       "miniBreaks": "Rövid szünetek:",
@@ -98,6 +105,10 @@
       "sonar": "Szonár",
       "doorbell": "Ajtócsengő",
       "flute": "Fuvola",
+      "windowCorners": "A szünet ablak sarkai",
+      "windowCornersInfo": "A teljes képernyős szünetekre nem vonatkozik.",
+      "squareCorners": "Szögletes",
+      "roundedCorners": "Lekerekített",
       "trayIcon": "Menüsáv ikon:",
       "colour": "Színes",
       "monochrome": "Egyszínű",

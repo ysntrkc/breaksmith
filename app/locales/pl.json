@@ -53,7 +53,14 @@
       "breakTextOn": "Włączony",
       "breakTextOff": "Wyłączony",
       "breakTextFixed": "Stały tekst",
-      "breakTextInfo": "Wpisz tekst wyświetlany podczas przerw"
+      "breakTextInfo": "Wpisz tekst wyświetlany podczas przerw",
+      "corner": "Róg ekranu",
+      "cornerInfo": "Reszta ekranu pozostaje wolna. Kliknięcia trafiają do aplikacji pod spodem, z wyjątkiem przycisków.",
+      "cornerDndInfo": "Pojawia się też, gdy gra pełnoekranowa włączy tryb Nie przeszkadzać.",
+      "cornerTopLeft": "Lewy górny",
+      "cornerTopRight": "Prawy górny",
+      "cornerBottomLeft": "Lewy dolny",
+      "cornerBottomRight": "Prawy dolny"
     },
     "schedule": {
       "miniBreaks": "Mikroprzerwy:",
@@ -100,6 +107,10 @@
       "sonar": "Sonar",
       "doorbell": "Dzwonek do drzwi",
       "flute": "Flet",
+      "windowCorners": "Rogi okna przerwy",
+      "windowCornersInfo": "Nie dotyczy przerw na pełnym ekranie.",
+      "squareCorners": "Proste",
+      "roundedCorners": "Zaokrąglone",
       "trayIcon": "Ikona w pasku:",
       "colour": "Kolorowa",
       "monochrome": "Monochromatyczna",

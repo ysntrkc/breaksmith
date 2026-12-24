@@ -5,7 +5,7 @@ use crate::platform;
 use crate::settings::Settings;
 use serde_json::{json, Value};
 use tauri::webview::Color;
-use tauri::{AppHandle, Manager, Theme, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{AppHandle, Manager, Monitor, Theme, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 const BRIDGE: &str = include_str!("../generated/bridge.js");
 
@@ -16,6 +16,52 @@ pub const PRESENCE: &str = "presence";
 pub const UPDATE: &str = "update";
 /// Never seen: it only makes the system prepare its web view.
 pub const WARM_UP: &str = "warm-up";
+
+/// The size of a break in a corner of the screen.
+const CORNER_BREAK: (f64, f64) = (420.0, 230.0);
+const MARGIN: f64 = 16.0;
+/// Pages round their corners themselves, see break.css. The blur behind them has to follow.
+#[cfg(target_os = "macos")]
+const RADIUS: f64 = 24.0;
+
+/// How a break is shown. It stays that way when the preferences change during the break.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Style {
+    pub in_corner: bool,
+    pub is_full: bool,
+    pub is_regular: bool,
+    pub is_rounded: bool,
+}
+
+impl Style {
+    pub fn read(settings: &Settings) -> Self {
+        let in_corner = settings.flag("breakInCorner");
+        // A regular window takes the focus, which a break in a corner must not do.
+        let is_regular = !in_corner && settings.flag("showBreaksAsRegularWindows");
+        let is_full = !in_corner && settings.flag("fullscreen");
+        // The system draws the frame of a regular window.
+        let is_rounded = !is_full && !is_regular && settings.flag("roundedBreakWindow");
+        Self { in_corner, is_full, is_regular, is_rounded }
+    }
+
+    fn page(self, page: &str, is_blank: bool) -> String {
+        let query: Vec<String> = [("blank", is_blank), ("corner", self.in_corner), ("rounded", self.is_rounded)]
+            .into_iter()
+            .filter(|(_, is_on)| *is_on)
+            .map(|(name, _)| format!("{name}=1"))
+            .collect();
+        if query.is_empty() { page.into() } else { format!("{page}?{}", query.join("&")) }
+    }
+}
+
+/// One window of a break.
+pub struct Rest<'a> {
+    pub label: &'a str,
+    pub page: &'a str,
+    pub color: &'a str,
+    pub style: Style,
+    pub is_blank: bool,
+}
 
 pub struct Look<'a> {
     pub settings: &'a Settings,
@@ -88,7 +134,12 @@ impl Look<'_> {
         monitors::move_to(window, area);
     }
 
-    /// A small window in the bottom right corner that takes no focus.
+    /// Small windows share the corner that the user chose for breaks.
+    fn chosen_corner(&self) -> &str {
+        if self.settings.flag("breakInCorner") { self.settings.text("breakCorner") } else { "" }
+    }
+
+    /// A small window in a corner that takes no focus.
     pub fn corner(&self, app: &AppHandle, monitors: &Monitors, label: &str, page: &str) -> tauri::Result<WebviewWindow> {
         // Closing takes a moment, so a window that is still there shows the new page itself.
         if let Some(window) = app.get_webview_window(label) {
@@ -114,19 +165,34 @@ impl Look<'_> {
         let builder = builder.resizable(true).min_inner_size(width, height).max_inner_size(width, height);
         let window = builder.build()?;
         if let Some(monitor) = monitors.get(monitors.current) {
-            monitors::place(&window, monitors::corner(monitor, width, height, 16.0));
+            monitors::place(&window, monitors::corner(monitor, self.chosen_corner(), width, height, MARGIN));
         }
         Ok(window)
     }
 
-    pub fn rest(&self, app: &AppHandle, label: &str, page: &str, color: &str, area: Area) -> tauri::Result<WebviewWindow> {
+    /// Where a break goes on a monitor.
+    pub fn rest_area(&self, monitor: &Monitor, style: Style) -> Area {
+        let whole = monitors::area(monitor);
+        if style.in_corner {
+            let (width, height) = CORNER_BREAK;
+            monitors::corner(monitor, self.chosen_corner(), width, height, MARGIN)
+        } else if style.is_full {
+            whole
+        } else {
+            let share = |name: &str| self.settings.number(name).clamp(0.1, 1.0);
+            whole.centered(whole.width * share("breakWindowWidth"), whole.height * share("breakWindowHeight"))
+        }
+    }
+
+    pub fn rest(&self, app: &AppHandle, rest: Rest, monitor: &Monitor) -> tauri::Result<WebviewWindow> {
         let settings = self.settings;
-        let is_regular = settings.flag("showBreaksAsRegularWindows");
+        let Rest { label, page, color, style, is_blank } = rest;
+        let is_regular = style.is_regular;
         let is_blurred = settings.flag("blurredBackground") && cfg!(target_os = "macos");
-        let is_transparent = !is_regular && (settings.flag("transparentMode") || is_blurred);
+        let is_transparent = !is_regular && (settings.flag("transparentMode") || is_blurred || style.is_rounded);
         let [_, red, green, blue] = u32::from_str_radix(color.trim_start_matches('#'), 16).unwrap_or(0x1D1F21).to_be_bytes();
         let mut builder = self
-            .builder(app, label, page)
+            .builder(app, label, &style.page(page, is_blank))
             .resizable(false)
             .decorations(is_regular)
             .shadow(is_regular)
@@ -143,14 +209,20 @@ impl Look<'_> {
         #[cfg(target_os = "macos")]
         if is_blurred {
             use tauri::window::{Effect, EffectState, EffectsBuilder};
+            let radius = if style.is_rounded { RADIUS } else { 0.0 };
             builder = builder.effects(
-                EffectsBuilder::new().effect(Effect::HudWindow).state(EffectState::Active).build(),
+                EffectsBuilder::new().effect(Effect::HudWindow).state(EffectState::Active).radius(radius).build(),
             );
         }
+        #[cfg(target_os = "linux")]
+        if style.in_corner {
+            let (width, height) = CORNER_BREAK;
+            builder = builder.resizable(true).min_inner_size(width, height).max_inner_size(width, height);
+        }
         let window = builder.build()?;
-        monitors::place(&window, area);
+        monitors::place(&window, self.rest_area(monitor, style));
         // Only a window that is marked as full screen gets above the bars of a Linux desktop.
-        if cfg!(target_os = "linux") && !is_regular && settings.flag("fullscreen") {
+        if cfg!(target_os = "linux") && !is_regular && style.is_full {
             window.set_fullscreen(true)?;
         }
         Ok(window)
@@ -160,5 +232,27 @@ impl Look<'_> {
 pub fn close(app: &AppHandle, label: &str) {
     if let Some(window) = app.get_webview_window(label) {
         let _ = window.destroy();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn page(changes: Value) -> String {
+        Style::read(&Settings::for_test(changes)).page("miniBreak.html", false)
+    }
+
+    #[test]
+    fn shows_breaks_the_way_the_settings_say() {
+        assert_eq!(page(json!({})), "miniBreak.html");
+        assert_eq!(page(json!({ "roundedBreakWindow": true })), "miniBreak.html?rounded=1");
+        assert_eq!(page(json!({ "roundedBreakWindow": true, "fullscreen": true })), "miniBreak.html");
+        assert_eq!(page(json!({ "roundedBreakWindow": true, "showBreaksAsRegularWindows": true })), "miniBreak.html");
+        let corner = json!({ "breakInCorner": true, "fullscreen": true, "showBreaksAsRegularWindows": true });
+        let style = Style::read(&Settings::for_test(corner));
+        assert_eq!(style, Style { in_corner: true, is_full: false, is_regular: false, is_rounded: false });
+        assert_eq!(style.page("longBreak.html", false), "longBreak.html?corner=1");
+        assert_eq!(page(json!({ "breakInCorner": true, "roundedBreakWindow": true })), "miniBreak.html?corner=1&rounded=1");
     }
 }

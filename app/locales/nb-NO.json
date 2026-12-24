@@ -113,6 +113,10 @@
       "sonar": "Sonar",
       "doorbell": "Dørklokke",
       "flute": "Fløyte",
+      "windowCorners": "Hjørnene på pausevinduet",
+      "windowCornersInfo": "Gjelder ikke for pauser i fullskjerm.",
+      "squareCorners": "Firkantede",
+      "roundedCorners": "Avrundede",
       "windChime": "Vindspill",
       "crystalGlass": "Krystallglass",
       "enableSounds": "Skru på lyder",
@@ -168,7 +172,14 @@
       "breakTextOn": "På",
       "breakTextOff": "Av",
       "breakTextFixed": "Fast tekst",
-      "breakTextInfo": "Skriv teksten som skal vises i pausene"
+      "breakTextInfo": "Skriv teksten som skal vises i pausene",
+      "corner": "Hjørne av skjermen",
+      "cornerInfo": "Resten av skjermen forblir ledig. Klikk går til appen under, unntatt på knappene.",
+      "cornerDndInfo": "Vises også når et spill i fullskjerm slår på «Ikke forstyrr».",
+      "cornerTopLeft": "Øverst til venstre",
+      "cornerTopRight": "Øverst til høyre",
+      "cornerBottomLeft": "Nederst til venstre",
+      "cornerBottomRight": "Nederst til høyre"
     },
     "nav": {
       "heart": "Elsker Breaksmith",

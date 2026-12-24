@@ -63,6 +63,7 @@ window.breaks = {
   onSkipRequest: callback => listen('request-skip-break', callback),
   onFinishRequest: callback => listen('request-finish-break', callback),
   onEnterManualAwait: callback => listen('enter-manual-await', callback),
+  setClickable: act('clickable'),
   signalLoaded: act('loaded'),
   sanitizeIdea
 }

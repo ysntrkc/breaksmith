@@ -177,6 +177,10 @@
       "sonar": "Sonar",
       "doorbell": "Uksekell",
       "flute": "Flööt",
+      "windowCorners": "Pausiakna nurgad",
+      "windowCornersInfo": "Ei kehti täisekraanil pausidele.",
+      "squareCorners": "Kandilised",
+      "roundedCorners": "Ümarad",
       "autumnBeBlessed": "Sügis olgu õnnistatud",
       "morningSwim": "Hommikune ujumine",
       "monochrome": "Mustvalge",
@@ -251,7 +255,14 @@
       "breakTextOn": "Sees",
       "breakTextOff": "Väljas",
       "breakTextFixed": "Kindel tekst",
-      "breakTextInfo": "Kirjuta tekst, mida pauside ajal näidata"
+      "breakTextInfo": "Kirjuta tekst, mida pauside ajal näidata",
+      "corner": "Ekraani nurgas",
+      "cornerInfo": "Ülejäänud ekraan jääb vabaks. Klõpsud lähevad all olevale rakendusele, välja arvatud nuppudel.",
+      "cornerDndInfo": "Ilmub ka siis, kui täisekraanil mäng lülitab sisse „Ära sega“ režiimi.",
+      "cornerTopLeft": "Üleval vasakul",
+      "cornerTopRight": "Üleval paremal",
+      "cornerBottomLeft": "All vasakul",
+      "cornerBottomRight": "All paremal"
     },
     "nav": {
       "theme": "Kujundus",

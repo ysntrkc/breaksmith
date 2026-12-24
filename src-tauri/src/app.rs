@@ -6,7 +6,7 @@ use crate::history::{History, Outcome, Rest};
 use crate::i18n::{Count, Texts};
 use crate::icon;
 use crate::images::{self, Backgrounds};
-use crate::monitors::{self, Monitors};
+use crate::monitors::Monitors;
 use crate::planner::{self, Elsewhere, Event, Kind, Planner, Step};
 use crate::sensors::{self, Sensors};
 use crate::settings::{self, Settings};
@@ -14,8 +14,8 @@ use crate::shuffled::Shuffled;
 use crate::sync::{Connection, Report, Sync};
 use crate::tray::{self, Offer, Tray};
 use crate::update::{self, Found};
-use crate::windows::{self, Look};
-use crate::{autostart, paths, platform, rhythm, shortcuts, sound, status};
+use crate::windows::{self, Look, Style};
+use crate::{autostart, clicks, paths, platform, rhythm, shortcuts, sound, status};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -62,6 +62,9 @@ pub fn now() -> i64 {
 struct Break {
     kind: Kind,
     id: i64,
+    style: Style,
+    /// One of the app's own windows was in use when the break came.
+    was_active: bool,
     idea: Value,
     started: Option<i64>,
     postponable: bool,
@@ -518,6 +521,11 @@ impl App {
                 self.change_danger(if is_done { -kind.danger() } else { kind.danger() });
                 self.finish_break(false, true);
             }
+            "clickable" if is_from_break => {
+                if let Some(window) = self.handle.get_webview_window(label) {
+                    clicks::keep_only(&window, clicks::read(value));
+                }
+            }
             "postpone-break" if is_from_break => {
                 crate::info!("postponement requested (source: {source})");
                 self.postpone_break();
@@ -632,16 +640,23 @@ impl App {
         };
 
         let monitors = Monitors::read(&self.handle);
-        let is_regular = self.settings.flag("showBreaksAsRegularWindows");
-        let chosen = monitors.chosen(&self.settings);
+        let style = Style::read(&self.settings);
+        let mut chosen = monitors.chosen(&self.settings);
         let content = monitors
             .content(&self.settings)
-            .filter(|content| !is_regular && self.settings.flag("allScreens") && chosen.contains(content));
+            .filter(|content| !style.is_regular && self.settings.flag("allScreens") && chosen.contains(content));
         let main = content.or(chosen.first().copied()).unwrap_or(0);
+        if style.in_corner {
+            // An empty card would say nothing.
+            chosen.retain(|index| content.is_none_or(|content| content == *index));
+            self.make_room_in_the_corner();
+        }
         let label = |index: usize| format!("break-{time}-{index}");
         self.running = Some(Break {
             kind,
             id: time,
+            style,
+            was_active: platform::is_active(&self.handle),
             idea,
             started: None,
             postponable: self.settings.flag(&kind.setting("Postpone")) && self.planner.postpones < limit,
@@ -660,20 +675,17 @@ impl App {
 
         let page = if kind == Kind::Mini { "miniBreak.html" } else { "longBreak.html" };
         let color = self.settings.text(&kind.setting("Color")).to_string();
-        let is_full = self.settings.flag("fullscreen");
         let mut opened = 0;
         for index in chosen {
             let Some(monitor) = monitors.get(index) else { continue };
-            let whole = monitors::area(monitor);
-            let area = if is_full {
-                whole
-            } else {
-                let share = |name: &str| self.settings.number(name).clamp(0.1, 1.0);
-                whole.centered(whole.width * share("breakWindowWidth"), whole.height * share("breakWindowHeight"))
+            let rest = windows::Rest {
+                label: &label(index),
+                page,
+                color: &color,
+                style,
+                is_blank: content.is_some_and(|content| content != index),
             };
-            let is_blank = content.is_some_and(|content| content != index);
-            let page = format!("{page}{}", if is_blank { "?blank=1" } else { "" });
-            let window = self.look().rest(&self.handle, &label(index), &page, &color, area);
+            let window = self.look().rest(&self.handle, rest, monitor);
             opened += self.report(window).is_some() as usize;
         }
         crate::info!("opened {opened} of {} monitors for the break", monitors.len());
@@ -681,6 +693,20 @@ impl App {
             self.finish_break(false, true);
         }
         self.update_tray();
+    }
+
+    /// The app below a break in a corner was in use until the click on a button.
+    fn took_focus_with_click(&self) -> bool {
+        let could_take = self.running.as_ref().is_some_and(|running| running.style.in_corner && !running.was_active);
+        could_take && platform::is_active(&self.handle)
+    }
+
+    /// The question about an update would lie below the break. It comes back after it.
+    fn make_room_in_the_corner(&mut self) {
+        if !self.is_installing && self.handle.get_webview_window(windows::UPDATE).is_some() {
+            windows::close(&self.handle, windows::UPDATE);
+            self.must_offer = true;
+        }
     }
 
     fn pick_idea(&mut self, kind: Kind) -> Value {
@@ -748,8 +774,8 @@ impl App {
         let is_first = running.shown.len() == 1;
         let kind = running.kind;
         crate::info!("{} break window loaded, showing it after {} ms", kind.name(), now() - running.id);
-        let is_full = self.settings.flag("fullscreen");
-        if self.settings.flag("showBreaksAsRegularWindows") {
+        let Style { is_full, is_regular, .. } = running.style;
+        if is_regular {
             let _ = window.show();
             let _ = window.set_focus();
             if is_full {
@@ -776,6 +802,7 @@ impl App {
 
     fn close_break(&mut self) {
         IS_LOCKED.store(false, Ordering::Relaxed);
+        let took_focus = self.took_focus_with_click();
         let Some(running) = self.running.take() else { return };
         if let Some(rest) = running.rest(now()) {
             self.save_break(&rest);
@@ -784,11 +811,11 @@ impl App {
         for label in &running.windows {
             windows::close(&self.handle, label);
         }
-        let is_kiosk = self.settings.flag("fullscreen") && self.settings.flag("useKioskMode");
+        let is_kiosk = running.style.is_full && self.settings.flag("useKioskMode");
         if is_kiosk {
             platform::use_kiosk(&self.handle, false);
         }
-        if is_kiosk || self.settings.flag("showBreaksAsRegularWindows") {
+        if is_kiosk || running.style.is_regular || took_focus {
             platform::give_back_focus(&self.handle);
         }
     }
@@ -1219,6 +1246,10 @@ impl App {
     }
 
     fn open_preferences(&mut self, section: &str) {
+        // The focus belongs here now, also when the break ends.
+        if let Some(running) = &mut self.running {
+            running.was_active = true;
+        }
         if let Some(window) = self.handle.get_webview_window(windows::PREFERENCES) {
             if !section.is_empty() {
                 self.emit("show-section", section);

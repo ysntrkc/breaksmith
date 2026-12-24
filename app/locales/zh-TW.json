@@ -53,7 +53,14 @@
       "breakTextOn": "開啟",
       "breakTextOff": "關閉",
       "breakTextFixed": "固定文字",
-      "breakTextInfo": "輸入休息時顯示的文字"
+      "breakTextInfo": "輸入休息時顯示的文字",
+      "corner": "螢幕角落",
+      "cornerInfo": "螢幕其餘部分保持可用。除了按鈕以外，點擊會傳到下方的應用程式。",
+      "cornerDndInfo": "全螢幕遊戲開啟「請勿打擾」時也會顯示。",
+      "cornerTopLeft": "左上",
+      "cornerTopRight": "右上",
+      "cornerBottomLeft": "左下",
+      "cornerBottomRight": "右下"
     },
     "schedule": {
       "miniBreaks": "小休息：",
@@ -97,6 +104,10 @@
       "sonar": "聲納",
       "doorbell": "門鈴",
       "flute": "長笛",
+      "windowCorners": "休息視窗的邊角",
+      "windowCornersInfo": "不適用於全螢幕休息。",
+      "squareCorners": "直角",
+      "roundedCorners": "圓角",
       "trayIcon": "選單列圖示：",
       "colour": "色彩",
       "monochrome": "單色",

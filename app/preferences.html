@@ -215,6 +215,22 @@
           <label data-i18next="preferences.theme.transparentMode" for="enableTransparency"></label>
           <input type="checkbox" role="switch" value="transparentMode" id="enableTransparency">
         </div>
+        <div class="row">
+          <div>
+            <span id="windowCornersTitle" data-i18next="preferences.theme.windowCorners"></span>
+            <p data-i18next="preferences.theme.windowCornersInfo"></p>
+          </div>
+          <div class="choices" role="radiogroup" aria-labelledby="windowCornersTitle">
+            <label class="choice square" for="squareCorners">
+              <input type="radio" value="false" name="roundedBreakWindow" id="squareCorners">
+              <span data-i18next="preferences.theme.squareCorners"></span>
+            </label>
+            <label class="choice round" for="roundedCorners">
+              <input type="radio" value="true" name="roundedBreakWindow" id="roundedCorners">
+              <span data-i18next="preferences.theme.roundedCorners"></span>
+            </label>
+          </div>
+        </div>
       </div>
       <div class="group">
         <h2 data-i18next="preferences.theme.sounds" data-plain></h2>
@@ -382,12 +398,40 @@
           <span data-i18next="preferences.settings.showBreaksIn" data-plain></span>
           <div class="choices">
             <label class="choice" for="window">
-              <input type="radio" value="false" name="fullscreen" id="window">
+              <input type="radio" value="window" name="breakPlace" id="window">
               <span data-i18next="preferences.settings.window"></span>
             </label>
             <label class="choice" for="fullscreen">
-              <input type="radio" value="true" name="fullscreen" id="fullscreen">
+              <input type="radio" value="fullscreen" name="breakPlace" id="fullscreen">
               <span data-i18next="preferences.settings.fullscreen"></span>
+            </label>
+            <label class="choice" for="corner">
+              <input type="radio" value="corner" name="breakPlace" id="corner">
+              <span id="cornerName" data-i18next="preferences.settings.corner"></span>
+            </label>
+          </div>
+        </div>
+        <div class="row corner-choice hidden">
+          <div>
+            <p data-i18next="preferences.settings.cornerInfo"></p>
+            <p class="darwin-hidden linux-hidden" data-i18next="preferences.settings.cornerDndInfo"></p>
+          </div>
+          <div class="screen" dir="ltr" role="radiogroup" aria-labelledby="cornerName">
+            <label class="top-left" for="cornerTopLeft">
+              <input type="radio" value="top-left" name="breakCorner" id="cornerTopLeft">
+              <span data-i18next="preferences.settings.cornerTopLeft"></span>
+            </label>
+            <label class="top-right" for="cornerTopRight">
+              <input type="radio" value="top-right" name="breakCorner" id="cornerTopRight">
+              <span data-i18next="preferences.settings.cornerTopRight"></span>
+            </label>
+            <label class="bottom-left" for="cornerBottomLeft">
+              <input type="radio" value="bottom-left" name="breakCorner" id="cornerBottomLeft">
+              <span data-i18next="preferences.settings.cornerBottomLeft"></span>
+            </label>
+            <label class="bottom-right" for="cornerBottomRight">
+              <input type="radio" value="bottom-right" name="breakCorner" id="cornerBottomRight">
+              <span data-i18next="preferences.settings.cornerBottomRight"></span>
             </label>
           </div>
         </div>

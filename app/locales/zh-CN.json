@@ -54,7 +54,14 @@
       "breakTextOn": "开启",
       "breakTextOff": "关闭",
       "breakTextFixed": "固定文字",
-      "breakTextInfo": "输入休息时显示的文字"
+      "breakTextInfo": "输入休息时显示的文字",
+      "corner": "屏幕角落",
+      "cornerInfo": "屏幕其余部分保持可用。除按钮外，点击会传到下方的应用。",
+      "cornerDndInfo": "全屏游戏开启勿扰模式时也会显示。",
+      "cornerTopLeft": "左上",
+      "cornerTopRight": "右上",
+      "cornerBottomLeft": "左下",
+      "cornerBottomRight": "右下"
     },
     "schedule": {
       "miniBreaks": "小憩：",
@@ -99,6 +106,10 @@
       "sonar": "声呐",
       "doorbell": "门铃",
       "flute": "长笛",
+      "windowCorners": "休息窗口的边角",
+      "windowCornersInfo": "不适用于全屏休息。",
+      "squareCorners": "直角",
+      "roundedCorners": "圆角",
       "trayIcon": "菜单栏（托盘）图标：",
       "colour": "彩色",
       "monochrome": "单色",

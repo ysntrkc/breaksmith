@@ -47,6 +47,10 @@
       "sonar": "सोनार",
       "doorbell": "दरवाज़े की घंटी",
       "flute": "बाँसुरी",
+      "windowCorners": "ब्रेक विंडो के कोने",
+      "windowCornersInfo": "फुल स्क्रीन ब्रेक पर लागू नहीं होता।",
+      "squareCorners": "चौकोर",
+      "roundedCorners": "गोल",
       "snowWhite": "बर्फ सा सफ़ेद",
       "monochrome": "एक रंग का",
       "colour": "रंग",
@@ -116,7 +120,14 @@
       "breakTextOn": "चालू",
       "breakTextOff": "बंद",
       "breakTextFixed": "तय टेक्स्ट",
-      "breakTextInfo": "ब्रेक के दौरान दिखाने के लिए टेक्स्ट लिखें"
+      "breakTextInfo": "ब्रेक के दौरान दिखाने के लिए टेक्स्ट लिखें",
+      "corner": "स्क्रीन का कोना",
+      "cornerInfo": "बाकी स्क्रीन खाली रहती है। बटनों को छोड़कर बाकी क्लिक नीचे वाले ऐप पर जाते हैं।",
+      "cornerDndInfo": "तब भी दिखता है जब फुल स्क्रीन गेम डू नॉट डिस्टर्ब चालू कर देता है।",
+      "cornerTopLeft": "ऊपर बाएँ",
+      "cornerTopRight": "ऊपर दाएँ",
+      "cornerBottomLeft": "नीचे बाएँ",
+      "cornerBottomRight": "नीचे दाएँ"
     },
     "nav": {
       "heart": "Breaksmith पसंद",

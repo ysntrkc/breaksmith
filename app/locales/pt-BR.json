@@ -53,7 +53,14 @@
       "breakTextOn": "Ativado",
       "breakTextOff": "Desativado",
       "breakTextFixed": "Texto fixo",
-      "breakTextInfo": "Escreva o texto que será mostrado durante as pausas"
+      "breakTextInfo": "Escreva o texto que será mostrado durante as pausas",
+      "corner": "Canto da tela",
+      "cornerInfo": "O resto da tela fica livre. Os cliques vão para o aplicativo embaixo, exceto nos botões.",
+      "cornerDndInfo": "Também aparece quando um jogo em tela cheia ativa o modo Não Perturbe.",
+      "cornerTopLeft": "Superior esquerdo",
+      "cornerTopRight": "Superior direito",
+      "cornerBottomLeft": "Inferior esquerdo",
+      "cornerBottomRight": "Inferior direito"
     },
     "schedule": {
       "miniBreaks": "Mini Pausas:",
@@ -97,6 +104,10 @@
       "sonar": "Sonar",
       "doorbell": "Campainha",
       "flute": "Flauta",
+      "windowCorners": "Cantos da janela de pausa",
+      "windowCornersInfo": "Não se aplica às pausas em tela cheia.",
+      "squareCorners": "Retos",
+      "roundedCorners": "Arredondados",
       "trayIcon": "Ícone da barra de menu:",
       "colour": "Cor",
       "monochrome": "Monocromático",

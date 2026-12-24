@@ -685,6 +685,61 @@ input[type="radio"] {
   color: var(--main-color);
 }
 
+.choice.square::before,
+.choice.round::before {
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-inline-end: 0;
+  box-sizing: border-box;
+  content: "";
+  height: 12px;
+  margin-inline-end: 8px;
+  width: 12px;
+}
+
+.choice.round::before {
+  border-start-start-radius: 9px;
+}
+
+.screen {
+  background: var(--field-bg);
+  border: 2px solid var(--muted-color);
+  border-radius: 9px;
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  gap: 12px 28px;
+  grid-template-columns: repeat(2, 1fr);
+  height: 92px;
+  padding: 6px;
+  width: 148px;
+}
+
+.screen label {
+  background: var(--off-color);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.screen label:hover {
+  background: var(--muted-color);
+}
+
+.screen label:has(:checked) {
+  background: var(--accent-color);
+}
+
+/* Only for screen readers, the place says it. */
+.screen span {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .sounds {
   column-gap: 32px;
   display: grid;
@@ -960,6 +1015,7 @@ button:active {
 button:focus-visible,
 input[type="checkbox"]:focus-visible,
 .choice:has(:focus-visible),
+.screen label:has(:focus-visible),
 .swatch:has(:focus-visible)::before,
 .stepper input:focus-visible,
 #fixedText:focus-visible,

@@ -54,7 +54,14 @@
       "breakTextOn": "Zapnutý",
       "breakTextOff": "Vypnutý",
       "breakTextFixed": "Vlastný text",
-      "breakTextInfo": "Napíšte text, ktorý sa má zobrazovať počas prestávok"
+      "breakTextInfo": "Napíšte text, ktorý sa má zobrazovať počas prestávok",
+      "corner": "Roh obrazovky",
+      "cornerInfo": "Zvyšok obrazovky zostane voľný. Kliknutia mimo tlačidiel prejdú do aplikácie pod oknom.",
+      "cornerDndInfo": "Zobrazí sa aj vtedy, keď hra na celú obrazovku zapne režim Nerušiť.",
+      "cornerTopLeft": "Vľavo hore",
+      "cornerTopRight": "Vpravo hore",
+      "cornerBottomLeft": "Vľavo dole",
+      "cornerBottomRight": "Vpravo dole"
     },
     "schedule": {
       "miniBreaks": "Krátke prestávky:",
@@ -100,6 +107,10 @@
       "sonar": "Sonar",
       "doorbell": "Domový zvonček",
       "flute": "Flauta",
+      "windowCorners": "Rohy okna prestávky",
+      "windowCornersInfo": "Neplatí pre prestávky na celú obrazovku.",
+      "squareCorners": "Hranaté",
+      "roundedCorners": "Zaoblené",
       "silence": "Ticho",
       "trayIcon": "Ikona v Systémovej lište:",
       "colour": "Farebná",

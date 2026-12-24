@@ -48,6 +48,10 @@
       "sonar": "Sonar",
       "doorbell": "Sonerie",
       "flute": "Flaut",
+      "windowCorners": "Colțurile ferestrei de pauză",
+      "windowCornersInfo": "Nu se aplică pauzelor pe ecran complet.",
+      "squareCorners": "Drepte",
+      "roundedCorners": "Rotunjite",
       "trayIcon": "Pictograma barei de meniu:",
       "colour": "Culoare",
       "monochrome": "Monocrom",
@@ -104,7 +108,14 @@
       "breakTextOn": "Pornit",
       "breakTextOff": "Oprit",
       "breakTextFixed": "Text fix",
-      "breakTextInfo": "Scrieți textul afișat în timpul pauzelor"
+      "breakTextInfo": "Scrieți textul afișat în timpul pauzelor",
+      "corner": "Colțul ecranului",
+      "cornerInfo": "Restul ecranului rămâne liber. Clicurile ajung la aplicația de dedesubt, cu excepția celor pe butoane.",
+      "cornerDndInfo": "Apare și când un joc pe ecran complet activează modul Nu deranja.",
+      "cornerTopLeft": "Stânga sus",
+      "cornerTopRight": "Dreapta sus",
+      "cornerBottomLeft": "Stânga jos",
+      "cornerBottomRight": "Dreapta jos"
     },
     "schedule": {
       "miniBreaks": "Pauze scurte:",
