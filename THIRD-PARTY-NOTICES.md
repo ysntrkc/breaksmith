@@ -12,7 +12,6 @@ Breaksmith is based on [Stretchly](https://github.com/hovancik/stretchly) 1.23.0
 - `silence` by [parcodeisuoni](http://freesound.org/people/parcodeisuoni/), [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/)
 - `wind-chime` by [GnoteSoundz](http://freesound.org/people/GnoteSoundz/), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
 - `tic-toc` by [magundah14](http://freesound.org/people/magundah14/), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/)
-- `reverie` by Seemant Chandra (instagram: piyush.x_x). Stretchly credits the author but states no separate license for this file.
 
 ## Fonts
 

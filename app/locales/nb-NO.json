@@ -119,7 +119,6 @@
       "trayIconStyleDefault": "Standard",
       "trayIconStyleTime": "Tid til neste pause",
       "trayIconStyleProgress": "Fremdrift mot neste pause",
-      "reverie": "Dagdrøm",
       "silence": "Stillhet"
     },
     "schedule": {

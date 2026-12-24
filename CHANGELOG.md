@@ -35,6 +35,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 
 ### Removed
 - Stretchly's Sync Preferences window and Microsoft Store packaging
+- the Reverie sound, because its license is not known; settings that used it play Crystal Glass, or your own `reverie.wav` if you added one
 
 ## [1.23.0] - 2026-12-24
 ### Added
