@@ -191,9 +191,6 @@
     "hours_one": "{{count}} oras",
     "hours_other": "{{count}} oras"
   },
-  "process": {
-    "newVersionAvailable": "Bagong bersyon ay magagamit!"
-  },
   "welcome": {
     "title": "Welcome sa Breaksmith",
     "breakTimeReminderApp": "Ang app ng paalala sa oras ng pahinga",
@@ -480,5 +477,13 @@
     "restarted": "Nagsimula ulit ang timer ng pahinga.",
     "wasAtDesk": "Nasa mesa ako",
     "askFirst": "Itanong muna kung nasa mesa ako"
+  },
+  "update": {
+    "available": "Handa na ang Breaksmith {{version}}",
+    "details": "Ilang segundo lang ang pag-update at mananatili ang iyong mga setting.",
+    "install": "Mag-update at mag-restart",
+    "later": "Mamaya",
+    "installing": "Nag-a-update…",
+    "failed": "Hindi ma-install ang update. Maaari mo rin itong i-download."
   }
 }

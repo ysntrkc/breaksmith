@@ -44,9 +44,6 @@
     "importStretchly": "Uvozi nastavitve Stretchly",
     "importFailed": "Nastavitev Stretchly ni bilo mogoče uvoziti."
   },
-  "process": {
-    "newVersionAvailable": "Nova različica na voljo!"
-  },
   "utils": {
     "inAbout": "čez približno {{count}}",
     "remaining": "{{count}} preostane",
@@ -562,5 +559,13 @@
     "restarted": "Odštevanje do premora se je začelo znova.",
     "wasAtDesk": "Bil(a) sem za mizo",
     "askFirst": "Najprej vprašaj, ali sem za mizo"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} je pripravljen",
+    "details": "Posodobitev traja nekaj sekund in ohrani vaše nastavitve.",
+    "install": "Posodobi in znova zaženi",
+    "later": "Pozneje",
+    "installing": "Posodabljanje…",
+    "failed": "Posodobitve ni bilo mogoče namestiti. Prenesete jo lahko tudi sami."
   }
 }

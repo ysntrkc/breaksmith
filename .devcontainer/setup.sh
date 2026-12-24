@@ -5,5 +5,4 @@ nvm install
 nvm alias default "$(nvm current)"
 npm i -g npm
 npm ci
-npx install-electron
-npm rebuild node-desktop-idle-v2
+curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal

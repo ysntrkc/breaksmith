@@ -3,5 +3,13 @@
     "heart": {
       "supportStretchly": "Babestu Breaksmith"
     }
+  },
+  "update": {
+    "available": "Breaksmith {{version}} prest dago",
+    "details": "Eguneraketak segundo batzuk behar ditu, eta zure ezarpenak gordetzen ditu.",
+    "install": "Eguneratu eta berrabiarazi",
+    "later": "Geroago",
+    "installing": "Eguneratzen…",
+    "failed": "Ezin izan da eguneraketa instalatu. Zeuk ere deskarga dezakezu."
   }
 }

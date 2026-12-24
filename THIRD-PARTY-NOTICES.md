@@ -22,8 +22,8 @@ Breaksmith is based on [Stretchly](https://github.com/hovancik/stretchly) 1.23.0
 
 ## Installer
 
-The Windows installer uses the EnVar NSIS plug-in, zlib license. See [EnVar-LICENSE.txt](build/x86-unicode/EnVar-LICENSE.txt).
+The Windows installer uses the EnVar NSIS plug-in, zlib license. See [EnVar-LICENSE.txt](src-tauri/nsis/plugins/EnVar-LICENSE.txt).
 
-## npm packages and Electron
+## Libraries
 
-Runtime npm packages are under the MIT, ISC, BSD, Apache-2.0, BlueOak-1.0.0, Unlicense or MPL-2.0/Apache-2.0 licenses. Each package's license file ships inside the application. Electron and Chromium notices are in `LICENSE.electron.txt` and `LICENSES.chromium.html` next to the executable.
+The licenses of the Rust crates and npm packages in the app are in `LICENSES.txt`, which is installed with it. `npm run build` writes that file to `src-tauri/generated`.

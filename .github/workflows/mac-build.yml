@@ -3,57 +3,71 @@ name: Mac build
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+    secrets:
+      TAURI_SIGNING_PRIVATE_KEY:
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+        - { processor: apple-silicon, name: arm64, target: aarch64-apple-darwin }
+        - { processor: intel, name: x64, target: x86_64-apple-darwin }
+      fail-fast: false
+    env:
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
     steps:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Setup build environment
       uses: ./.github/actions/setup-build
-    - name: Build disk images
-      run: node_modules/.bin/electron-builder build --mac --publish=${{ startsWith(github.ref, 'refs/tags/v') && 'always' || 'never' }}
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # The ad hoc signature needs no certificate, so pull requests can have it too.
-        CSC_FOR_PULL_REQUEST: true
-    - name: Smoke test the app from the disk image
+      with:
+        target: ${{ matrix.target }}
+    - name: Build disk image
       run: |
-        hdiutil attach dist/*-mac-arm64.dmg -mountpoint /tmp/breaksmith-dmg -nobrowse
+        npx tauri build --target ${{ matrix.target }} --bundles app,dmg ${{ inputs.release && '--config src-tauri/release.conf.json' || '' }}
+        name=Breaksmith-$(node -p "require('./package.json').version")-mac-${{ matrix.name }}
+        mkdir -p out
+        cd src-tauri/target/${{ matrix.target }}/release/bundle
+        cp dmg/*.dmg "$GITHUB_WORKSPACE/out/$name.dmg"
+        if [ -f macos/*.sig ]; then
+          cp macos/*.app.tar.gz "$GITHUB_WORKSPACE/out/$name.app.tar.gz"
+          cp macos/*.app.tar.gz.sig "$GITHUB_WORKSPACE/out/$name.app.tar.gz.sig"
+        fi
+    - name: Smoke test the app from the disk image
+      if: matrix.name == 'arm64'
+      run: |
+        hdiutil attach out/*.dmg -mountpoint /tmp/breaksmith-dmg -nobrowse
         cp -R /tmp/breaksmith-dmg/Breaksmith.app /Applications/
         hdiutil detach /tmp/breaksmith-dmg
         codesign --verify --deep --strict --verbose=2 /Applications/Breaksmith.app
         open /Applications/Breaksmith.app
-        sleep 20
-        log=$(find ~/Library -path '*Breaksmith*' -name main.log 2>/dev/null | head -1)
+        sleep 10
+        log=~/Library/Logs/Breaksmith/main.log
         cat "$log"
         pgrep -x Breaksmith
         grep -q 'loading default break ideas' "$log"
         # Reading the Focus state fails on runners, which have no Focus settings.
         if grep '\[error\]' "$log" | grep -v 'DND detection error'; then exit 1; fi
         pkill -x Breaksmith
-    - name: Report sizes
-      run: |
-        ls -lh dist/*.dmg
-        du -sh dist/mac-arm64/Breaksmith.app dist/mac/Breaksmith.app
-    - name: Upload Apple Silicon version
+        ls -lh out
+        du -sh /Applications/Breaksmith.app
+    - name: Upload disk image
       uses: actions/upload-artifact@v6
       with:
-        name: breaksmith-mac-apple-silicon
-        path: dist/*-mac-arm64.dmg
-        if-no-files-found: error
-        retention-days: 30
-    - name: Upload Intel version
-      uses: actions/upload-artifact@v6
-      with:
-        name: breaksmith-mac-intel
-        path: dist/*-mac-x64.dmg
+        name: breaksmith-mac-${{ matrix.processor }}
+        path: out/*
         if-no-files-found: error
         retention-days: 30

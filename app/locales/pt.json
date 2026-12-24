@@ -43,9 +43,6 @@
     "importStretchly": "Importar definições do Stretchly",
     "importFailed": "Não foi possível importar as definições do Stretchly."
   },
-  "process": {
-    "newVersionAvailable": "Nova versão disponível!"
-  },
   "utils": {
     "inAbout": "em aproximadamente {{count}}",
     "remaining": "{{count}} restantes",
@@ -531,5 +528,13 @@
     "restarted": "O temporizador de pausas recomeçou.",
     "wasAtDesk": "Estava à secretária",
     "askFirst": "Perguntar primeiro se estou à secretária"
+  },
+  "update": {
+    "available": "O Breaksmith {{version}} está pronto",
+    "details": "A atualização demora alguns segundos e mantém as suas definições.",
+    "install": "Atualizar e reiniciar",
+    "later": "Mais tarde",
+    "installing": "A atualizar…",
+    "failed": "Não foi possível instalar a atualização. Também pode transferi-la manualmente."
   }
 }

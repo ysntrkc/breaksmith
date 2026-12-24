@@ -21,7 +21,7 @@ Breaksmith can be installed next to Stretchly. It has its own settings folder, a
 
 ## Install on Windows
 
-Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/breaksmith/releases). It is about 105 MB, most of which is Electron. The installer is not signed, so Windows SmartScreen may ask you to confirm it.
+Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/breaksmith/releases). It is about 7 MB. Breaksmith needs Microsoft Edge WebView2, which is part of Windows 11 and current Windows 10; the installer downloads it if it is missing. The installer is not signed, so Windows SmartScreen may ask you to confirm it.
 
 Until the first release is out, or to try the latest changes, open a [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run and download `breaksmith-setup`, or `breaksmith-portable` to run it without installing. This needs a GitHub account.
 
@@ -31,7 +31,11 @@ Until the first release is out, or to try the latest changes, open a [Windows bu
 2. Open the file and drag Breaksmith to Applications.
 3. Open Breaksmith. The app is not notarized by Apple, so macOS blocks it the first time. Close the message, go to System Settings → Privacy & Security, scroll down and click **Open Anyway** next to Breaksmith.
 
-Breaksmith lives in the menu bar and has no Dock icon. Breaks do not detect a playing video on a Mac yet, so the "Are you at your desk?" question can appear while you watch one.
+Breaksmith lives in the menu bar and has no Dock icon.
+
+## Updates
+
+When a new version is out, Breaksmith asks whether to install it, marks its icon with a dot and adds an item to its menu. One click downloads the update, checks its signature, installs it and restarts Breaksmith. The portable version opens the download page instead.
 
 ## Settings
 
@@ -41,21 +45,25 @@ A changed duration applies from the next scheduled break.
 
 ## Development
 
-Use the Node.js version in `.nvmrc`.
+The app is written in Rust with [Tauri](https://tauri.app) (`src-tauri`); its windows are HTML pages (`app`, `ui`). Use the Node.js version in `.nvmrc`, a stable [Rust](https://rustup.rs) and the [system libraries Tauri needs](https://tauri.app/start/prerequisites/). On Linux, also install `libasound2-dev`.
 
 ```sh
 npm install
-npm start      # run the app
-npm test       # run the tests
-npm run lint   # check the code style
-npm run dist   # build installers into dist/
+npm start           # run the app
+npm test            # test the pages and translations
+npm run test:rust   # test the app
+npm run lint        # check the code style
+npm run build       # build installers into src-tauri/target/release/bundle/
 ```
 
-Pushing a `v*` tag builds the Windows and Mac installers and attaches them to a draft release.
+### Releases
+
+1. Set the same version in `package.json` and `src-tauri/Cargo.toml`, and push a `v*` tag. This builds the Windows and Mac versions and attaches them to a draft release.
+2. Try the draft, then publish it. Installed apps are offered the update from then on.
+
+Updates are signed. The private key is only in the repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` and with the maintainer; the public key is in `src-tauri/tauri.conf.json`. Installed apps accept no update signed with another key, so keep a backup of it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
-
-To take in newer Stretchly versions, merge its `trunk` branch. Internal names such as `window.stretchly` and the `Stretchly:` log prefix are kept in the code to make those merges easier.
 
 ## Contact
 

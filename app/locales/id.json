@@ -119,9 +119,6 @@
     "importStretchly": "Impor pengaturan Stretchly",
     "importFailed": "Pengaturan Stretchly tidak dapat diimpor."
   },
-  "process": {
-    "newVersionAvailable": "Versi baru tersedia!"
-  },
   "utils": {
     "inAbout": "dalam sekitar {{count}}",
     "remaining": "{{count}} tersisa",
@@ -535,5 +532,13 @@
     "restarted": "Pengatur waktu istirahat dimulai dari awal.",
     "wasAtDesk": "Saya tadi di meja",
     "askFirst": "Tanyakan dulu apakah saya di meja"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} siap",
+    "details": "Pembaruan hanya butuh beberapa detik dan setelan Anda tetap tersimpan.",
+    "install": "Perbarui dan mulai ulang",
+    "later": "Nanti",
+    "installing": "Memperbarui…",
+    "failed": "Pembaruan tidak dapat dipasang. Anda juga dapat mengunduhnya sendiri."
   }
 }
