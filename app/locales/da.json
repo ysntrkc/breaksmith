@@ -87,7 +87,17 @@
       "transparentMode": "Aktiver gennemsigtighed",
       "crystalGlass": "Krystalglas",
       "windChime": "vindspil",
-      "ticToc": "Tik-Tak"
+      "ticToc": "Tik-Tak",
+      "harp": "Harpe",
+      "koto": "Koto",
+      "bell": "Klokke",
+      "cloud": "Sky",
+      "temple": "Tempel",
+      "calm": "Rolig",
+      "sparkle": "Glimt",
+      "sonar": "Sonar",
+      "doorbell": "Dørklokke",
+      "flute": "Fløjte"
     },
     "about": {
       "tagline": "Pause påmindelses app",

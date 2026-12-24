@@ -71,6 +71,18 @@
       "basedOn": "Базирано на",
       "supportOriginal": "Поддржете го развивачот на Stretchly",
       "uiDesignBy": "Оригинален дизајн на интерфејсот:"
+    },
+    "theme": {
+      "harp": "Харфа",
+      "koto": "Кото",
+      "bell": "Ѕвоно",
+      "cloud": "Облак",
+      "temple": "Храм",
+      "calm": "Смиреност",
+      "sparkle": "Сјај",
+      "sonar": "Сонар",
+      "doorbell": "Ѕвоно на врата",
+      "flute": "Флејта"
     }
   },
   "break": {

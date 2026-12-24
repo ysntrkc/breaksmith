@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'path'
 import { expect } from 'vitest'
 
@@ -7,6 +7,8 @@ const jsonDirectory = join(__dirname, '../app/locales')
 function getJsonFiles (dir) {
   return readdirSync(dir).filter(file => file.endsWith('.json'))
 }
+
+const sounds = ['harp', 'koto', 'bell', 'cloud', 'temple', 'calm', 'sparkle', 'sonar', 'doorbell', 'flute']
 
 describe('Translations files', () => {
   const jsonFiles = getJsonFiles(jsonDirectory)
@@ -24,6 +26,14 @@ describe('Translations files', () => {
 
   const translation = language => JSON.parse(readFileSync(join(jsonDirectory, `${language}.json`), 'utf8'))
   const preferencesHtml = readFileSync(join(__dirname, '../app/preferences.html'), 'utf8')
+
+  it('every sound in Preferences has a file', () => {
+    const values = [...preferencesHtml.matchAll(/name="longBreakEndSound"/g)].length
+    const files = [...preferencesHtml.matchAll(/value="([^"]+)" name="longBreakEndSound"/g)].map(([, sound]) => sound)
+    expect(files).toHaveLength(values)
+    files.forEach(sound => expect(existsSync(join(__dirname, `../app/audio/${sound}.wav`)), sound).toBe(true))
+  })
+
   const languages = preferencesHtml.match(/<select name="language"[^]*?<\/select>/)[0]
     .matchAll(/<option value="([^"]+)"/g)
 
@@ -36,7 +46,8 @@ describe('Translations files', () => {
         allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
         advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
         presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
-        presence.askFirst, update.details, update.install, update.later, update.installing, update.failed
+        presence.askFirst, update.details, update.install, update.later, update.installing, update.failed,
+        ...sounds.map(sound => preferences.theme[sound])
       ]
       texts.forEach(text => expect(text).toBeTruthy())
       expect(update.available).toContain('{{version}}')
@@ -47,4 +58,12 @@ describe('Translations files', () => {
       }
     })
   }
+})
+
+describe('Version', () => {
+  it('is the same for the app and the packages', () => {
+    const { version } = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf8'))
+    const cargo = readFileSync(join(__dirname, '../src-tauri/Cargo.toml'), 'utf8')
+    expect(cargo).toContain(`version = "${version}"`)
+  })
 })

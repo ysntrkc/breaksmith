@@ -69,6 +69,18 @@
       "basedOn": "පදනම් වූයේ:",
       "supportOriginal": "Stretchly සංවර්ධකයාට සහාය වන්න",
       "uiDesignBy": "මුල් UI නිර්මාණය:"
+    },
+    "theme": {
+      "harp": "හාප්",
+      "koto": "කොටෝ",
+      "bell": "සීනුව",
+      "cloud": "වලාකුළ",
+      "temple": "දේවාලය",
+      "calm": "සන්සුන්",
+      "sparkle": "දිලිසීම",
+      "sonar": "සෝනාර්",
+      "doorbell": "දොර සීනුව",
+      "flute": "බටනලාව"
     }
   },
   "advancedPreferences": {
