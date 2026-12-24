@@ -122,9 +122,6 @@
     "importStretchly": "Importēt Stretchly iestatījumus",
     "importFailed": "Stretchly iestatījumus neizdevās importēt."
   },
-  "process": {
-    "newVersionAvailable": "Pieejama jauna versija!"
-  },
   "preferences": {
     "theme": {
       "windChime": "Vēja zvani",
@@ -334,5 +331,13 @@
     "restarted": "Pārtraukumu taimeris sākās no jauna.",
     "wasAtDesk": "Es biju pie galda",
     "askFirst": "Vispirms jautāt, vai esmu pie galda"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} ir gatavs",
+    "details": "Atjaunināšana ilgst dažas sekundes, un iestatījumi saglabājas.",
+    "install": "Atjaunināt un restartēt",
+    "later": "Vēlāk",
+    "installing": "Notiek atjaunināšana…",
+    "failed": "Atjauninājumu neizdevās instalēt. Varat to arī lejupielādēt pats."
   }
 }

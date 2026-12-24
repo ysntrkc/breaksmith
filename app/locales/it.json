@@ -193,9 +193,6 @@
     "remaining": "{{count}} rimanenti",
     "inAbout": "fra circa {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "È disponibile una nuova versione!"
-  },
   "welcome": {
     "title": "Benvenuto/a in Breaksmith",
     "breakTimeReminderApp": "L'app che ti ricorda quando prenderti una pausa",
@@ -521,5 +518,13 @@
     "restarted": "Il timer delle pause è ripartito da capo.",
     "wasAtDesk": "Ero alla scrivania",
     "askFirst": "Chiedi prima se sono alla scrivania"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} è pronto",
+    "details": "L'aggiornamento richiede pochi secondi e mantiene le tue impostazioni.",
+    "install": "Aggiorna e riavvia",
+    "later": "Più tardi",
+    "installing": "Aggiornamento in corso…",
+    "failed": "Impossibile installare l'aggiornamento. Puoi anche scaricarlo manualmente."
   }
 }

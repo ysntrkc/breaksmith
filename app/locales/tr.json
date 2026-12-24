@@ -117,9 +117,6 @@
       "loveStretchly": "Breaksmith'i seviyor musunuz?"
     }
   },
-  "process": {
-    "newVersionAvailable": "Yeni sürüm çıktı!"
-  },
   "welcome": {
     "title": "Breaksmith'e hoş geldiniz",
     "breakTimeReminderApp": "Mola hatırlatıcı uygulama",
@@ -524,5 +521,13 @@
     "restarted": "Mola sayacı baştan başladı.",
     "wasAtDesk": "Masadaydım",
     "askFirst": "Önce masada olup olmadığımı sor"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} hazır",
+    "details": "Güncelleme birkaç saniye sürer, ayarların olduğu gibi kalır.",
+    "install": "Güncelle ve yeniden başlat",
+    "later": "Daha sonra",
+    "installing": "Güncelleniyor…",
+    "failed": "Güncelleme kurulamadı. İstersen kendin de indirebilirsin."
   }
 }

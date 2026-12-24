@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Breaksmith",
+  "mainBinaryName": "Breaksmith",
+  "identifier": "io.github.ysntrkc.breaksmith",
+  "build": {
+    "beforeBuildCommand": "npm run build:ui",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "macOSPrivateApi": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "app",
+      "dmg"
+    ],
+    "icon": [
+      "../build/icon.png",
+      "../build/icon.icns",
+      "../build/icon.ico"
+    ],
+    "publisher": "ysntrkc",
+    "category": "HealthcareAndFitness",
+    "copyright": "AGPL-3.0, based on Stretchly by Jan Hovancik",
+    "shortDescription": "The break time reminder app",
+    "homepage": "https://github.com/ysntrkc/breaksmith",
+    "resources": {
+      "../LICENSE": "licenses/LICENSE",
+      "../LICENSE-STRETCHLY": "licenses/LICENSE-STRETCHLY",
+      "../THIRD-PARTY-NOTICES.md": "licenses/THIRD-PARTY-NOTICES.md"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "Turkish"
+        ],
+        "installerIcon": "../build/icon.ico",
+        "sidebarImage": "../build/installerSidebar.bmp",
+        "installerHooks": "nsis/hooks.nsh"
+      }
+    },
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": "13.0",
+      "dmg": {
+        "appPosition": {
+          "x": 155,
+          "y": 125
+        },
+        "applicationFolderPosition": {
+          "x": 355,
+          "y": 125
+        },
+        "windowSize": {
+          "width": 510,
+          "height": 330
+        }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/ysntrkc/breaksmith/releases/latest/download/latest.json"
+      ],
+      "pubkey": "",
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

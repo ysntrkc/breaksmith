@@ -185,9 +185,6 @@
     "remaining": "{{count}} tilbage",
     "inAbout": "omkring {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Ny version er tilgængelig!"
-  },
   "welcome": {
     "title": "Velkommen til Breaksmith",
     "breakTimeReminderApp": "Pause påmindelses app",
@@ -259,5 +256,13 @@
     "restarted": "Nedtællingen til næste pause er startet forfra.",
     "wasAtDesk": "Jeg var ved skrivebordet",
     "askFirst": "Spørg først, om jeg er ved skrivebordet"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} er klar",
+    "details": "Opdateringen tager et par sekunder og bevarer dine indstillinger.",
+    "install": "Opdater og genstart",
+    "later": "Senere",
+    "installing": "Opdaterer…",
+    "failed": "Opdateringen kunne ikke installeres. Du kan også selv hente den."
   }
 }

@@ -187,9 +187,6 @@
     "remaining": "{{count}} restas",
     "inAbout": "post ĉirkaŭ {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Freŝa versio haveblas!"
-  },
   "welcome": {
     "title": "Bonvenon al Breaksmith",
     "breakTimeReminderApp": "La aplikaĵo por memorigi pri paŭzoj",
@@ -258,5 +255,13 @@
     "restarted": "La paŭza tempomezurilo rekomenciĝis.",
     "wasAtDesk": "Mi estis ĉe la skribotablo",
     "askFirst": "Unue demandi, ĉu mi estas ĉe la skribotablo"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} estas preta",
+    "details": "La ĝisdatigo daŭras kelkajn sekundojn kaj konservas viajn agordojn.",
+    "install": "Ĝisdatigi kaj restartigi",
+    "later": "Poste",
+    "installing": "Ĝisdatigante…",
+    "failed": "Ne eblis instali la ĝisdatigon. Vi ankaŭ povas elŝuti ĝin mem."
   }
 }

@@ -187,9 +187,6 @@
     "remaining": "{{count}} te gaan",
     "inAbout": "in ongeveer {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Nieuwe versie beschikbaar!"
-  },
   "welcome": {
     "title": "Welkom bij Breaksmith",
     "breakTimeReminderApp": "Pauze herinnering app",
@@ -518,5 +515,13 @@
     "restarted": "De pauzetimer is opnieuw begonnen.",
     "wasAtDesk": "Ik zat achter mijn bureau",
     "askFirst": "Eerst vragen of ik achter mijn bureau zit"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} staat klaar",
+    "details": "De update duurt een paar seconden en behoudt je instellingen.",
+    "install": "Bijwerken en opnieuw starten",
+    "later": "Later",
+    "installing": "Bezig met bijwerken…",
+    "failed": "De update kon niet worden geïnstalleerd. Je kunt hem ook zelf downloaden."
   }
 }

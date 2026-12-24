@@ -78,7 +78,7 @@
       "autumnBeBlessed": "Gesegneter Herbst",
       "graphiteCrystal": "Graphit-Kristall",
       "coffeeKisses": "Kaffeeküsse",
-      "morningSwim": "Morgen\u00ADschwimmen",
+      "morningSwim": "Morgen­schwimmen",
       "transparentMode": "Transparenz aktivieren",
       "sounds": "Ton:",
       "enableSounds": "Töne einschalten",
@@ -189,9 +189,6 @@
     "remaining": "{{count}} verbleibend",
     "inAbout": "in etwa {{count}}",
     "elapsed": "{{count}} vergangen"
-  },
-  "process": {
-    "newVersionAvailable": "Neue Version ist verfügbar!"
   },
   "welcome": {
     "title": "Willkommen bei Breaksmith",
@@ -521,5 +518,13 @@
     "restarted": "Der Pausen-Timer hat neu begonnen.",
     "wasAtDesk": "Ich war am Schreibtisch",
     "askFirst": "Erst fragen, ob ich am Schreibtisch bin"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} ist bereit",
+    "details": "Das Update dauert ein paar Sekunden, deine Einstellungen bleiben erhalten.",
+    "install": "Aktualisieren und neu starten",
+    "later": "Später",
+    "installing": "Wird aktualisiert…",
+    "failed": "Das Update konnte nicht installiert werden. Du kannst es auch selbst herunterladen."
   }
 }

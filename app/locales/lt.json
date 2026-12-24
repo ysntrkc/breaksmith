@@ -114,9 +114,6 @@
       "loveStretchly": "Ar patinka Breaksmith?"
     }
   },
-  "process": {
-    "newVersionAvailable": "Pasiekiama nauja versija!"
-  },
   "welcome": {
     "title": "Jus sveikina Breaksmith",
     "breakTimeReminderApp": "Prisimink pertraukėles",
@@ -527,5 +524,13 @@
     "restarted": "Pertraukų laikmatis prasidėjo iš naujo.",
     "wasAtDesk": "Buvau prie stalo",
     "askFirst": "Pirmiausia klausti, ar esu prie stalo"
+  },
+  "update": {
+    "available": "„Breaksmith {{version}}“ paruošta",
+    "details": "Atnaujinimas užtrunka kelias sekundes, o nustatymai išlieka.",
+    "install": "Atnaujinti ir paleisti iš naujo",
+    "later": "Vėliau",
+    "installing": "Atnaujinama…",
+    "failed": "Atnaujinimo įdiegti nepavyko. Galite jį atsisiųsti ir patys."
   }
 }

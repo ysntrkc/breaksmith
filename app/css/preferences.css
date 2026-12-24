@@ -12,27 +12,6 @@ body {
   line-height: 1.4;
 }
 
-.titlebar {
-  -webkit-app-region: drag;
-  align-items: center;
-  display: none;
-  font-size: 13px;
-  font-weight: 500;
-  gap: 10px;
-  grid-column: 1 / -1;
-  height: 40px;
-  padding: 0 16px;
-}
-
-.win32 .titlebar {
-  display: flex;
-}
-
-.titlebar img {
-  height: 18px;
-  width: 18px;
-}
-
 .navigation {
   display: flex;
   flex-direction: column;

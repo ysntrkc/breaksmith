@@ -497,9 +497,6 @@
     "seconds_other": "{{count}} giây",
     "minutes_other": "{{count}} phút"
   },
-  "process": {
-    "newVersionAvailable": "Có phiên bản mới!"
-  },
   "presence": {
     "question": "Bạn có đang ở bàn không?",
     "howToAnswer": "Di chuyển chuột hoặc nhấn một phím để bộ đếm tiếp tục chạy. Không trả lời sẽ được tính là giải lao.",
@@ -507,5 +504,13 @@
     "restarted": "Bộ đếm giải lao đã bắt đầu lại từ đầu.",
     "wasAtDesk": "Tôi vẫn ở bàn",
     "askFirst": "Hỏi trước xem tôi có ở bàn không"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} đã sẵn sàng",
+    "details": "Quá trình cập nhật mất vài giây và giữ nguyên cài đặt của bạn.",
+    "install": "Cập nhật và khởi động lại",
+    "later": "Để sau",
+    "installing": "Đang cập nhật…",
+    "failed": "Không thể cài đặt bản cập nhật. Bạn cũng có thể tự tải về."
   }
 }

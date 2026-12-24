@@ -1,0 +1,39 @@
+Usage: breaksmith <command> [options]
+
+Commands:
+	breaksmith help            Show this help message
+	breaksmith version         Show current Breaksmith version
+	breaksmith logs            Show location of logs file
+	breaksmith reset           Reset breaks
+	breaksmith pause [options] Pause breaks
+	breaksmith resume          Resume from a pause
+	breaksmith toggle          Pause/unpause breaks
+	breaksmith postpone        Postpone the currently running break, when allowed
+	breaksmith skip            Skip the currently running break, when allowed
+	breaksmith finish          Finish the currently running break, when allowed
+	breaksmith mini [options]  Skip to the Mini break, customize it
+	breaksmith long [options]  Skip to the Long break, customize it
+	breaksmith last            Start the last Mini or Long break again
+	breaksmith preferences     Open Preferences window
+
+Options:
+	-T, --title    Specify title for next break (Long or Mini)
+	-t, --text     Specify text for next break (Long break only)
+	-n, --noskip   Do not skip directly to this break (Long or Mini)
+	-w, --wait     Specify an interval to wait before skipping to this break (Long or Mini) [HHhMMm|HHh|MMm|MM]
+	-d, --duration Specify duration for pausing breaks (Pause only) [indefinitely|until-morning|HHhMMm|HHh|MMm|MM]
+
+Examples:
+	breaksmith pause                                  Pause breaks indefinitely
+	breaksmith pause -d 60                            Pause breaks for one hour
+	breaksmith pause -d 1h                            Pause breaks for one hour
+	breaksmith pause -d 1h20m                         Pause breaks for one hour and twenty minutes
+	breaksmith postpone                               Postpone the currently running break using existing preferences
+	breaksmith skip                                   Skip the currently running break using existing preferences
+	breaksmith finish                                 Finish the break after its countdown in Manual Finish mode
+	breaksmith mini -T "Stretch up!"                  Start a Mini break, with the title "Stretch up!"
+	breaksmith long -T "Stretch up!" --noskip         Set the next break's title to "Stretch up!"
+	breaksmith long -T "Stretch up!" -t "Go stretch!" Start a long break, with the title "Stretch up!" and text "Go stretch!"
+	breaksmith long -w 20m -T "Stretch up!"           Wait 20 minutes, then start a long break with the title set to "Stretch up!"
+	breaksmith last                                   Start the last break again, with the same idea
+	breaksmith preferences                            Open Preferences window

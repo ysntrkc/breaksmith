@@ -1,34 +1,33 @@
 name: Setup Build Environment
-description: Setup Node.js, Python and npm dependencies for Breaksmith builds
+description: Setup Node.js, Rust and npm dependencies for Breaksmith builds
+
+inputs:
+  target:
+    description: Another processor to build for
+    default: ''
 
 runs:
   using: composite
   steps:
-    - name: Setup macOS
-      if: runner.os == 'macOS'
-      run: sudo xcode-select -s /Library/Developer/CommandLineTools
-      shell: bash
-    - name: Setup Linux base dependencies
+    - name: Setup Linux libraries
       if: runner.os == 'Linux'
-      run: sudo apt update && sudo apt-get install -y libinput-dev libudev-dev
+      run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libasound2-dev
       shell: bash
-    - name: Setup Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: '3.12'
     - name: Setup Node.js
       uses: actions/setup-node@v6
       with:
         node-version-file: '.nvmrc'
-    - name: Install Python setuptools
-      run: pip install setuptools
+    - name: Setup Rust
+      run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ inputs.target }}
+      if: inputs.target != ''
       shell: bash
-    - name: Update npm
-      run: npm install -g npm
-      shell: bash
+    - name: Cache Rust dependencies
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: src-tauri
     - name: Install dependencies
-      run: npm install
+      run: npm ci
       shell: bash
-    - name: Install Electron binary
-      run: npx install-electron --no
+    - name: Build pages
+      run: npm run build:ui
       shell: bash

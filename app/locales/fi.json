@@ -180,9 +180,6 @@
     "remaining": "{{count}} jäljellä",
     "inAbout": "noin {{count}} kuluttua"
   },
-  "process": {
-    "newVersionAvailable": "Uusi verio on saatavilla!"
-  },
   "welcome": {
     "title": "Tervetuloa Breaksmithyn",
     "breakTimeReminderApp": "Taukomuistutusaplikaatio",
@@ -250,5 +247,13 @@
     "restarted": "Taukoajastin alkoi alusta.",
     "wasAtDesk": "Olin työpöydän ääressä",
     "askFirst": "Kysy ensin, olenko työpöydän ääressä"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} on valmis",
+    "details": "Päivitys kestää muutaman sekunnin ja säilyttää asetuksesi.",
+    "install": "Päivitä ja käynnistä uudelleen",
+    "later": "Myöhemmin",
+    "installing": "Päivitetään…",
+    "failed": "Päivitystä ei voitu asentaa. Voit myös ladata sen itse."
   }
 }

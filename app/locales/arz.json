@@ -13,5 +13,13 @@
     "heart": {
       "supportStretchly": "ادعم Breaksmith"
     }
+  },
+  "update": {
+    "available": "Breaksmith {{version}} جاهز",
+    "details": "التحديث بياخد كام ثانية وإعداداتك بتفضل زي ما هي.",
+    "install": "حدّث وأعد التشغيل",
+    "later": "بعدين",
+    "installing": "جاري التحديث…",
+    "failed": "معرفناش نثبّت التحديث. ممكن تنزّله بنفسك."
   }
 }

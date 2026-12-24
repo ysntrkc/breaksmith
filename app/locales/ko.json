@@ -181,9 +181,6 @@
     "minutes_other": "{{count}}분",
     "hours_other": "{{count}}시간"
   },
-  "process": {
-    "newVersionAvailable": "새 버전이 나왔습니다!"
-  },
   "welcome": {
     "title": "Breaksmith에 오신 것을 환영합니다",
     "breakTimeReminderApp": "휴식 시간 알림 앱",
@@ -507,5 +504,13 @@
     "restarted": "휴식 타이머가 처음부터 다시 시작되었습니다.",
     "wasAtDesk": "자리에 있었어요",
     "askFirst": "자리에 있는지 먼저 물어보기"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} 준비 완료",
+    "details": "업데이트는 몇 초면 끝나고 설정은 그대로 유지됩니다.",
+    "install": "업데이트하고 다시 시작",
+    "later": "나중에",
+    "installing": "업데이트 중…",
+    "failed": "업데이트를 설치하지 못했습니다. 직접 다운로드할 수도 있습니다."
   }
 }

@@ -191,9 +191,6 @@
     "inAbout": "大约 {{count}} 后",
     "elapsed": "已过去 {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "发现新版本！"
-  },
   "welcome": {
     "title": "欢迎使用 Breaksmith",
     "breakTimeReminderApp": "休息提醒应用",
@@ -521,5 +518,13 @@
     "restarted": "休息计时已重新开始。",
     "wasAtDesk": "我刚才在电脑前",
     "askFirst": "先询问我是否在电脑前"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} 已就绪",
+    "details": "更新只需几秒钟，您的设置会保留。",
+    "install": "更新并重新启动",
+    "later": "稍后",
+    "installing": "正在更新…",
+    "failed": "无法安装更新。您也可以自行下载。"
   }
 }

@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <title data-i18next="preferences.title"></title>
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; connect-src https://api.github.com">
+    content="default-src 'self'; script-src 'self'">
   <meta http-equiv="X-Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; connect-src https://api.github.com">
+    content="default-src 'self'; script-src 'self'">
   <link rel="stylesheet" type="text/css" href="css/normalize.css">
   <link rel="stylesheet" type="text/css" href="css/commons.css">
   <link rel="stylesheet" type="text/css" href="css/color-scheme.css">
@@ -15,10 +15,6 @@
 </head>
 
 <body>
-  <div class="titlebar">
-    <img src="images/breaksmith.svg" data-has-dark-version alt="">
-    <span>Breaksmith</span>
-  </div>
   <nav class="navigation">
     <button type="button" data-section="schedule" data-i18next="preferences.nav.schedule"></button>
     <button type="button" data-section="theme" data-i18next="preferences.nav.theme"></button>
@@ -536,6 +532,7 @@
           <div>
             <label data-i18next="preferences.about.checkNewVersion" for="checkNewVersion"></label>
             <p><span data-i18next="preferences.about.latestVersion"></span> <span class="latest-version"></span></p>
+            <button class="install-update hidden" data-i18next="update.install"></button>
           </div>
           <input type="checkbox" role="switch" value="checkNewVersion" id="checkNewVersion">
         </div>
@@ -561,27 +558,23 @@
       <div class="debug">
         <div class="hidden">
           <p id="to-copy">
-            breakPlanner: {reference: <span id="reference"></span>,
-            timeleft: <span id="timeleft"></span>,
-            breakNumber: <span id="breakNumber"></span>,
-            postponesNumber: <span id="postponesNumber"></span>,
-            Do Not Disturb: <span id="donotdisturb"></span>}
+            breakPlanner: {reference: <span data-debug="step"></span>,
+            timeleft: <span data-debug="timeLeft"></span>,
+            breakNumber: <span data-debug="breakNumber"></span>,
+            postponesNumber: <span data-debug="postponesNumber"></span>,
+            Do Not Disturb: <span data-debug="doNotDisturb"></span>}
             <br />
             <span data-preferences-file>
-            settingsFile: <a href="" class="file" id="settingsfile"></a>
+            settingsFile: <a href="" class="file" data-debug="settingsFile"></a>
             <br />
-            imagesFolder: <a href="" class="file" id="imagesfolder"></a>
+            imagesFolder: <a href="" class="file" data-debug="imagesFolder"></a>
             <br />
-            audioFolder: <a href="" class="file" id="audiofolder"></a>
+            audioFolder: <a href="" class="file" data-debug="audioFolder"></a>
             <br />
             </span>
-            logsFile: <a href="" class="file" id="logsfile"></a>
-            <br />Node.js: <span id="node"></span>,
-            Chromium: <span id="chrome"></span>,
-            Electron: <span id="electron"></span>
-            <br />OS: <span id="platform"></span><span class="linux-hidden darwin-hidden">,
-              Windows Store: <span id="windowsStore"></span>,
-              Windows Portable: <span id="windowsPortable"></span></span>
+            logsFile: <a href="" class="file" data-debug="logsFile"></a>
+            <br /><span data-debug="system"></span>, OS: <span data-debug="platform"></span>,
+            Portable: <span data-debug="portable"></span>
           </p>
           <p>
             <button>copy to clipboard</button>

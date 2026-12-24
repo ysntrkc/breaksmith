@@ -194,9 +194,6 @@
     "inAbout": "kb {{count}} múlva",
     "elapsed": "{{count}} eltelt"
   },
-  "process": {
-    "newVersionAvailable": "Új verzió érhető el!"
-  },
   "welcome": {
     "title": "Üdvözöl a Breaksmith",
     "breakTimeReminderApp": "A szünet emlékeztető alkalmazás",
@@ -525,5 +522,13 @@
     "restarted": "A szünetek időzítője újraindult.",
     "wasAtDesk": "Az asztalnál voltam",
     "askFirst": "Előbb kérdezze meg, hogy az asztalnál vagyok-e"
+  },
+  "update": {
+    "available": "A Breaksmith {{version}} készen áll",
+    "details": "A frissítés néhány másodperc, és megőrzi a beállításaidat.",
+    "install": "Frissítés és újraindítás",
+    "later": "Később",
+    "installing": "Frissítés…",
+    "failed": "A frissítést nem sikerült telepíteni. Magad is letöltheted."
   }
 }

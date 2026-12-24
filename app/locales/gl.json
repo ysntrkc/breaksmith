@@ -194,9 +194,6 @@
     "hours_other": "{{count}} horas",
     "elapsed": "{{count}} transcorridos"
   },
-  "process": {
-    "newVersionAvailable": "Nova versión dispoñíbel!"
-  },
   "welcome": {
     "title": "Benvido a Breaksmith",
     "breakTimeReminderApp": "A aplicación para lembrar acougar",
@@ -525,5 +522,13 @@
     "restarted": "O temporizador de descansos comezou de novo.",
     "wasAtDesk": "Estaba no meu escritorio",
     "askFirst": "Preguntar primeiro se estou no meu escritorio"
+  },
+  "update": {
+    "available": "Breaksmith {{version}} está listo",
+    "details": "A actualización tarda uns segundos e conserva os teus axustes.",
+    "install": "Actualizar e reiniciar",
+    "later": "Máis tarde",
+    "installing": "Actualizando…",
+    "failed": "Non se puido instalar a actualización. Tamén podes descargala ti."
   }
 }

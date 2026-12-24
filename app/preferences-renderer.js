@@ -1,12 +1,9 @@
-import VersionChecker from './utils/versionChecker.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
 import { durationSettings, clamp, snapToStep, nextStep, toShown, toSaved } from './utils/durationSettings.js'
 import { planBreaks, timelineLength, formatClock } from './utils/rhythm.js'
 
 import './platform.js'
-
-const versionChecker = new VersionChecker()
 
 window.onload = async (e) => {
   let versionCheckStarted = false
@@ -42,30 +39,23 @@ window.onload = async (e) => {
 
   document.onkeydown = async event => {
     if (event.key === 'd' && (event.ctrlKey || event.metaKey)) {
-      const [
-        reference, timeleft, breaknumber,
-        postponesnumber, settingsfile, logsfile, doNotDisturb, imagesfolder, audiofolder
-      ] = await window.stretchly.showDebug()
+      const debug = await window.stretchly.showDebug()
       const debugInfo = document.querySelector('.debug > :first-child')
       if (!debugInfo.classList.contains('hidden')) {
         debugInfo.classList.add('hidden')
       } else {
         debugInfo.classList.remove('hidden')
-        document.querySelector('#reference').innerHTML = reference
-        document.querySelector('#timeleft').innerHTML = timeleft
-        document.querySelector('#breakNumber').innerHTML = breaknumber
-        document.querySelector('#postponesNumber').innerHTML = postponesnumber
-        document.querySelector('#settingsfile').textContent = settingsfile
-        document.querySelector('#logsfile').textContent = logsfile
-        document.querySelector('#imagesfolder').textContent = imagesfolder
-        document.querySelector('#audiofolder').textContent = audiofolder
-        document.querySelector('#donotdisturb').innerHTML = doNotDisturb
-        document.querySelector('#node').innerHTML = await window.runtime.node()
-        document.querySelector('#chrome').innerHTML = await window.runtime.chrome()
-        document.querySelector('#electron').innerHTML = await window.runtime.electron()
-        document.querySelector('#platform').innerHTML = await window.runtime.platform()
-        document.querySelector('#windowsStore').innerHTML = await window.runtime.windowsStore() || false
-        document.querySelector('#windowsPortable').innerHTML = await window.runtime.windowsPortable() || false
+        const { language } = await window.settings.currentSettings()
+        const values = {
+          ...debug,
+          timeLeft: debug.timeLeft === null ? null : await window.utils.formatTimeRemaining(debug.timeLeft, language),
+          system: window.runtime.system(),
+          platform: window.runtime.platform(),
+          portable: window.runtime.windowsPortable()
+        }
+        document.querySelectorAll('[data-debug]').forEach(element => {
+          element.textContent = values[element.dataset.debug]
+        })
       }
     }
   }
@@ -179,13 +169,10 @@ window.onload = async (e) => {
     document.querySelector('#checkNewVersion').closest('div').classList.toggle('hidden', settings.disableAppUpdateFeatures)
     if (!settings.disableAppUpdateFeatures && !versionCheckStarted) {
       versionCheckStarted = true
-      const label = document.querySelector('.latest-version')
-      versionChecker.latest()
-        .then(version => { label.textContent = version.replace('v', '') })
-        .catch(exception => {
-          console.error(exception)
-          label.textContent = 'N/A'
-        })
+      window.stretchly.getLatestVersion().then(latest => {
+        document.querySelector('.latest-version').textContent = latest ? latest.version : 'N/A'
+        document.querySelector('.install-update').classList.toggle('hidden', !latest?.isNew)
+      })
     }
     document.querySelectorAll('[data-strict-mode]').forEach(element => {
       element.classList.toggle('hidden', settings.hideStrictModePreferences)
@@ -279,6 +266,8 @@ window.onload = async (e) => {
       }
     }
   })
+
+  document.querySelector('.install-update').onclick = () => window.stretchly.installUpdate()
 
   document.querySelector('#restoreDefaults').onclick = (event) => {
     window.stretchly.restoreDefaults()
