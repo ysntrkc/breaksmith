@@ -5,8 +5,10 @@ use crate::exclusions::{Exclusions, Rule};
 use crate::dnd::DoNotDisturb;
 use crate::presence::{Presence, PresenceEvent};
 use crate::settings::Settings;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Kind {
     Mini,
     Long,
@@ -51,6 +53,14 @@ pub enum Event {
     Returned { away: i64 },
 }
 
+/// What comes next, in a form that other computers can follow.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum Plan {
+    Break { kind: Kind, at: i64, length: i64 },
+    Pause { until: Option<i64> },
+}
+
 #[derive(Debug, Clone, PartialEq)]
 struct Schedule {
     step: Step,
@@ -91,7 +101,18 @@ pub struct Planner {
     pub presence: Presence,
     pub dnd: DoNotDisturb,
     pub exclusions: Exclusions,
+    /// The counter started over because the user came back or the app started, not because of a break
+    /// or because somebody wanted it to. Says when the user had left, or 0.
+    pub started_over: Option<i64>,
+    /// When somebody used another computer that shares the counter, and if that is still so.
+    pub elsewhere: Elsewhere,
     events: Vec<Event>,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Elsewhere {
+    pub last_present: i64,
+    pub in_use: bool,
 }
 
 impl Planner {
@@ -106,6 +127,8 @@ impl Planner {
             presence: Presence::default(),
             dnd: DoNotDisturb::default(),
             exclusions: Exclusions::default(),
+            started_over: Some(0),
+            elsewhere: Elsewhere::default(),
             events: Vec::new(),
         };
         planner.start_pollers(settings, now);
@@ -142,7 +165,7 @@ impl Planner {
 
     pub fn tick(&mut self, settings: &Settings, now: i64, sensors: &mut dyn Sensors) {
         if self.presence.next_check.is_some_and(|at| at <= now) {
-            let events = self.presence.check(settings, now, self.is_counting(), sensors.read());
+            let events = self.presence.check(settings, now, self.is_counting(), sensors.read(), self.elsewhere);
             self.handle_presence(settings, now, events);
         }
         if self.dnd.next_check.is_some_and(|at| at <= now) {
@@ -217,7 +240,7 @@ impl Planner {
                         continue;
                     }
                     let interrupted = self.interrupted.take();
-                    self.reset(settings, now);
+                    self.start_over(settings, now, now - away);
                     self.interrupted = interrupted;
                     crate::info!("resuming breaks after idle time");
                     self.events.push(Event::UpdateTray);
@@ -238,7 +261,7 @@ impl Planner {
                 self.dnd.is_on = false;
             }
         } else if !self.is_paused && !self.is_in_break() {
-            self.reset(settings, now);
+            self.start_over(settings, now, 0);
             crate::info!("resuming breaks for Do Not Disturb");
             self.events.push(Event::UpdateTray);
         }
@@ -274,7 +297,7 @@ impl Planner {
                     return;
                 }
                 // Resuming resets the exclusions, but this one was just found.
-                self.reset(settings, now);
+                self.start_over(settings, now, 0);
                 if rule == Rule::Resume {
                     self.exclusions.is_on = true;
                 }
@@ -394,8 +417,60 @@ impl Planner {
         self.resume(settings, now);
     }
 
+    fn start_over(&mut self, settings: &Settings, now: i64, left: i64) {
+        self.reset(settings, now);
+        self.started_over = Some(left);
+    }
+
+    /// The next break or the end of the pause. Nothing during a break, or while something else than
+    /// the user keeps breaks away.
+    pub fn plan_ahead(&self, settings: &Settings) -> Option<Plan> {
+        let end = self.schedule.as_ref().map(|schedule| schedule.planned_at + schedule.delay);
+        if self.is_paused {
+            return Some(Plan::Pause { until: end });
+        }
+        let schedule = self.schedule.as_ref()?;
+        let (kind, notice) = match schedule.step {
+            Step::Start(kind) => (kind, 0),
+            Step::Notify(kind) => (kind, settings.ms(&kind.setting("NotificationInterval"))),
+            _ => return None,
+        };
+        Some(Plan::Break { kind, at: end? + notice, length: schedule.delay + notice })
+    }
+
+    /// Takes over the counter of another computer.
+    pub fn follow(&mut self, settings: &Settings, now: i64, plan: &Plan, break_number: i64, postpones: i64) {
+        self.interrupted = None;
+        self.started_over = None;
+        match *plan {
+            Plan::Pause { until } => self.pause(now, until.map(|until| (until - now).max(0))),
+            Plan::Break { kind, at, length } => {
+                self.is_paused = false;
+                if std::mem::take(&mut self.pollers_suspended) {
+                    self.start_pollers(settings, now);
+                }
+                if self.presence.join(now) {
+                    self.events.push(Event::AskingFinished);
+                }
+                self.break_number = break_number;
+                self.postpones = postpones;
+                let notice = settings.ms(&kind.setting("NotificationInterval"));
+                let with_notice = settings.flag(&kind.setting("Notification")) && at - notice > now;
+                let (step, notice) = if with_notice { (Step::Notify(kind), notice) } else { (Step::Start(kind), 0) };
+                self.plan(step, length - notice, at - length);
+            }
+        }
+        self.events.push(Event::UpdateTray);
+    }
+
+    /// The break of this computer runs on another one that is not done with it.
+    pub fn wait_for_the_end(&mut self, now: i64, kind: Kind) {
+        self.plan(Step::Finish(kind), 1000, now);
+    }
+
     /// Takes over preferences that were replaced as a whole.
     pub fn restart(&mut self, settings: &Settings, now: i64) {
+        self.started_over = Some(0);
         self.clear();
         self.exclusions.configure(settings, now);
         self.use_dnd(settings, now, settings.flag("monitorDnd"));
@@ -427,7 +502,7 @@ impl Planner {
         } else {
             self.dnd.stop();
             if !self.is_paused && self.schedule.is_none() {
-                self.reset(settings, now);
+                self.start_over(settings, now, 0);
             }
         }
     }

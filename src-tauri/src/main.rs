@@ -23,6 +23,7 @@ mod shortcuts;
 mod shuffled;
 mod sound;
 mod status;
+mod sync;
 mod tray;
 mod update;
 mod windows;

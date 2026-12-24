@@ -10,6 +10,7 @@
 
 use crate::planner::Kind;
 use rusqlite::{params, Connection, ErrorCode, OptionalExtension};
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::path::Path;
 
@@ -79,14 +80,33 @@ impl Rest {
     }
 }
 
-struct Record {
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Record {
+    id: String,
     break_id: String,
+    device: String,
     kind: String,
     outcome: String,
     started: i64,
     ended: i64,
     planned: i64,
     offset: i64,
+}
+
+const COLUMNS: &str = "id, break_id, device, kind, outcome, started_at, ended_at, planned, utc_offset";
+
+fn read_record(row: &rusqlite::Row) -> rusqlite::Result<Record> {
+    Ok(Record {
+        id: row.get(0)?,
+        break_id: row.get(1)?,
+        device: row.get(2)?,
+        kind: row.get(3)?,
+        outcome: row.get(4)?,
+        started: row.get(5)?,
+        ended: row.get(6)?,
+        planned: row.get(7)?,
+        offset: row.get(8)?,
+    })
 }
 
 impl Record {
@@ -188,26 +208,66 @@ impl History {
         }
     }
 
+    // For sync
+
+    pub fn last_number(&self) -> i64 {
+        let query = "SELECT coalesce(max(number), 0) FROM records";
+        let number = self.connection.as_ref().map(|connection| connection.query_row(query, [], |row| row.get(0)));
+        number.and_then(Result::ok).unwrap_or(0)
+    }
+
+    /// The next records after this one that this computer made, and up to `foreign` also the others.
+    pub fn unsent(&self, after: i64, foreign: i64, limit: usize) -> Vec<(i64, Record)> {
+        let Some(connection) = &self.connection else { return vec![] };
+        let read = || -> rusqlite::Result<Vec<(i64, Record)>> {
+            let mut statement = connection.prepare(&format!(
+                "SELECT {COLUMNS}, number FROM records
+                 WHERE number > ?1 AND (number <= ?2 OR device IN (SELECT device FROM this_computer))
+                 ORDER BY number LIMIT ?3"
+            ))?;
+            let rows = statement.query_map(params![after, foreign, limit as i64], |row| Ok((row.get(9)?, read_record(row)?)))?;
+            rows.collect()
+        };
+        read().unwrap_or_else(|error| {
+            crate::error!("could not read the statistics for sync: {error}");
+            vec![]
+        })
+    }
+
+    /// Adds records of other computers. Returns true if some were new.
+    pub fn merge(&self, records: &[Record]) -> bool {
+        let Some(connection) = &self.connection else { return false };
+        let add = || -> rusqlite::Result<bool> {
+            let change = connection.unchecked_transaction()?;
+            let mut added = 0;
+            for record in records {
+                added += change.execute(
+                    &format!("INSERT OR IGNORE INTO records ({COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)"),
+                    params![
+                        record.id, record.break_id, record.device, record.kind, record.outcome,
+                        record.started, record.ended, record.planned, record.offset
+                    ],
+                )?;
+            }
+            change.commit()?;
+            Ok(added > 0)
+        };
+        add().unwrap_or_else(|error| {
+            crate::error!("could not save breaks of other computers: {error}");
+            false
+        })
+    }
+
     /// Everything that started on these days. Days are counted from 1970-01-01 in local time.
     fn read(&self, first: i64, last: i64) -> rusqlite::Result<Vec<Value>> {
         let Some(connection) = &self.connection else { return Ok(vec![]) };
         // A day more on both sides covers every time zone. Records of one break stay together.
-        let mut statement = connection.prepare(
-            "SELECT break_id, kind, outcome, started_at, ended_at, planned, utc_offset FROM records
+        let mut statement = connection.prepare(&format!(
+            "SELECT {COLUMNS} FROM records
              WHERE break_id IN (SELECT break_id FROM records WHERE started_at >= ?1 AND started_at < ?2)
-             ORDER BY break_id",
-        )?;
-        let rows = statement.query_map([(first - 1) * DAY, (last + 2) * DAY], |row| {
-            Ok(Record {
-                break_id: row.get(0)?,
-                kind: row.get(1)?,
-                outcome: row.get(2)?,
-                started: row.get(3)?,
-                ended: row.get(4)?,
-                planned: row.get(5)?,
-                offset: row.get(6)?,
-            })
-        })?;
+             ORDER BY break_id"
+        ))?;
+        let rows = statement.query_map([(first - 1) * DAY, (last + 2) * DAY], read_record)?;
         let records = rows.collect::<rusqlite::Result<Vec<_>>>()?;
         let mut found: Vec<(i64, Value)> = records
             .chunk_by(|one, other| one.break_id == other.break_id)
