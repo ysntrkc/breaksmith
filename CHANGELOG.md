@@ -18,6 +18,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - break windows show the breaks around the current one with their times
 - a prompt asks whether you are at your desk before idle time counts as a break; any input keeps the timer running, and `I was at my desk` on return brings the earlier timer back (`naturalBreaksAsk`, `naturalBreaksAnswerTime`)
 - on Windows, breaks keep running without input while a video or call keeps the screen on
+- Mac version for Apple Silicon and Intel, without the files only Windows and Linux need
 
 ### Changed
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
