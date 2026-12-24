@@ -37,7 +37,7 @@ jobs:
         pgrep -x Breaksmith
         grep -q 'loading default break ideas' "$log"
         # Reading the Focus state fails on runners, which have no Focus settings.
-        ! grep '\[error\]' "$log" | grep -v 'DND detection error'
+        if grep '\[error\]' "$log" | grep -v 'DND detection error'; then exit 1; fi
         pkill -x Breaksmith
     - name: Report sizes
       run: |
