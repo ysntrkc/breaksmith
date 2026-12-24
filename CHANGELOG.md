@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-24
+
 ### Added
 - Linux version as `.deb` and `.rpm` packages of about 9 MB, with updates from the app. Breaks wait for videos and calls, a locked screen counts as time away, and windows go to the chosen monitor on Wayland too
 - on Linux, opening Breaksmith while it runs shows Preferences, for desktops without tray icons
@@ -991,7 +993,8 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - resume/pause functionality for reminder
 - scripts for creating installers for OS X, Windows, Linux
 
-[Unreleased]: https://github.com/ysntrkc/breaksmith/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/ysntrkc/breaksmith/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/ysntrkc/breaksmith/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/ysntrkc/breaksmith/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/ysntrkc/breaksmith/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ysntrkc/breaksmith/releases/tag/v2.0.0
