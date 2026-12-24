@@ -68,7 +68,17 @@
       "monitorUnplugged": "সংযুক্ত নেই"
     },
     "theme": {
-      "appearance": "চেহারা:"
+      "appearance": "চেহারা:",
+      "harp": "হার্প",
+      "koto": "কোতো",
+      "bell": "ঘণ্টা",
+      "cloud": "মেঘ",
+      "temple": "মন্দির",
+      "calm": "শান্ত",
+      "sparkle": "ঝিকিমিকি",
+      "sonar": "সোনার",
+      "doorbell": "দরজার ঘণ্টা",
+      "flute": "বাঁশি"
     },
     "about": {
       "license": "লাইসেন্স:",

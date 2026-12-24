@@ -158,13 +158,13 @@
           <input type="checkbox" role="switch" value="transparentMode" id="enableTransparency">
         </div>
       </div>
-      <div class="columns">
-        <div class="group">
-          <h2 data-i18next="preferences.theme.sounds" data-plain></h2>
-          <div class="row">
-            <label data-i18next="preferences.theme.enableSounds" for="enableSounds"></label>
-            <input type="checkbox" role="switch" class="negative" value="silentNotifications" id="enableSounds">
-          </div>
+      <div class="group">
+        <h2 data-i18next="preferences.theme.sounds" data-plain></h2>
+        <div class="row">
+          <label data-i18next="preferences.theme.enableSounds" for="enableSounds"></label>
+          <input type="checkbox" role="switch" class="negative" value="silentNotifications" id="enableSounds">
+        </div>
+        <div class="sounds">
           <div class="row sound">
             <label class="choice" for="crystalGlass">
               <input type="radio" value="crystal-glass" name="longBreakEndSound" id="crystalGlass">
@@ -186,30 +186,100 @@
             </label>
             <button type="button" class="preview" aria-labelledby="ticTocName"></button>
           </div>
+          <div class="row sound">
+            <label class="choice" for="harp">
+              <input type="radio" value="harp" name="longBreakEndSound" id="harp">
+              <span id="harpName" data-i18next="preferences.theme.harp"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="harpName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="koto">
+              <input type="radio" value="koto" name="longBreakEndSound" id="koto">
+              <span id="kotoName" data-i18next="preferences.theme.koto"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="kotoName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="bell">
+              <input type="radio" value="bell" name="longBreakEndSound" id="bell">
+              <span id="bellName" data-i18next="preferences.theme.bell"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="bellName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="cloud">
+              <input type="radio" value="cloud" name="longBreakEndSound" id="cloud">
+              <span id="cloudName" data-i18next="preferences.theme.cloud"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="cloudName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="temple">
+              <input type="radio" value="temple" name="longBreakEndSound" id="temple">
+              <span id="templeName" data-i18next="preferences.theme.temple"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="templeName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="calm">
+              <input type="radio" value="calm" name="longBreakEndSound" id="calm">
+              <span id="calmName" data-i18next="preferences.theme.calm"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="calmName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="sparkle">
+              <input type="radio" value="sparkle" name="longBreakEndSound" id="sparkle">
+              <span id="sparkleName" data-i18next="preferences.theme.sparkle"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="sparkleName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="sonar">
+              <input type="radio" value="sonar" name="longBreakEndSound" id="sonar">
+              <span id="sonarName" data-i18next="preferences.theme.sonar"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="sonarName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="doorbell">
+              <input type="radio" value="doorbell" name="longBreakEndSound" id="doorbell">
+              <span id="doorbellName" data-i18next="preferences.theme.doorbell"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="doorbellName"></button>
+          </div>
+          <div class="row sound">
+            <label class="choice" for="flute">
+              <input type="radio" value="flute" name="longBreakEndSound" id="flute">
+              <span id="fluteName" data-i18next="preferences.theme.flute"></span>
+            </label>
+            <button type="button" class="preview" aria-labelledby="fluteName"></button>
+          </div>
         </div>
-        <div class="group">
-          <h2 id="trayIconTitle" data-i18next="preferences.theme.trayIcon" data-plain></h2>
-          <div class="row">
-            <select name="trayIconStyle" id="trayIconStyle" aria-labelledby="trayIconTitle">
-              <option value="default" data-i18next="preferences.theme.trayIconStyleDefault"></option>
-              <option value="time" data-i18next="preferences.theme.trayIconStyleTime"></option>
-              <option value="progress" data-i18next="preferences.theme.trayIconStyleProgress"></option>
-            </select>
-          </div>
-          <div class="choices">
-            <label class="choice" for="colour">
-              <input type="radio" value="false" name="useMonochromeTrayIcon" id="colour">
-              <span data-i18next="preferences.theme.colour"></span>
-            </label>
-            <label class="choice" for="monochrome">
-              <input type="radio" value="true" name="useMonochromeTrayIcon" id="monochrome">
-              <span data-i18next="preferences.theme.monochrome"></span>
-            </label>
-          </div>
-          <div class="row">
-            <label data-i18next="advancedPreferences.toShowTrayIcon" for="toShowTrayIcon"></label>
-            <input type="checkbox" role="switch" value="showTrayIcon" id="toShowTrayIcon">
-          </div>
+      </div>
+      <div class="group">
+        <h2 id="trayIconTitle" data-i18next="preferences.theme.trayIcon" data-plain></h2>
+        <div class="row">
+          <select name="trayIconStyle" id="trayIconStyle" aria-labelledby="trayIconTitle">
+            <option value="default" data-i18next="preferences.theme.trayIconStyleDefault"></option>
+            <option value="time" data-i18next="preferences.theme.trayIconStyleTime"></option>
+            <option value="progress" data-i18next="preferences.theme.trayIconStyleProgress"></option>
+          </select>
+        </div>
+        <div class="choices">
+          <label class="choice" for="colour">
+            <input type="radio" value="false" name="useMonochromeTrayIcon" id="colour">
+            <span data-i18next="preferences.theme.colour"></span>
+          </label>
+          <label class="choice" for="monochrome">
+            <input type="radio" value="true" name="useMonochromeTrayIcon" id="monochrome">
+            <span data-i18next="preferences.theme.monochrome"></span>
+          </label>
+        </div>
+        <div class="row">
+          <label data-i18next="advancedPreferences.toShowTrayIcon" for="toShowTrayIcon"></label>
+          <input type="checkbox" role="switch" value="showTrayIcon" id="toShowTrayIcon">
         </div>
       </div>
     </section>
@@ -462,6 +532,16 @@
             <option value="crystal-glass" data-i18next="preferences.theme.crystalGlass"></option>
             <option value="wind-chime" data-i18next="preferences.theme.windChime"></option>
             <option value="tic-toc" data-i18next="preferences.theme.ticToc"></option>
+            <option value="harp" data-i18next="preferences.theme.harp"></option>
+            <option value="koto" data-i18next="preferences.theme.koto"></option>
+            <option value="bell" data-i18next="preferences.theme.bell"></option>
+            <option value="cloud" data-i18next="preferences.theme.cloud"></option>
+            <option value="temple" data-i18next="preferences.theme.temple"></option>
+            <option value="calm" data-i18next="preferences.theme.calm"></option>
+            <option value="sparkle" data-i18next="preferences.theme.sparkle"></option>
+            <option value="sonar" data-i18next="preferences.theme.sonar"></option>
+            <option value="doorbell" data-i18next="preferences.theme.doorbell"></option>
+            <option value="flute" data-i18next="preferences.theme.flute"></option>
           </select>
         </div>
         <div class="row">
@@ -471,6 +551,16 @@
             <option value="crystal-glass" data-i18next="preferences.theme.crystalGlass"></option>
             <option value="wind-chime" data-i18next="preferences.theme.windChime"></option>
             <option value="tic-toc" data-i18next="preferences.theme.ticToc"></option>
+            <option value="harp" data-i18next="preferences.theme.harp"></option>
+            <option value="koto" data-i18next="preferences.theme.koto"></option>
+            <option value="bell" data-i18next="preferences.theme.bell"></option>
+            <option value="cloud" data-i18next="preferences.theme.cloud"></option>
+            <option value="temple" data-i18next="preferences.theme.temple"></option>
+            <option value="calm" data-i18next="preferences.theme.calm"></option>
+            <option value="sparkle" data-i18next="preferences.theme.sparkle"></option>
+            <option value="sonar" data-i18next="preferences.theme.sonar"></option>
+            <option value="doorbell" data-i18next="preferences.theme.doorbell"></option>
+            <option value="flute" data-i18next="preferences.theme.flute"></option>
           </select>
         </div>
         <div class="row range">
