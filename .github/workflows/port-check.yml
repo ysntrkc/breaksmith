@@ -1,0 +1,45 @@
+name: Port check
+on:
+  push:
+    branches: [rust-port-check]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v6
+    - uses: ./.github/actions/setup-build
+    - run: cargo test --manifest-path src-tauri/Cargo.toml
+    - run: bash port-check/build.sh nsis
+      shell: bash
+    - uses: actions/upload-artifact@v6
+      with: { name: windows, path: "old\nnew" }
+  windows-run:
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/download-artifact@v7
+      with: { name: windows }
+    - uses: actions/download-artifact@v7
+      with:
+        name: breaksmith-setup
+        path: electron
+        run-id: 51548853505
+        github-token: ${{ github.token }}
+    - run: port-check/windows.ps1
+      shell: pwsh
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v6
+    - uses: ./.github/actions/setup-build
+    - run: cargo test --manifest-path src-tauri/Cargo.toml
+    - run: bash port-check/build.sh app,dmg
+    - uses: actions/upload-artifact@v6
+      with: { name: mac, path: "old\nnew" }
