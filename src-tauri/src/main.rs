@@ -137,6 +137,16 @@ fn main() {
         }
     }
 
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("GDK_BACKEND").is_none() {
+        // Only looked at, because the app that already runs owns the file.
+        let saved = std::fs::read(paths::user_data().join("config.json")).unwrap_or_default();
+        let saved: Value = serde_json::from_slice(&saved).unwrap_or_default();
+        if saved["forceX11OnWayland"] == true {
+            std::env::set_var("GDK_BACKEND", "x11");
+        }
+    }
+
     let (sender, receiver) = channel();
     let builder = tauri::Builder::default();
     #[cfg(target_os = "macos")]

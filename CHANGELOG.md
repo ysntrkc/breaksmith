@@ -20,8 +20,10 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - on Windows, breaks keep running without input while a video or call keeps the screen on
 - Mac version for Apple Silicon and Intel, without the files only Windows and Linux need
 - ten more sounds for breaks: Harp, Koto, Bell, Cloud, Temple, Calm, Sparkle, Sonar, Doorbell and Flute
+- when a new version is out, Breaksmith asks whether to install it, and one click installs it and restarts; the tray or menu bar menu has an item for it and the icon a dot
 
 ### Changed
+- Breaksmith is written in Rust instead of using Electron: on Windows the installer is about 5 MB instead of 105, the installed app 8 MB instead of 344, and it needs a few MB of memory between breaks; settings are kept, and the Windows installer removes the Electron version
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
 - the texts added by Breaksmith are translated into every selectable language, and no language calls the app Stretchly anymore
 - new look for Preferences and break windows, in light and dark
@@ -30,7 +32,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - break windows count down in minutes and seconds; with ideas turned off, the countdown takes their place
 - new settings start with the graphite color for breaks; existing settings keep their color
 - update checks look at Breaksmith releases
-- smaller Windows version: development files, macOS and Linux icons, Chinese, Japanese and Korean fonts (Windows has its own) and unused Chromium languages are left out
+- Chinese, Japanese and Korean fonts are left out; the systems have their own
 - license is AGPL-3.0; the Stretchly parts keep their BSD 2-Clause notice
 
 ### Fixed
@@ -38,7 +40,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - on a Mac, the app no longer shows up in the Dock when a break or question opens
 
 ### Removed
-- Stretchly's Sync Preferences window and Microsoft Store packaging
+- Stretchly's Sync Preferences window and Microsoft Store, Flatpak and Snap packaging
 - the Reverie sound, because its license is not known; settings that used it play Crystal Glass, or your own `reverie.wav` if you added one
 
 ## [1.23.0] - 2026-12-24

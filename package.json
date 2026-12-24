@@ -4,7 +4,7 @@
   "description": "The break time reminder app",
   "type": "module",
   "scripts": {
-    "build:ui": "node ui/build.mjs",
+    "build:ui": "node ui/build.mjs && node build/licenses.mjs",
     "start": "npm run build:ui && tauri dev --no-watch",
     "build": "tauri build",
     "test": "vitest run",
