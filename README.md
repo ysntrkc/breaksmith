@@ -23,11 +23,11 @@ Breaksmith can be installed next to Stretchly. It has its own settings folder, a
 
 Download `Breaksmith-Setup-*.exe` from [Releases](https://github.com/ysntrkc/breaksmith/releases). It is about 7 MB. Breaksmith needs Microsoft Edge WebView2, which is part of Windows 11 and current Windows 10; the installer downloads it if it is missing. The installer is not signed, so Windows SmartScreen may ask you to confirm it.
 
-Until the first release is out, or to try the latest changes, open a [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run and download `breaksmith-setup`, or `breaksmith-portable` to run it without installing. This needs a GitHub account.
+To try the latest changes, open a [Windows build](https://github.com/ysntrkc/breaksmith/actions/workflows/windows-build.yml) run and download `breaksmith-setup`, or `breaksmith-portable` to run it without installing. This needs a GitHub account.
 
 ## Install on a Mac
 
-1. Download `Breaksmith-*-mac-arm64.dmg` for Apple Silicon (M1 and later) or `Breaksmith-*-mac-x64.dmg` for Intel from [Releases](https://github.com/ysntrkc/breaksmith/releases). Until the first release is out, open a [Mac build](https://github.com/ysntrkc/breaksmith/actions/workflows/mac-build.yml) run and download `breaksmith-mac-apple-silicon` or `breaksmith-mac-intel`.
+1. Download `Breaksmith-*-mac-arm64.dmg` for Apple Silicon (M1 and later) or `Breaksmith-*-mac-x64.dmg` for Intel from [Releases](https://github.com/ysntrkc/breaksmith/releases). To try the latest changes, open a [Mac build](https://github.com/ysntrkc/breaksmith/actions/workflows/mac-build.yml) run and download `breaksmith-mac-apple-silicon` or `breaksmith-mac-intel`.
 2. Open the file and drag Breaksmith to Applications.
 3. Open Breaksmith. The app is not notarized by Apple, so macOS blocks it the first time. Close the message, go to System Settings → Privacy & Security, scroll down and click **Open Anyway** next to Breaksmith.
 
