@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-24
 First Breaksmith version, based on Stretchly 1.23.0. Entries below this one describe Stretchly.
 
 ### Added
@@ -963,7 +963,8 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - resume/pause functionality for reminder
 - scripts for creating installers for OS X, Windows, Linux
 
-[Unreleased]: https://github.com/hovancik/stretchly/compare/v1.23.0...HEAD
+[Unreleased]: https://github.com/ysntrkc/breaksmith/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/ysntrkc/breaksmith/releases/tag/v2.0.0
 [1.23.0]: https://github.com/hovancik/stretchly/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/hovancik/stretchly/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/hovancik/stretchly/compare/v1.21.0...v1.22.0
