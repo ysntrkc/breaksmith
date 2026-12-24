@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
 const { packages, resolve } = JSON.parse(execFileSync('cargo',
-  ['metadata', '--format-version', '1', '--locked', '--manifest-path', join(root, 'src-tauri/Cargo.toml')],
+  ['metadata', '--format-version', '1', '--manifest-path', join(root, 'src-tauri/Cargo.toml')],
   { encoding: 'utf8', maxBuffer: 1 << 28 }))
 
 // Follow only what ends up in the app, not what builds it.
