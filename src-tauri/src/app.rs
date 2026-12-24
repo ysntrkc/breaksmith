@@ -977,7 +977,7 @@ impl App {
     }
 
     fn open_presence(&mut self, query: &str) {
-        self.close_presence();
+        self.presence_until = None;
         let monitors = Monitors::read(&self.handle);
         let page = format!("presence.html?{query}");
         let window = self.look().corner(&self.handle, &monitors, windows::PRESENCE, &page);
@@ -1054,7 +1054,6 @@ impl App {
     }
 
     fn open_update(&mut self, state: &str) {
-        windows::close(&self.handle, windows::UPDATE);
         let Some(update) = &self.update else { return };
         let state = if paths::is_portable() && state == "available" { "download" } else { state };
         let page = format!("update.html?state={state}&version={}", update.version);

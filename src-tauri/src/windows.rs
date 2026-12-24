@@ -90,6 +90,11 @@ impl Look<'_> {
 
     /// A small window in the bottom right corner that takes no focus.
     pub fn corner(&self, app: &AppHandle, monitors: &Monitors, label: &str, page: &str) -> tauri::Result<WebviewWindow> {
+        // Closing takes a moment, so a window that is still there shows the new page itself.
+        if let Some(window) = app.get_webview_window(label) {
+            window.eval(format!("location.replace({})", serde_json::json!(page)))?;
+            return Ok(window);
+        }
         let (width, height) = (400.0, 210.0);
         let color = if is_dark(self.settings) { Color(0x1C, 0x21, 0x26, 255) } else { Color(255, 255, 255, 255) };
         let window = self
