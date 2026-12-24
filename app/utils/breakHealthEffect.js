@@ -14,13 +14,13 @@ export function dangerColorForTheme (themeColor) {
   return dangerColors[themeColor.toLowerCase()] || defaultDangerColor
 }
 
-export default function applyBreakHealthEffect (danger, breakHealthMode, themeColor) {
+export default function applyBreakHealthEffect (danger, breakHealthMode, themeColor, size = 1) {
   if (!breakHealthMode || danger <= 2) return
   const strength = Math.min(danger - 2, 8) / 8
   const [r, g, b, opacityMultiplier] = dangerColorForTheme(themeColor)
   const opacity = ((0.1 + strength * 0.15) * opacityMultiplier).toFixed(3)
-  const blur = Math.round(80 + strength * 40)
-  const spread = Math.round(12 + strength * 18)
+  const blur = Math.round((80 + strength * 40) * size)
+  const spread = Math.round((12 + strength * 18) * size)
   document.body.classList.add('break-health-mode')
   document.body.style.setProperty(
     '--break-health-shadow',

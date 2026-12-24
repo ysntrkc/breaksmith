@@ -67,7 +67,14 @@
       "breakTextOn": "オン",
       "breakTextOff": "オフ",
       "breakTextFixed": "固定テキスト",
-      "breakTextInfo": "休憩中に表示するテキストを入力"
+      "breakTextInfo": "休憩中に表示するテキストを入力",
+      "corner": "画面の隅",
+      "cornerInfo": "画面の残りの部分は空いたままです。ボタン以外のクリックは下のアプリに届きます。",
+      "cornerDndInfo": "全画面のゲームがDo Not Disturbモードをオンにしたときも表示されます。",
+      "cornerTopLeft": "左上",
+      "cornerTopRight": "右上",
+      "cornerBottomLeft": "左下",
+      "cornerBottomRight": "右下"
     },
     "theme": {
       "ticToc": "チクタク",
@@ -81,6 +88,10 @@
       "sonar": "ソナー",
       "doorbell": "ドアベル",
       "flute": "フルート",
+      "windowCorners": "休憩画面の角",
+      "windowCornersInfo": "全画面の休憩には適用されません。",
+      "squareCorners": "四角",
+      "roundedCorners": "丸い",
       "greenClouds": "緑の雲",
       "appearance": "見た目:",
       "autumnBeBlessed": "祝福の秋",

@@ -87,6 +87,10 @@ pub struct Reading {
 pub trait Sensors {
     fn read(&mut self) -> Reading;
     fn do_not_disturb(&mut self) -> bool;
+    /// A game or another app covers the whole screen. Only Windows tells.
+    fn is_full_screen(&mut self) -> bool {
+        false
+    }
     /// The first of these commands that is running.
     fn running(&mut self, commands: &[String]) -> Option<String>;
 }
@@ -169,7 +173,8 @@ impl Planner {
             self.handle_presence(settings, now, events);
         }
         if self.dnd.next_check.is_some_and(|at| at <= now) {
-            if let Some(started) = self.dnd.check(settings, now, sensors.do_not_disturb()) {
+            let is_on = self.dnd.counts(settings, now, sensors);
+            if let Some(started) = self.dnd.check(settings, now, is_on) {
                 self.handle_dnd(settings, now, started);
             }
         }
@@ -571,6 +576,7 @@ mod tests {
     struct Desk {
         reading: Reading,
         dnd: bool,
+        full_screen: bool,
         apps: Vec<&'static str>,
     }
 
@@ -580,6 +586,9 @@ mod tests {
         }
         fn do_not_disturb(&mut self) -> bool {
             self.dnd
+        }
+        fn is_full_screen(&mut self) -> bool {
+            self.full_screen
         }
         fn running(&mut self, commands: &[String]) -> Option<String> {
             commands.iter().find(|command| self.apps.contains(&command.as_str())).cloned()
@@ -741,6 +750,35 @@ mod tests {
         assert!(day.planner.is_stopped());
         day.planner.use_dnd(&day.settings, day.now, false);
         assert!(!day.planner.is_stopped());
+    }
+
+    #[test]
+    fn breaks_in_a_corner_go_on_during_a_game() {
+        let mut day = Day::new(json!({ "monitorDnd": true, "breakInCorner": true }));
+        // Windows turns Do Not Disturb on a moment before the game fills the screen, and off after it.
+        day.desk.dnd = true;
+        day.pass(5000);
+        day.desk.full_screen = true;
+        day.pass(5 * MINUTE);
+        day.desk.full_screen = false;
+        day.pass(5000);
+        day.desk.dnd = false;
+        day.pass(5 * MINUTE);
+        assert_eq!(day.starts(), [Kind::Mini]);
+        day.pass(MINUTE);
+
+        // Turned on by the user, without a game, it still holds breaks back.
+        day.desk.dnd = true;
+        day.pass(15_000);
+        assert!(day.planner.is_stopped());
+        day.desk.full_screen = true;
+        day.pass(3000);
+        assert!(!day.planner.is_stopped());
+
+        // Other breaks would cover the game.
+        day.settings.set("breakInCorner", json!(false));
+        day.pass(3000);
+        assert!(day.planner.is_stopped());
     }
 
     #[test]

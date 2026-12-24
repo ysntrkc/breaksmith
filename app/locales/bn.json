@@ -69,7 +69,14 @@
       "breakTextOn": "চালু",
       "breakTextOff": "বন্ধ",
       "breakTextFixed": "নির্দিষ্ট লেখা",
-      "breakTextInfo": "বিরতির সময় যে লেখা দেখাবে তা লিখুন"
+      "breakTextInfo": "বিরতির সময় যে লেখা দেখাবে তা লিখুন",
+      "corner": "স্ক্রিনের কোণ",
+      "cornerInfo": "স্ক্রিনের বাকি অংশ খালি থাকে। বোতাম ছাড়া অন্য জায়গার ক্লিক নিচের অ্যাপে যায়।",
+      "cornerDndInfo": "পুরো স্ক্রিনের গেম দু নট ডিসটার্ব মোড চালু করলেও দেখা যায়।",
+      "cornerTopLeft": "উপরে বামে",
+      "cornerTopRight": "উপরে ডানে",
+      "cornerBottomLeft": "নিচে বামে",
+      "cornerBottomRight": "নিচে ডানে"
     },
     "theme": {
       "appearance": "চেহারা:",
@@ -82,7 +89,11 @@
       "sparkle": "ঝিকিমিকি",
       "sonar": "সোনার",
       "doorbell": "দরজার ঘণ্টা",
-      "flute": "বাঁশি"
+      "flute": "বাঁশি",
+      "windowCorners": "বিরতির উইন্ডোর কোণ",
+      "windowCornersInfo": "পুরো স্ক্রিনের বিরতিতে প্রযোজ্য নয়।",
+      "squareCorners": "চৌকো",
+      "roundedCorners": "গোলাকার"
     },
     "about": {
       "license": "লাইসেন্স:",

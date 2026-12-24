@@ -2,7 +2,10 @@ use crate::planner::Reading;
 use std::ffi::c_void;
 use std::mem::{size_of, zeroed};
 use std::ptr::{null, null_mut};
-use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+use windows_sys::Win32::Foundation::{CloseHandle, HWND, INVALID_HANDLE_VALUE, RECT};
+use windows_sys::Win32::Graphics::Gdi::{
+    GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST,
+};
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
 };
@@ -15,6 +18,10 @@ use windows_sys::Win32::System::RemoteDesktop::{
 };
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO};
+use windows_sys::Win32::UI::Shell::{SHQueryUserNotificationState, QUNS_RUNNING_D3D_FULL_SCREEN};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    GetClassNameW, GetForegroundWindow, GetShellWindow, GetWindowLongPtrW, GetWindowRect, GWL_STYLE, WS_CAPTION,
+};
 use windows_sys::core::PCWSTR;
 use windows_sys::w;
 
@@ -47,6 +54,45 @@ impl System {
             status == 0 && (profile == 1 || profile == 2)
         }
     }
+}
+
+/// A game, or any other app that covers its whole monitor. While Do Not Disturb is on, Windows itself
+/// only tells about games that draw in exclusive full screen.
+pub fn is_full_screen() -> bool {
+    // SAFETY: plain calls with structures of the right size. They fail when the window is gone.
+    unsafe {
+        let mut state = 0;
+        if SHQueryUserNotificationState(&mut state) == 0 && state == QUNS_RUNNING_D3D_FULL_SCREEN {
+            return true;
+        }
+        let window = GetForegroundWindow();
+        // The desktop covers everything too.
+        if window.is_null() || window == GetShellWindow() || is_desktop(window) {
+            return false;
+        }
+        let mut frame: RECT = zeroed();
+        let mut monitor: MONITORINFO = zeroed();
+        monitor.cbSize = size_of::<MONITORINFO>() as u32;
+        if GetWindowRect(window, &mut frame) == 0
+            || GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &mut monitor) == 0
+        {
+            return false;
+        }
+        let whole = monitor.rcMonitor;
+        let has_title_bar = GetWindowLongPtrW(window, GWL_STYLE) as u32 & WS_CAPTION == WS_CAPTION;
+        !has_title_bar
+            && frame.left <= whole.left
+            && frame.top <= whole.top
+            && frame.right >= whole.right
+            && frame.bottom >= whole.bottom
+    }
+}
+
+/// With some wallpapers another window than the shell's own holds the desktop.
+unsafe fn is_desktop(window: HWND) -> bool {
+    let mut name = [0u16; 16];
+    let length = GetClassNameW(window, name.as_mut_ptr(), name.len() as i32).max(0) as usize;
+    String::from_utf16_lossy(&name[..length]) == "WorkerW"
 }
 
 fn idle() -> i64 {

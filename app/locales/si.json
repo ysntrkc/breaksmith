@@ -53,7 +53,14 @@
       "breakTextOn": "සක්‍රියයි",
       "breakTextOff": "අක්‍රියයි",
       "breakTextFixed": "ස්ථිර පෙළ",
-      "breakTextInfo": "විවේක කාලය තුළ පෙන්විය යුතු පෙළ ලියන්න"
+      "breakTextInfo": "විවේක කාලය තුළ පෙන්විය යුතු පෙළ ලියන්න",
+      "corner": "තිරයේ කෙළවර",
+      "cornerInfo": "තිරයේ ඉතිරි කොටස නිදහස්ව පවතී. බොත්තම් හැර අනෙක් ක්ලික් කිරීම් යටින් ඇති යෙදුමට යයි.",
+      "cornerDndInfo": "සම්පූර්ණ තිරයේ ක්‍රීඩාවක් බාධා නොකරන්න මාදිලිය සක්‍රීය කළ විටත් දිස්වේ.",
+      "cornerTopLeft": "ඉහළ වම",
+      "cornerTopRight": "ඉහළ දකුණ",
+      "cornerBottomLeft": "පහළ වම",
+      "cornerBottomRight": "පහළ දකුණ"
     },
     "schedule": {
       "miniBreaks": "කුඩා විවේක:",
@@ -84,7 +91,11 @@
       "sparkle": "දිලිසීම",
       "sonar": "සෝනාර්",
       "doorbell": "දොර සීනුව",
-      "flute": "බටනලාව"
+      "flute": "බටනලාව",
+      "windowCorners": "විවේක කවුළුවේ කෙළවරවල්",
+      "windowCornersInfo": "සම්පූර්ණ තිරයේ විවේකවලට අදාළ නොවේ.",
+      "squareCorners": "හතරැස්",
+      "roundedCorners": "වටකුරු"
     },
     "statistics": {
       "title": "සංඛ්‍යාලේඛන",

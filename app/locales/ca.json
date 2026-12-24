@@ -40,7 +40,14 @@
       "breakTextOn": "Activat",
       "breakTextOff": "Desactivat",
       "breakTextFixed": "Text fix",
-      "breakTextInfo": "Escriviu el text que es mostrarà durant les pauses"
+      "breakTextInfo": "Escriviu el text que es mostrarà durant les pauses",
+      "corner": "Cantonada de la pantalla",
+      "cornerInfo": "La resta de la pantalla queda lliure. Els clics van a l'aplicació de sota, excepte sobre els botons.",
+      "cornerDndInfo": "També apareix quan un joc a pantalla completa activa el mode No Molestar.",
+      "cornerTopLeft": "A dalt a l'esquerra",
+      "cornerTopRight": "A dalt a la dreta",
+      "cornerBottomLeft": "A baix a l'esquerra",
+      "cornerBottomRight": "A baix a la dreta"
     },
     "schedule": {
       "miniBreaks": "Mini Pauses:",
@@ -80,6 +87,10 @@
       "sonar": "Sonar",
       "doorbell": "Timbre",
       "flute": "Flauta",
+      "windowCorners": "Cantonades de la finestra de pauses",
+      "windowCornersInfo": "No s'aplica a les pauses a pantalla completa.",
+      "squareCorners": "Rectes",
+      "roundedCorners": "Arrodonides",
       "trayIcon": "Icona del menú:",
       "colour": "Color",
       "graphiteCrystal": "Cristall de grafit",

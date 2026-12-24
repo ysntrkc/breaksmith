@@ -136,21 +136,28 @@ pub fn area(monitor: &Monitor) -> Area {
     }
 }
 
-/// The bottom right corner, free of the taskbar.
-pub fn corner(monitor: &Monitor, width: f64, height: f64, margin: f64) -> Area {
+/// A corner like "top-left", free of the taskbar.
+pub fn corner(monitor: &Monitor, corner: &str, width: f64, height: f64, margin: f64) -> Area {
     let units = units(monitor);
     let scale = monitor.scale_factor() / units;
     let work = monitor.work_area();
-    let (width, height, margin) = (width * scale, height * scale, margin * scale);
-    Area {
-        x: (work.position.x as f64 + work.size.width as f64) / units - width - margin,
-        y: (work.position.y as f64 + work.size.height as f64) / units - height - margin,
-        width,
-        height,
-    }
+    let work = Area {
+        x: work.position.x as f64 / units,
+        y: work.position.y as f64 / units,
+        width: work.size.width as f64 / units,
+        height: work.size.height as f64 / units,
+    };
+    work.corner(corner, width * scale, height * scale, margin * scale)
 }
 
 impl Area {
+    /// Anything that is not another corner means the bottom right one.
+    fn corner(self, corner: &str, width: f64, height: f64, margin: f64) -> Self {
+        let x = if corner.ends_with("-left") { margin } else { self.width - width - margin };
+        let y = if corner.starts_with("top-") { margin } else { self.height - height - margin };
+        Self { x: self.x + x, y: self.y + y, width, height }
+    }
+
     pub fn centered(self, width: f64, height: f64) -> Self {
         let (width, height) = (width.floor(), height.floor());
         Self {
@@ -200,6 +207,21 @@ mod tests {
         assert_eq!(choose(json!("0")), Some(0));
         assert_eq!(choose(json!(7)), Some(2));
         assert_eq!(super::choose(&json!("secondary"), &names[..1], 0, 0), Some(0));
+    }
+
+    #[test]
+    fn finds_the_corners_of_an_area() {
+        let area = Area { x: -1920.0, y: 40.0, width: 1920.0, height: 1040.0 };
+        let place = |corner: &str| {
+            let place = area.corner(corner, 400.0, 200.0, 10.0);
+            assert_eq!((place.width, place.height), (400.0, 200.0));
+            (place.x, place.y)
+        };
+        assert_eq!(place("top-left"), (-1910.0, 50.0));
+        assert_eq!(place("top-right"), (-410.0, 50.0));
+        assert_eq!(place("bottom-left"), (-1910.0, 870.0));
+        assert_eq!(place("bottom-right"), (-410.0, 870.0));
+        assert_eq!(place("elsewhere"), place("bottom-right"));
     }
 
     #[test]

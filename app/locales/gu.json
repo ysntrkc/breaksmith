@@ -53,7 +53,14 @@
       "breakTextOn": "ચાલુ",
       "breakTextOff": "બંધ",
       "breakTextFixed": "નિશ્ચિત લખાણ",
-      "breakTextInfo": "વિરામ દરમિયાન બતાવવાનું લખાણ લખો"
+      "breakTextInfo": "વિરામ દરમિયાન બતાવવાનું લખાણ લખો",
+      "corner": "સ્ક્રીનનો ખૂણો",
+      "cornerInfo": "બાકીની સ્ક્રીન ખાલી રહે છે. બટનો સિવાયની ક્લિક નીચેની એપ પર જાય છે.",
+      "cornerDndInfo": "ફૂલ સ્ક્રીન ગેમ ખલેલ પાડશો નહીં ચાલુ કરે ત્યારે પણ દેખાય છે.",
+      "cornerTopLeft": "ઉપર ડાબે",
+      "cornerTopRight": "ઉપર જમણે",
+      "cornerBottomLeft": "નીચે ડાબે",
+      "cornerBottomRight": "નીચે જમણે"
     },
     "schedule": {
       "miniBreaks": "લઘુ વિરામો:",
@@ -99,6 +106,10 @@
       "sonar": "સોનાર",
       "doorbell": "ડોરબેલ",
       "flute": "વાંસળી",
+      "windowCorners": "વિરામ વિંડોના ખૂણા",
+      "windowCornersInfo": "ફૂલ સ્ક્રીન વિરામને લાગુ પડતું નથી.",
+      "squareCorners": "ચોરસ",
+      "roundedCorners": "ગોળ",
       "trayIcon": "મેનુબર ચિહ્ન:",
       "colour": "રંગ",
       "monochrome": "મોનોક્રોમ",

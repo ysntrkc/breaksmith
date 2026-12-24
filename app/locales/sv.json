@@ -54,7 +54,14 @@
       "breakTextOn": "På",
       "breakTextOff": "Av",
       "breakTextFixed": "Fast text",
-      "breakTextInfo": "Skriv texten som ska visas under pauserna"
+      "breakTextInfo": "Skriv texten som ska visas under pauserna",
+      "corner": "Skärmens hörn",
+      "cornerInfo": "Resten av skärmen förblir fri. Klick går till appen under, utom på knapparna.",
+      "cornerDndInfo": "Visas även när ett spel i helskärm slår på Stör ej.",
+      "cornerTopLeft": "Uppe till vänster",
+      "cornerTopRight": "Uppe till höger",
+      "cornerBottomLeft": "Nere till vänster",
+      "cornerBottomRight": "Nere till höger"
     },
     "schedule": {
       "miniBreaks": "Korta pauser:",
@@ -99,6 +106,10 @@
       "sonar": "Ekolod",
       "doorbell": "Dörrklocka",
       "flute": "Flöjt",
+      "windowCorners": "Pausfönstrets hörn",
+      "windowCornersInfo": "Gäller inte pauser i helskärm.",
+      "squareCorners": "Raka",
+      "roundedCorners": "Rundade",
       "trayIcon": "Ikon i systemfältet eller menyraden:",
       "colour": "Färg",
       "monochrome": "Svartvit",

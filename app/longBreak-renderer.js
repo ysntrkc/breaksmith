@@ -4,6 +4,7 @@ import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
 import fitText from './utils/fitText.js'
 import createBreakProgress from './utils/breakProgress.js'
+import { applyBreakShape, createClickableSpots, isInCorner } from './utils/breakShape.js'
 import { renderBreakSegments, formatCountdown } from './utils/breakView.js'
 import './platform.js'
 
@@ -11,6 +12,7 @@ window.onload = async (event) => {
   const [idea, started, duration, strictMode, postpone,
     postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage, segments = []] = await window.breaks.getBreakData()
 
+  applyBreakShape()
   applyBreakBackground(backgroundImage)
 
   document.ondragover = event =>
@@ -29,7 +31,7 @@ window.onload = async (event) => {
   const longBreakColor = await window.settings.get('longBreakColor')
 
   new HtmlTranslate(document).translate()
-  applyBreakHealthEffect(danger, breakHealthMode, longBreakColor)
+  applyBreakHealthEffect(danger, breakHealthMode, longBreakColor, isInCorner() ? 0.3 : 1)
 
   const runOnce = createRunOnce()
   const postponeFromCLI = runOnce(() => window.breaks.postponeBreak('cli'))
@@ -94,6 +96,7 @@ window.onload = async (event) => {
   manualFinishElement.onclick = runOnce(() => window.breaks.finishBreak(manualAwaiting))
 
   let lastShownSecond = null
+  const reportClickable = createClickableSpots()
 
   setInterval(async () => {
     if (showCurrentTime) {
@@ -104,6 +107,7 @@ window.onload = async (event) => {
     const currentSecond = Math.floor(passed / 1000)
     const secondChanged = currentSecond !== lastShownSecond
     lastShownSecond = currentSecond
+    reportClickable()
     if (!manualAwaiting) {
       if (passed < duration) {
         const passedPercent = passed / duration * 100
@@ -169,5 +173,6 @@ window.onload = async (event) => {
     }
   })
 
+  reportClickable()
   await window.breaks.signalLoaded()
 }

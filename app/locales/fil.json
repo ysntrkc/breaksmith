@@ -58,6 +58,10 @@
       "sonar": "Sonar",
       "doorbell": "Doorbell",
       "flute": "Plauta",
+      "windowCorners": "Mga sulok ng window ng pahinga",
+      "windowCornersInfo": "Hindi para sa mga pahingang nasa buong screen.",
+      "squareCorners": "Parisukat",
+      "roundedCorners": "Bilugan",
       "trayIcon": "Icon ng Menubar:",
       "colour": "Colour",
       "monochrome": "Monochrome",
@@ -84,7 +88,14 @@
       "breakTextOn": "Bukas",
       "breakTextOff": "Sarado",
       "breakTextFixed": "Nakapirming teksto",
-      "breakTextInfo": "Isulat ang tekstong ipapakita kapag nasa pahinga"
+      "breakTextInfo": "Isulat ang tekstong ipapakita kapag nasa pahinga",
+      "corner": "Sulok ng screen",
+      "cornerInfo": "Mananatiling libre ang natitirang bahagi ng screen. Ang mga pag-click ay napupunta sa app sa ilalim, maliban sa mga button.",
+      "cornerDndInfo": "Lumalabas din kapag binuksan ng larong nasa buong screen ang Do Not Disturb.",
+      "cornerTopLeft": "Itaas sa kaliwa",
+      "cornerTopRight": "Itaas sa kanan",
+      "cornerBottomLeft": "Ibaba sa kaliwa",
+      "cornerBottomRight": "Ibaba sa kanan"
     },
     "heart": {
       "loveStretchly": "Mahal mo ang iyong Breaksmith?",

@@ -53,7 +53,14 @@
       "breakTextOn": "켜기",
       "breakTextOff": "끄기",
       "breakTextFixed": "고정 문구",
-      "breakTextInfo": "휴식 중에 표시할 문구를 입력하세요"
+      "breakTextInfo": "휴식 중에 표시할 문구를 입력하세요",
+      "corner": "화면 모서리",
+      "cornerInfo": "화면의 나머지 부분은 그대로 사용할 수 있습니다. 버튼을 제외한 클릭은 아래 앱으로 전달됩니다.",
+      "cornerDndInfo": "전체 화면 게임이 방해금지 모드를 켰을 때도 표시됩니다.",
+      "cornerTopLeft": "왼쪽 위",
+      "cornerTopRight": "오른쪽 위",
+      "cornerBottomLeft": "왼쪽 아래",
+      "cornerBottomRight": "오른쪽 아래"
     },
     "schedule": {
       "miniBreaks": "짧은 휴식:",
@@ -98,6 +105,10 @@
       "sonar": "소나",
       "doorbell": "초인종",
       "flute": "플루트",
+      "windowCorners": "휴식 창의 모서리",
+      "windowCornersInfo": "전체 화면 휴식에는 적용되지 않습니다.",
+      "squareCorners": "각지게",
+      "roundedCorners": "둥글게",
       "trayIcon": "메뉴바 아이콘:",
       "colour": "색상",
       "monochrome": "흑백",

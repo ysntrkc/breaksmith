@@ -52,6 +52,9 @@ jobs:
         Stop-Process -Name Breaksmith
         Get-ChildItem out/*.exe | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
         'Installed app: {0:N1} MB' -f ((Get-ChildItem $app -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+    - name: Test a break in a corner above a full screen app
+      shell: pwsh
+      run: .github/scripts/corner-break.ps1 "$env:LOCALAPPDATA/Breaksmith/Breaksmith.exe"
     - name: Upload installer
       uses: actions/upload-artifact@v6
       with:

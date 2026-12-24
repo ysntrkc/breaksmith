@@ -87,6 +87,10 @@
       "sonar": "โซนาร์",
       "doorbell": "กริ่งประตู",
       "flute": "ฟลูต",
+      "windowCorners": "มุมของหน้าต่างพัก",
+      "windowCornersInfo": "ไม่มีผลกับการพักแบบเต็มจอ",
+      "squareCorners": "เหลี่ยม",
+      "roundedCorners": "มน",
       "windChime": "กระดิ่งลม",
       "crystalGlass": "เคาะแก้ว",
       "enableSounds": "เปิดเสียง",
@@ -141,7 +145,14 @@
       "breakTextOn": "เปิด",
       "breakTextOff": "ปิด",
       "breakTextFixed": "ข้อความคงที่",
-      "breakTextInfo": "พิมพ์ข้อความที่จะแสดงระหว่างพัก"
+      "breakTextInfo": "พิมพ์ข้อความที่จะแสดงระหว่างพัก",
+      "corner": "มุมจอ",
+      "cornerInfo": "ส่วนที่เหลือของจอยังใช้งานได้ การคลิกจะส่งไปยังแอปด้านล่าง ยกเว้นบนปุ่ม",
+      "cornerDndInfo": "แสดงแม้เมื่อเกมเต็มจอเปิดโหมดห้ามรบกวน",
+      "cornerTopLeft": "บนซ้าย",
+      "cornerTopRight": "บนขวา",
+      "cornerBottomLeft": "ล่างซ้าย",
+      "cornerBottomRight": "ล่างขวา"
     },
     "nav": {
       "heart": "รัก Breaksmith จัง",

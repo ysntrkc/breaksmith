@@ -53,7 +53,14 @@
       "breakTextOn": "ਚਾਲੂ",
       "breakTextOff": "ਬੰਦ",
       "breakTextFixed": "ਪੱਕੀ ਲਿਖਤ",
-      "breakTextInfo": "ਬਰੇਕ ਦੇ ਦੌਰਾਨ ਦਿਖਾਉਣ ਲਈ ਲਿਖਤ ਲਿਖੋ"
+      "breakTextInfo": "ਬਰੇਕ ਦੇ ਦੌਰਾਨ ਦਿਖਾਉਣ ਲਈ ਲਿਖਤ ਲਿਖੋ",
+      "corner": "ਸਕਰੀਨ ਦਾ ਕੋਨਾ",
+      "cornerInfo": "ਬਾਕੀ ਸਕਰੀਨ ਖਾਲੀ ਰਹਿੰਦੀ ਹੈ। ਬਟਨਾਂ ਤੋਂ ਇਲਾਵਾ ਕਲਿੱਕ ਹੇਠਲੀ ਐਪ ਨੂੰ ਜਾਂਦੇ ਹਨ।",
+      "cornerDndInfo": "ਉਦੋਂ ਵੀ ਦਿਖਦੀ ਹੈ ਜਦੋਂ ਪੂਰੀ ਸਕਰੀਨ ਵਾਲੀ ਗੇਮ ਪਰੇਸ਼ਾਨ ਨਾ ਕਰੋ ਚਾਲੂ ਕਰਦੀ ਹੈ।",
+      "cornerTopLeft": "ਉੱਪਰ ਖੱਬੇ",
+      "cornerTopRight": "ਉੱਪਰ ਸੱਜੇ",
+      "cornerBottomLeft": "ਹੇਠਾਂ ਖੱਬੇ",
+      "cornerBottomRight": "ਹੇਠਾਂ ਸੱਜੇ"
     },
     "schedule": {
       "miniBreaks": "ਛੋਟੇ ਬਰੇਕ:",
@@ -98,6 +105,10 @@
       "sonar": "ਸੋਨਾਰ",
       "doorbell": "ਦਰਵਾਜ਼ੇ ਦੀ ਘੰਟੀ",
       "flute": "ਬੰਸਰੀ",
+      "windowCorners": "ਬਰੇਕ ਵਿੰਡੋ ਦੇ ਕੋਨੇ",
+      "windowCornersInfo": "ਪੂਰੀ ਸਕਰੀਨ ਵਾਲੀਆਂ ਬਰੇਕਾਂ 'ਤੇ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ।",
+      "squareCorners": "ਚੌਰਸ",
+      "roundedCorners": "ਗੋਲ",
       "trayIcon": "ਮੀਨੂਬਾਰ ਆਈਕਨ:",
       "colour": "ਰੰਗ",
       "monochrome": "ਮੋਨੋਕ੍ਰੋਮ",

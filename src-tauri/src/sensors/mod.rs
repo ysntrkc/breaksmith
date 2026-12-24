@@ -30,6 +30,11 @@ impl crate::planner::Sensors for Sensors {
         self.system.do_not_disturb()
     }
 
+    #[cfg(windows)]
+    fn is_full_screen(&mut self) -> bool {
+        system::is_full_screen()
+    }
+
     fn running(&mut self, commands: &[String]) -> Option<String> {
         let running = system::running_apps();
         commands

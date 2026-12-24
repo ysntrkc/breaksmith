@@ -53,7 +53,14 @@
       "breakTextOn": "Ŝaltita",
       "breakTextOff": "Malŝaltita",
       "breakTextFixed": "Fiksa teksto",
-      "breakTextInfo": "Skribu la tekston por montri dum paŭzoj"
+      "breakTextInfo": "Skribu la tekston por montri dum paŭzoj",
+      "corner": "En angulo de la ekrano",
+      "cornerInfo": "La cetero de la ekrano restas libera. Klakoj iras al la suba programo, krom sur la butonoj.",
+      "cornerDndInfo": "Aperas ankaŭ kiam tutekrana ludo ŝaltas la senĝenan reĝimon.",
+      "cornerTopLeft": "Supre maldekstre",
+      "cornerTopRight": "Supre dekstre",
+      "cornerBottomLeft": "Malsupre maldekstre",
+      "cornerBottomRight": "Malsupre dekstre"
     },
     "schedule": {
       "miniBreaks": "Paŭzetoj:",
@@ -98,6 +105,10 @@
       "sonar": "Sonaro",
       "doorbell": "Porda sonorilo",
       "flute": "Fluto",
+      "windowCorners": "Anguloj de la paŭza fenestro",
+      "windowCornersInfo": "Ne validas por tutekranaj paŭzoj.",
+      "squareCorners": "Rektaj",
+      "roundedCorners": "Rondigitaj",
       "trayIcon": "Menubreta bildsimbolo:",
       "colour": "Kolora",
       "monochrome": "Unukolora",

@@ -54,7 +54,14 @@
       "breakTextOn": "Activé",
       "breakTextOff": "Désactivé",
       "breakTextFixed": "Texte fixe",
-      "breakTextInfo": "Écrivez le texte à afficher pendant les pauses"
+      "breakTextInfo": "Écrivez le texte à afficher pendant les pauses",
+      "corner": "Coin de l'écran",
+      "cornerInfo": "Le reste de l'écran reste libre. Les clics vont à l'application en dessous, sauf sur les boutons.",
+      "cornerDndInfo": "Apparaît aussi quand un jeu en plein écran active le mode « Ne pas déranger ».",
+      "cornerTopLeft": "En haut à gauche",
+      "cornerTopRight": "En haut à droite",
+      "cornerBottomLeft": "En bas à gauche",
+      "cornerBottomRight": "En bas à droite"
     },
     "schedule": {
       "miniBreaks": "Petites pauses :",
@@ -99,6 +106,10 @@
       "sonar": "Sonar",
       "doorbell": "Sonnette",
       "flute": "Flûte",
+      "windowCorners": "Coins de la fenêtre de pause",
+      "windowCornersInfo": "Ne s'applique pas aux pauses en plein écran.",
+      "squareCorners": "Droits",
+      "roundedCorners": "Arrondis",
       "trayIcon": "Icône de la barre de menu :",
       "colour": "Couleur",
       "monochrome": "Monochrome",

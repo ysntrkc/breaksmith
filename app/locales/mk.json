@@ -57,7 +57,14 @@
       "breakTextOn": "Вклучено",
       "breakTextOff": "Исклучено",
       "breakTextFixed": "Постојан текст",
-      "breakTextInfo": "Напишете го текстот што ќе се прикажува за време на паузите"
+      "breakTextInfo": "Напишете го текстот што ќе се прикажува за време на паузите",
+      "corner": "Агол на екранот",
+      "cornerInfo": "Остатокот од екранот останува слободен. Кликовите одат до апликацијата отдолу, освен на копчињата.",
+      "cornerDndInfo": "Се појавува и кога игра на цел екран ќе го вклучи режимот „Не вознемирувај“.",
+      "cornerTopLeft": "Горе лево",
+      "cornerTopRight": "Горе десно",
+      "cornerBottomLeft": "Долу лево",
+      "cornerBottomRight": "Долу десно"
     },
     "nav": {
       "heart": "Засакај го Breaksmith",
@@ -86,7 +93,11 @@
       "sparkle": "Сјај",
       "sonar": "Сонар",
       "doorbell": "Ѕвоно на врата",
-      "flute": "Флејта"
+      "flute": "Флејта",
+      "windowCorners": "Агли на прозорецот за пауза",
+      "windowCornersInfo": "Не важи за паузи на цел екран.",
+      "squareCorners": "Прави",
+      "roundedCorners": "Заоблени"
     },
     "statistics": {
       "title": "Статистика",

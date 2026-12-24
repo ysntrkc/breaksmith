@@ -38,7 +38,14 @@
       "breakTextOn": "روشن",
       "breakTextOff": "خاموش",
       "breakTextFixed": "متن ثابت",
-      "breakTextInfo": "متنی را که هنگام استراحت نمایش داده شود بنویسید"
+      "breakTextInfo": "متنی را که هنگام استراحت نمایش داده شود بنویسید",
+      "corner": "گوشهٔ صفحه",
+      "cornerInfo": "بقیهٔ صفحه آزاد می‌ماند. کلیک‌ها به برنامهٔ زیرین می‌رسند، مگر روی دکمه‌ها.",
+      "cornerDndInfo": "وقتی یک بازی تمام‌صفحه حالت «مزاحم نشوید» را روشن کند هم نمایش داده می‌شود.",
+      "cornerTopLeft": "بالا چپ",
+      "cornerTopRight": "بالا راست",
+      "cornerBottomLeft": "پایین چپ",
+      "cornerBottomRight": "پایین راست"
     },
     "nav": {
       "heart": "ابراز علاقه به Breaksmith",
@@ -64,6 +71,10 @@
       "sonar": "سونار",
       "doorbell": "زنگ در",
       "flute": "فلوت",
+      "windowCorners": "گوشه‌های پنجرهٔ استراحت",
+      "windowCornersInfo": "برای استراحت‌های تمام‌صفحه اعمال نمی‌شود.",
+      "squareCorners": "تیز",
+      "roundedCorners": "گرد",
       "windChime": "ناقوس بادی",
       "crystalGlass": "شیشه کریستال",
       "enableSounds": "فعال‌سازی صداها",

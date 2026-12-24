@@ -53,7 +53,14 @@
       "breakTextOn": "Attivo",
       "breakTextOff": "Disattivato",
       "breakTextFixed": "Testo fisso",
-      "breakTextInfo": "Scrivi il testo da mostrare durante le pause"
+      "breakTextInfo": "Scrivi il testo da mostrare durante le pause",
+      "corner": "In un angolo dello schermo",
+      "cornerInfo": "Il resto dello schermo resta libero. I clic passano all'app sottostante, tranne sui pulsanti.",
+      "cornerDndInfo": "Appare anche quando un gioco a tutto schermo attiva Non disturbare.",
+      "cornerTopLeft": "In alto a sinistra",
+      "cornerTopRight": "In alto a destra",
+      "cornerBottomLeft": "In basso a sinistra",
+      "cornerBottomRight": "In basso a destra"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausa:",
@@ -98,6 +105,10 @@
       "sonar": "Sonar",
       "doorbell": "Campanello",
       "flute": "Flauto",
+      "windowCorners": "Angoli della finestra di pausa",
+      "windowCornersInfo": "Non vale per le pause a tutto schermo.",
+      "squareCorners": "Squadrati",
+      "roundedCorners": "Arrotondati",
       "trayIcon": "Icona del menù:",
       "colour": "Colore",
       "monochrome": "Monocromatica",

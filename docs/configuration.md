@@ -36,6 +36,8 @@ Here are the preferences editable in Preferences. If values in Preferences do no
 - `longBreakEndSound` - sound at the end of Long breaks
 - `miniBreakEndSound` - sound at the end of Mini breaks
 - `fullscreen` - show breaks in fullscreen mode
+- `breakInCorner` and `breakCorner` - show breaks in a corner of the screen, see [below](#breaks-in-a-corner-of-the-screen)
+- `roundedBreakWindow` - round the corners of break windows. Full screen breaks and regular windows stay as they are
 - `ideas` - show a text in breaks: break ideas, or your own text if `useFixedText` is on
 - `useFixedText` - show `fixedText` in all breaks instead of break ideas
 - `fixedText` - your own text for breaks, as plain text
@@ -246,6 +248,17 @@ If a selected file is unavailable, Breaksmith tries one other image. Empty or un
 ## Break window size *(Advanced Preferences)*
 To specify the size of the break window, set the value of `breakWindowHeight` and `breakWindowWidth` from `0` to `0.99` (which is in turn 0 to 99% of the size of the screen). Don't set 100% as that's fullscreen.
 
+## Breaks in a corner of the screen
+With `breakInCorner: true`, a break is a small card in the corner that `breakCorner` names: `"top-left"`, `"top-right"`, `"bottom-left"` or `"bottom-right"`. The question whether you are at your desk and the one about an update use the same corner.
+
+- The card never takes the keyboard. Clicks go to the app below it, except on its buttons and links, and on a text that is too long and has to be scrolled.
+- Strict mode, skipping and postponing work as in other breaks: in strict mode the card stays until the break is over, but the rest of the screen can be used.
+- It appears on the monitors chosen for breaks. If `breakContentScreen` names one monitor, only that one shows it.
+- Windows turns on Do Not Disturb by itself while a game or another app is in full screen. These breaks appear anyway. Without a full screen app, Do Not Disturb holds them back after 10 seconds, unless `monitorDnd` is `false`.
+- `fullscreen`, `showBreaksAsRegularWindows` and the size of the break window have no effect.
+
+Some games use exclusive full screen, where Windows may show no other window above them. Choose borderless or windowed full screen in the game if the card does not appear.
+
 ## Make Breaksmith show breaks as regular windows *(Advanced Preferences)* ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow)
 
 If you want Breaksmith breaks to act as regular windows (have a titlebar, turn off always on top, be minimizable and focusable) set `showBreaksAsRegularWindows` to `true`.
@@ -402,7 +415,7 @@ X11 does not fully fix global keyboard shortcuts. On GNOME, for example, they re
 ## Sync
 The Sync page of Preferences connects computers with a code. Everything is encrypted with it before it goes to the server; [server/README.md](../server/README.md) says what the server can see.
 
-These preferences stay separate on each computer: `allScreens`, `screen`, `breakContentScreen`, `openAtLogin`, `breakBackgroundImage`, `breakImageFolder`, `appExclusions`, `useKioskMode`, `syncServer` and those that hide parts of Preferences.
+These preferences stay separate on each computer: `allScreens`, `screen`, `breakContentScreen`, `breakInCorner`, `breakCorner`, `openAtLogin`, `breakBackgroundImage`, `breakImageFolder`, `appExclusions`, `useKioskMode`, `syncServer` and those that hide parts of Preferences.
 
 `syncServer` is empty for Breaksmith's own server. To use yours, set its address, such as `"syncServer": "wss://breaksmith-sync.example.workers.dev"`.
 

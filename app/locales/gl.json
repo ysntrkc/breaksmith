@@ -54,7 +54,14 @@
       "breakTextOn": "Activado",
       "breakTextOff": "Desactivado",
       "breakTextFixed": "Texto fixo",
-      "breakTextInfo": "Escribe o texto que se amosará durante os descansos"
+      "breakTextInfo": "Escribe o texto que se amosará durante os descansos",
+      "corner": "Nunha esquina da pantalla",
+      "cornerInfo": "O resto da pantalla queda libre. Os clics pasan á aplicación de debaixo, agás sobre os botóns.",
+      "cornerDndInfo": "Tamén aparece cando un xogo a pantalla completa activa o modo Sen molestias.",
+      "cornerTopLeft": "Arriba á esquerda",
+      "cornerTopRight": "Arriba á dereita",
+      "cornerBottomLeft": "Abaixo á esquerda",
+      "cornerBottomRight": "Abaixo á dereita"
     },
     "schedule": {
       "miniBreaks": "Repousos pequenos:",
@@ -99,6 +106,10 @@
       "sonar": "Sonar",
       "doorbell": "Timbre",
       "flute": "Frauta",
+      "windowCorners": "Esquinas da ventá dos descansos",
+      "windowCornersInfo": "Non se aplica aos descansos a pantalla completa.",
+      "squareCorners": "Rectas",
+      "roundedCorners": "Redondeadas",
       "trayIcon": "Icono do menú:",
       "colour": "Cor",
       "monochrome": "Monocromo",

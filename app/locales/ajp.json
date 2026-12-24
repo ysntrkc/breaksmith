@@ -68,6 +68,10 @@
       "sonar": "سونار",
       "doorbell": "جرس الباب",
       "flute": "ناي",
+      "windowCorners": "زوايا نافذة الإستراحة",
+      "windowCornersInfo": "ما بينطبق على الإستراحات بملء الشاشة.",
+      "squareCorners": "حادة",
+      "roundedCorners": "مدوّرة",
       "trayIcon": "أيقونة شريط الأدوات:",
       "colour": "اللون",
       "silence": "صمت",
@@ -123,7 +127,14 @@
       "breakTextOn": "تشغيل",
       "breakTextOff": "إيقاف",
       "breakTextFixed": "نص ثابت",
-      "breakTextInfo": "اكتب النص الذي سيظهر خلال الإستراحات"
+      "breakTextInfo": "اكتب النص الذي سيظهر خلال الإستراحات",
+      "corner": "زاوية الشاشة",
+      "cornerInfo": "باقي الشاشة بيضل فاضي. النقرات بتوصل للتطبيق اللي تحت، إلا على الأزرار.",
+      "cornerDndInfo": "بتظهر كمان لما لعبة بملء الشاشة تشغّل وضع عدم الإزعاج.",
+      "cornerTopLeft": "فوق على اليسار",
+      "cornerTopRight": "فوق على اليمين",
+      "cornerBottomLeft": "تحت على اليسار",
+      "cornerBottomRight": "تحت على اليمين"
     },
     "statistics": {
       "title": "إحصائيات",

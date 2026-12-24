@@ -18,7 +18,14 @@
       "breakTextOn": "אָן",
       "breakTextOff": "אויס",
       "breakTextFixed": "פֿעסטער טעקסט",
-      "breakTextInfo": "שרײַבט דעם טעקסט צו ווײַזן בעת די ברעכנער"
+      "breakTextInfo": "שרײַבט דעם טעקסט צו ווײַזן בעת די ברעכנער",
+      "corner": "ווינקל פֿונעם עקראַן",
+      "cornerInfo": "דער רעשט פֿונעם עקראַן בלײַבט פֿרײַ. קליקן גייען צו דער פּראָגראַם אונטן, אַחוץ אויף די קנעפּלעך.",
+      "cornerDndInfo": "באַווײַזט זיך אויך ווען אַ שפּיל אויפֿן גאַנצן עקראַן שאַלט אײַן „נישט שטערן“.",
+      "cornerTopLeft": "אויבן לינקס",
+      "cornerTopRight": "אויבן רעכטס",
+      "cornerBottomLeft": "אונטן לינקס",
+      "cornerBottomRight": "אונטן רעכטס"
     },
     "title": "Breaksmith־אָפּציעס",
     "schedule": {
@@ -42,6 +49,10 @@
       "sonar": "סאָנאַר",
       "doorbell": "טירגלאָק",
       "flute": "פֿלייט",
+      "windowCorners": "ווינקלען פֿונעם ברעכנער־פֿענצטער",
+      "windowCornersInfo": "גילט נישט פֿאַר ברעכנער אויפֿן גאַנצן עקראַן.",
+      "squareCorners": "גראָדע",
+      "roundedCorners": "קײַלעכיקע",
       "snowWhite": "ווייס־שניי",
       "graphiteCrystal": "גראפֿיט־קריסטאַל",
       "sounds": "סאָונדס:",

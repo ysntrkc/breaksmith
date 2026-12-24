@@ -54,7 +54,14 @@
       "breakTextOn": "An",
       "breakTextOff": "Aus",
       "breakTextFixed": "Fester Text",
-      "breakTextInfo": "Text eingeben, der in den Pausen angezeigt wird"
+      "breakTextInfo": "Text eingeben, der in den Pausen angezeigt wird",
+      "corner": "Bildschirmecke",
+      "cornerInfo": "Der Rest des Bildschirms bleibt frei. Klicks gehen an die App darunter, außer auf den Schaltflächen.",
+      "cornerDndInfo": "Erscheint auch, wenn ein Vollbildspiel „Nicht stören“ einschaltet.",
+      "cornerTopLeft": "Oben links",
+      "cornerTopRight": "Oben rechts",
+      "cornerBottomLeft": "Unten links",
+      "cornerBottomRight": "Unten rechts"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausen:",
@@ -99,6 +106,10 @@
       "sonar": "Sonar",
       "doorbell": "Türklingel",
       "flute": "Flöte",
+      "windowCorners": "Ecken des Pausenfensters",
+      "windowCornersInfo": "Gilt nicht für Pausen im Vollbild.",
+      "squareCorners": "Eckig",
+      "roundedCorners": "Abgerundet",
       "trayIcon": "Taskleisten-Symbol:",
       "colour": "Farbig",
       "monochrome": "Einfarbig",

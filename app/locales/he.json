@@ -38,7 +38,14 @@
       "breakTextOn": "פועל",
       "breakTextOff": "כבוי",
       "breakTextFixed": "טקסט קבוע",
-      "breakTextInfo": "כתבו את הטקסט שיוצג בזמן ההפסקות"
+      "breakTextInfo": "כתבו את הטקסט שיוצג בזמן ההפסקות",
+      "corner": "בפינת המסך",
+      "cornerInfo": "שאר המסך נשאר פנוי. לחיצות עוברות ליישום שמתחת, חוץ מלחיצות על הכפתורים.",
+      "cornerDndInfo": "מופיע גם כשמשחק במסך מלא מפעיל את מצב „לא להפריע”.",
+      "cornerTopLeft": "למעלה משמאל",
+      "cornerTopRight": "למעלה מימין",
+      "cornerBottomLeft": "למטה משמאל",
+      "cornerBottomRight": "למטה מימין"
     },
     "nav": {
       "heart": "תמיכה ב־Breaksmith",
@@ -92,6 +99,10 @@
       "sonar": "סונאר",
       "doorbell": "פעמון דלת",
       "flute": "חליל",
+      "windowCorners": "פינות חלון ההפסקה",
+      "windowCornersInfo": "לא חל על הפסקות על כל המסך.",
+      "squareCorners": "ישרות",
+      "roundedCorners": "מעוגלות",
       "windChime": "פעמוני רוח",
       "crystalGlass": "זכוכית קריסטל",
       "morningSwim": "שחיית בוקר",
