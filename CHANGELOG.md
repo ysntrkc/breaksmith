@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-24
+
 ### Added
 - a Sync page in Preferences keeps settings, statistics and the break timer the same on all computers with the same code, without an account. Breaks come on the computer in use, and a break taken, skipped or postponed there counts everywhere. The data is encrypted before it leaves the computer
 
@@ -974,7 +976,8 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - resume/pause functionality for reminder
 - scripts for creating installers for OS X, Windows, Linux
 
-[Unreleased]: https://github.com/ysntrkc/breaksmith/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/ysntrkc/breaksmith/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/ysntrkc/breaksmith/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/ysntrkc/breaksmith/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ysntrkc/breaksmith/releases/tag/v2.0.0
 [1.23.0]: https://github.com/hovancik/stretchly/compare/v1.22.1...v1.23.0
