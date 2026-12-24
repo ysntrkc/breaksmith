@@ -85,4 +85,6 @@ jobs:
         log=$HOME/.config/Breaksmith/logs/main.log
         cat "$log"
         grep -q 'loading default break ideas' "$log"
+        # Without certificates, neither updates nor sync work.
+        if grep 'could not check for new version' "$log"; then exit 1; fi
         if grep '\[error\]' "$log"; then exit 1; fi
