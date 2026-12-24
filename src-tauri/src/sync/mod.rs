@@ -20,7 +20,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
 
 /// Where the app finds the server, unless `syncServer` in the preferences file names another one.
-const SERVER: &str = "wss://breaksmith-sync.ysntrkc.workers.dev";
+const SERVER: &str = "wss://breaksmith-sync.ysntrkc.dev";
 
 /// These belong to one computer: its monitors, files and programs, and how it was set up.
 const LOCAL_SETTINGS: [&str; 17] = [

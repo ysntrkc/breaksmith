@@ -29,3 +29,5 @@ jobs:
       run: npm test
     - name: Test app
       run: cargo test --manifest-path src-tauri/Cargo.toml
+    - name: Reach the sync server
+      run: cargo test --manifest-path src-tauri/Cargo.toml -- --ignored

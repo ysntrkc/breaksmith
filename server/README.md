@@ -3,7 +3,7 @@
 A [Cloudflare Worker](https://developers.cloudflare.com/workers/) that passes encrypted items between the computers of one person. The free plan is enough: an item is a setting, the break counter or some records of the statistics, and rooms sleep while nobody talks.
 
 - `npm install`, then `npm start` runs it on this computer and `npm test` tests it.
-- `npx wrangler login` and `npm run deploy` put it on your own Cloudflare account. Then set `"syncServer": "wss://breaksmith-sync.<your name>.workers.dev"` in the preferences file of Breaksmith on all computers.
+- `npx wrangler login` and `npm run deploy` put it on your own Cloudflare account. Set `workers_dev` to `true` in `wrangler.jsonc` first, or add a domain of your own to the Worker. Then set `"syncServer": "wss://breaksmith-sync.<your name>.workers.dev"` in the preferences file of Breaksmith on all computers.
 - Pushes to `main` deploy it with `.github/workflows/sync-server.yml`, which needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## What the server knows

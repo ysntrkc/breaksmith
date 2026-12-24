@@ -227,3 +227,27 @@ async fn talk(mut socket: Socket, orders: &mut UnboundedReceiver<Order>, report:
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Needs the internet, so only `cargo test -- --ignored` runs it.
+    #[test]
+    #[ignore]
+    fn reaches_the_real_server() {
+        let name = crate::sync::code::new_name;
+        let target =
+            Target { server: crate::sync::SERVER.into(), room: name(), password: name(), device: name(), create: false };
+        let (sender, reports) = std::sync::mpsc::channel();
+        let _connection = Connection::open(target, move |report| {
+            let _ = sender.send(report);
+        });
+        // It is there and says that it does not know this code.
+        let mut report = reports.recv_timeout(Duration::from_secs(60)).unwrap();
+        if report == Report::Offline {
+            report = reports.recv_timeout(Duration::from_secs(60)).unwrap();
+        }
+        assert_eq!(report, Report::Unknown);
+    }
+}
