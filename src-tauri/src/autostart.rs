@@ -86,10 +86,12 @@ mod system {
         crate::paths::app_data().join("autostart/breaksmith.desktop")
     }
 
+    /// The desktop passes over the entry once the app is uninstalled.
     fn entry() -> String {
-        let exe = std::env::var("APPIMAGE")
-            .unwrap_or_else(|_| std::env::current_exe().unwrap_or_default().display().to_string());
-        format!("[Desktop Entry]\nType=Application\nVersion=1.0\nName=Breaksmith\nExec=\"{exe}\"\nTerminal=false\n")
+        let exe = std::env::current_exe().unwrap_or_default().display().to_string();
+        // This is how Linux marks an app that was updated while it runs.
+        let exe = exe.trim_end_matches(" (deleted)");
+        format!("[Desktop Entry]\nType=Application\nVersion=1.0\nName=Breaksmith\nIcon=breaksmith\nExec=\"{exe}\"\nTryExec={exe}\nTerminal=false\n")
     }
 
     pub fn exists() -> bool {

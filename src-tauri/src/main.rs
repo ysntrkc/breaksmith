@@ -140,12 +140,20 @@ fn main() {
     }
 
     #[cfg(target_os = "linux")]
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none()
+        && Path::new("/proc/driver/nvidia/version").exists()
+    {
+        // With NVIDIA's own driver the web view can stay empty otherwise.
+        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+    }
+    #[cfg(target_os = "linux")]
     if std::env::var_os("GDK_BACKEND").is_none() {
+        // Wayland lets no app choose where its windows go or keep them on top. X11 does.
         // Only looked at, because the app that already runs owns the file.
         let saved = std::fs::read(paths::user_data().join("config.json")).unwrap_or_default();
         let saved: Value = serde_json::from_slice(&saved).unwrap_or_default();
-        if saved["forceX11OnWayland"] == true {
-            std::env::set_var("GDK_BACKEND", "x11");
+        if saved["forceX11OnWayland"] != false {
+            std::env::set_var("GDK_BACKEND", "x11,wayland");
         }
     }
 
@@ -157,6 +165,9 @@ fn main() {
         .plugin(tauri_plugin_single_instance::init(|app, arguments, _| {
             if arguments.len() > 1 {
                 app.state::<Inbox>().send(Message::Command(arguments[1..].to_vec()));
+            } else if cfg!(target_os = "linux") {
+                // Not every Linux desktop shows tray icons, so this is the way in.
+                app.state::<Inbox>().send(Message::Do("preferences".into()));
             }
         }))
         .plugin(tauri_plugin_dialog::init())

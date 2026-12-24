@@ -393,7 +393,7 @@ If you want to hide Strict Mode preferences section from the Preferences window,
 This might be useful for corporate installations.
 
 ## Use X11 backend on Wayland
-On Linux Wayland sessions, all break windows can open on one monitor. If you want Breaksmith to always use X11 (XWayland) instead, set `forceX11OnWayland` to `true` and restart it. Starting it with the environment variable `GDK_BACKEND=x11` does the same once; Breaksmith never changes that variable if it is already set.
+Wayland does not let apps choose where their windows go or keep them on top. On Linux Wayland sessions, Breaksmith therefore uses X11 (XWayland) if it is there. To use Wayland itself, set `forceX11OnWayland` to `false` and restart it; all break windows can then open on one monitor, and small windows in the middle of the screen. Starting it with the environment variable `GDK_BACKEND=wayland` does the same once; Breaksmith never changes that variable if it is already set.
 
 X11 does not fully fix global keyboard shortcuts. On GNOME, for example, they register but only work while an X11 window has focus.
 
@@ -418,4 +418,4 @@ This might be useful for corporate installations.
 
 ## Known issues
 - On Linux Wayland sessions, global shortcuts can appear configured but fail to work. Use the *Breaksmith* icon in the tray and the break controls.
-- On Linux Wayland sessions, all break windows can open on one monitor. See [`forceX11OnWayland`](#use-x11-backend-on-wayland).
+- On Linux Wayland sessions, all break windows can open on one monitor when X11 is turned off. See [`forceX11OnWayland`](#use-x11-backend-on-wayland).

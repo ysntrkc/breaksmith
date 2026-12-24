@@ -97,7 +97,7 @@ impl Look<'_> {
         }
         let (width, height) = (400.0, 210.0);
         let color = if is_dark(self.settings) { Color(0x1C, 0x21, 0x26, 255) } else { Color(255, 255, 255, 255) };
-        let window = self
+        let builder = self
             .builder(app, label, page)
             .inner_size(width, height)
             .decorations(false)
@@ -108,8 +108,11 @@ impl Look<'_> {
             .focused(false)
             .focusable(false)
             .accept_first_mouse(true)
-            .background_color(color)
-            .build()?;
+            .background_color(color);
+        // GTK gives a window that is not resizable the height it likes, but it keeps to limits.
+        #[cfg(target_os = "linux")]
+        let builder = builder.resizable(true).min_inner_size(width, height).max_inner_size(width, height);
+        let window = builder.build()?;
         if let Some(monitor) = monitors.get(monitors.current) {
             monitors::place(&window, monitors::corner(monitor, width, height, 16.0));
         }
@@ -146,6 +149,10 @@ impl Look<'_> {
         }
         let window = builder.build()?;
         monitors::place(&window, area);
+        // Only a window that is marked as full screen gets above the bars of a Linux desktop.
+        if cfg!(target_os = "linux") && !is_regular && settings.flag("fullscreen") {
+            window.set_fullscreen(true)?;
+        }
         Ok(window)
     }
 }

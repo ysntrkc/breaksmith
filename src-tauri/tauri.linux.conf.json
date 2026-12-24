@@ -1,0 +1,33 @@
+{
+  "mainBinaryName": "breaksmith",
+  "bundle": {
+    "targets": [
+      "deb",
+      "rpm"
+    ],
+    "icon": [
+      "../build/icons/32x32.png",
+      "../build/icons/64x64.png",
+      "../build/icons/128x128.png",
+      "../build/icons/256x256.png",
+      "../build/icons/512x512.png"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "libasound2",
+          "pkexec | policykit-1"
+        ],
+        "section": "utils",
+        "desktopTemplate": "../build/breaksmith.desktop"
+      },
+      "rpm": {
+        "depends": [
+          "libasound.so.2()(64bit)",
+          "/usr/bin/pkexec"
+        ],
+        "desktopTemplate": "../build/breaksmith.desktop"
+      }
+    }
+  }
+}
