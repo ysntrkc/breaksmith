@@ -551,5 +551,27 @@
     "later": "Senere",
     "installing": "Oppdaterer…",
     "failed": "Oppdateringen kunne ikke installeres. Du kan også laste den ned selv."
+  },
+  "sync": {
+    "title": "Synkronisering",
+    "info": "Innstillinger, statistikk og nedtellingen til pauser er like på alle datamaskinene dine. Dataene er kryptert, så serveren kan ikke lese dem.",
+    "turnOn": "Slå på med en ny kode",
+    "join": "Bruk koden fra en annen datamaskin",
+    "joinInfo": "Denne datamaskinen overtar innstillingene fra de andre.",
+    "connect": "Koble til",
+    "yourCode": "Synkroniseringskode",
+    "codeInfo": "Skriv inn denne koden på de andre datamaskinene dine. Alle som har den, kan se og endre de synkroniserte dataene dine.",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "connected": "Tilkoblet",
+    "connecting": "Kobler til…",
+    "offline": "Ingen tilkobling. Pausene fortsetter som vanlig.",
+    "online": "Andre datamaskiner på nett: {{number}}",
+    "local": "Skjermer, bakgrunnsbilder og start ved innlogging er separate på hver datamaskin.",
+    "replace": "Bytt kode",
+    "replaceInfo": "Den nåværende koden slutter å virke. De andre datamaskinene synkroniserer ikke før du skriver inn den nye koden der.",
+    "turnOff": "Slå av på denne datamaskinen",
+    "unknown": "Denne koden virker ikke. Kontroller den og prøv igjen.",
+    "replaced": "Koden ble byttet på en annen datamaskin. Skriv inn den nye her."
   }
 }

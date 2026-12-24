@@ -533,5 +533,27 @@
     "later": "Để sau",
     "installing": "Đang cập nhật…",
     "failed": "Không thể cài đặt bản cập nhật. Bạn cũng có thể tự tải về."
+  },
+  "sync": {
+    "title": "Đồng bộ",
+    "info": "Cài đặt, thống kê và bộ đếm giải lao giống nhau trên mọi máy tính của bạn. Dữ liệu được mã hóa nên máy chủ không thể đọc được.",
+    "turnOn": "Bật với mã mới",
+    "join": "Dùng mã của máy tính khác",
+    "joinInfo": "Máy tính này sẽ lấy cài đặt của các máy khác.",
+    "connect": "Kết nối",
+    "yourCode": "Mã đồng bộ",
+    "codeInfo": "Nhập mã này trên các máy tính khác của bạn. Bất kỳ ai có mã đều có thể xem và thay đổi dữ liệu đã đồng bộ của bạn.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "connected": "Đã kết nối",
+    "connecting": "Đang kết nối…",
+    "offline": "Không có kết nối. Giải lao vẫn tiếp tục như thường lệ.",
+    "online": "Máy tính khác đang trực tuyến: {{number}}",
+    "local": "Màn hình, hình nền và khởi động khi đăng nhập được giữ riêng trên từng máy tính.",
+    "replace": "Thay mã",
+    "replaceInfo": "Mã hiện tại sẽ ngừng hoạt động. Các máy tính khác sẽ không đồng bộ cho đến khi bạn nhập mã mới ở đó.",
+    "turnOff": "Tắt trên máy tính này",
+    "unknown": "Mã này không dùng được. Hãy kiểm tra và thử lại.",
+    "replaced": "Mã đã được thay trên một máy tính khác. Hãy nhập mã mới vào đây."
   }
 }

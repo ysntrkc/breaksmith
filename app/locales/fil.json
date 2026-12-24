@@ -496,5 +496,27 @@
     "later": "Mamaya",
     "installing": "Nag-a-update…",
     "failed": "Hindi ma-install ang update. Maaari mo rin itong i-download."
+  },
+  "sync": {
+    "title": "Pag-sync",
+    "info": "Pareho ang mga setting, estadistika at timer ng pahinga sa lahat ng computer mo. Naka-encrypt ang data kaya hindi ito mababasa ng server.",
+    "turnOn": "I-on gamit ang bagong code",
+    "join": "Gamitin ang code ng ibang computer",
+    "joinInfo": "Kukunin ng computer na ito ang mga setting ng iba.",
+    "connect": "Kumonekta",
+    "yourCode": "Code ng pag-sync",
+    "codeInfo": "Ilagay ang code na ito sa iba mong computer. Makikita at mababago ng sinumang may hawak nito ang naka-sync mong data.",
+    "copy": "Kopyahin",
+    "copied": "Nakopya na",
+    "connected": "Nakakonekta",
+    "connecting": "Kumokonekta…",
+    "offline": "Walang koneksyon. Tuloy ang mga pahinga gaya ng dati.",
+    "online": "Iba pang computer na online: {{number}}",
+    "local": "Hiwalay sa bawat computer ang mga monitor, larawan sa background at pagsisimula sa pag-login.",
+    "replace": "Palitan ang code",
+    "replaceInfo": "Hindi na gagana ang kasalukuyang code. Hindi magsi-sync ang ibang computer hanggang hindi mo inilalagay doon ang bagong code.",
+    "turnOff": "I-off sa computer na ito",
+    "unknown": "Hindi gumagana ang code na ito. Suriin ito at subukan ulit.",
+    "replaced": "Napalitan ang code sa ibang computer. Ilagay dito ang bago."
   }
 }

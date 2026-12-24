@@ -43,7 +43,7 @@ Click the tray icon (right-click on Windows) to open Preferences. More options a
 
 A changed duration applies from the next scheduled break.
 
-The Statistics page shows the breaks of each week and day. They are kept only on your computer.
+The Statistics page shows the breaks of each week and day. They are kept only on your computers.
 
 ## Development
 

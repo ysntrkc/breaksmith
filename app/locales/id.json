@@ -551,5 +551,27 @@
     "later": "Nanti",
     "installing": "Memperbarui…",
     "failed": "Pembaruan tidak dapat dipasang. Anda juga dapat mengunduhnya sendiri."
+  },
+  "sync": {
+    "title": "Sinkronisasi",
+    "info": "Pengaturan, statistik, dan pengatur waktu istirahat tetap sama di semua komputer Anda. Data dienkripsi sehingga server tidak dapat membacanya.",
+    "turnOn": "Aktifkan dengan kode baru",
+    "join": "Gunakan kode dari komputer lain",
+    "joinInfo": "Komputer ini mengambil pengaturan dari yang lain.",
+    "connect": "Hubungkan",
+    "yourCode": "Kode sinkronisasi",
+    "codeInfo": "Masukkan kode ini di komputer Anda yang lain. Siapa pun yang memilikinya dapat melihat dan mengubah data Anda yang disinkronkan.",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "connected": "Terhubung",
+    "connecting": "Menghubungkan…",
+    "offline": "Tidak ada koneksi. Istirahat tetap berjalan seperti biasa.",
+    "online": "Komputer lain yang daring: {{number}}",
+    "local": "Monitor, gambar latar, dan mulai saat login tetap terpisah di setiap komputer.",
+    "replace": "Ganti kode",
+    "replaceInfo": "Kode saat ini tidak akan berfungsi lagi. Komputer lain tidak akan disinkronkan sampai Anda memasukkan kode baru di sana.",
+    "turnOff": "Nonaktifkan di komputer ini",
+    "unknown": "Kode ini tidak berfungsi. Periksa lalu coba lagi.",
+    "replaced": "Kode telah diganti di komputer lain. Masukkan yang baru di sini."
   }
 }

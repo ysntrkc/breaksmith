@@ -551,5 +551,27 @@
     "later": "Máis tarde",
     "installing": "Actualizando…",
     "failed": "Non se puido instalar a actualización. Tamén podes descargala ti."
+  },
+  "sync": {
+    "title": "Sincronización",
+    "info": "A configuración, as estatísticas e o temporizador de descansos son iguais en todos os teus ordenadores. Os datos están cifrados e o servidor non pode lelos.",
+    "turnOn": "Activar cun código novo",
+    "join": "Usar o código doutro ordenador",
+    "joinInfo": "Este ordenador adopta a configuración dos demais.",
+    "connect": "Conectar",
+    "yourCode": "Código de sincronización",
+    "codeInfo": "Introduce este código nos teus outros ordenadores. Calquera que o teña pode ver e cambiar os teus datos sincronizados.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "connected": "Conectado",
+    "connecting": "Conectando…",
+    "offline": "Sen conexión. Os descansos continúan como sempre.",
+    "online": "Outros ordenadores en liña: {{number}}",
+    "local": "Os monitores, as imaxes de fondo e o inicio automático son independentes en cada ordenador.",
+    "replace": "Substituír o código",
+    "replaceInfo": "O código actual deixará de funcionar. Os outros ordenadores non se sincronizarán ata que introduzas alí o código novo.",
+    "turnOff": "Desactivar neste ordenador",
+    "unknown": "Este código non funciona. Compróbao e téntao de novo.",
+    "replaced": "O código substituíuse noutro ordenador. Introduce aquí o novo."
   }
 }

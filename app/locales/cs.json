@@ -559,5 +559,27 @@
     "later": "Později",
     "installing": "Probíhá aktualizace…",
     "failed": "Aktualizaci se nepodařilo nainstalovat. Můžete si ji také stáhnout sami."
+  },
+  "sync": {
+    "title": "Synchronizace",
+    "info": "Nastavení, statistiky a odpočet do přestávky zůstávají na všech vašich počítačích stejné. Data jsou zašifrovaná a server je nemůže přečíst.",
+    "turnOn": "Zapnout s novým kódem",
+    "join": "Použít kód z jiného počítače",
+    "joinInfo": "Tento počítač převezme nastavení ostatních.",
+    "connect": "Připojit",
+    "yourCode": "Synchronizační kód",
+    "codeInfo": "Zadejte tento kód na svých dalších počítačích. Kdokoli ho má, může vidět a měnit vaše synchronizovaná data.",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "connected": "Připojeno",
+    "connecting": "Připojování…",
+    "offline": "Bez připojení. Přestávky pokračují jako obvykle.",
+    "online": "Další počítače online: {{number}}",
+    "local": "Monitory, obrázky na pozadí a spouštění po přihlášení zůstávají na každém počítači zvlášť.",
+    "replace": "Změnit kód",
+    "replaceInfo": "Současný kód přestane fungovat. Ostatní počítače se nebudou synchronizovat, dokud na nich nezadáte nový kód.",
+    "turnOff": "Vypnout na tomto počítači",
+    "unknown": "Tento kód nefunguje. Zkontrolujte ho a zkuste to znovu.",
+    "replaced": "Kód byl změněn na jiném počítači. Zadejte sem nový."
   }
 }

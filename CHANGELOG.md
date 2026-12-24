@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- a Sync page in Preferences keeps settings, statistics and the break timer the same on all computers with the same code, without an account. Breaks come on the computer in use, and a break taken, skipped or postponed there counts everywhere. The data is encrypted before it leaves the computer
+
 ## [2.1.0] - 2026-12-24
 
 ### Added

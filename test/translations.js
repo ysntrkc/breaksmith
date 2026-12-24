@@ -39,7 +39,7 @@ describe('Translations files', () => {
 
   for (const [, language] of languages) {
     it(`${language} has the texts added by Breaksmith`, () => {
-      const { preferences, advancedPreferences, welcome, presence, update } = translation(language)
+      const { preferences, advancedPreferences, welcome, presence, update, sync } = translation(language)
       const { title, taken, rate, time, skipped, postponed, away, awayInfo, empty } = preferences.statistics
       const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
@@ -53,6 +53,10 @@ describe('Translations files', () => {
       ]
       texts.forEach(text => expect(text).toBeTruthy())
       expect(update.available).toContain('{{version}}')
+
+      expect(Object.keys(sync)).toEqual(Object.keys(translation('en').sync))
+      Object.values(sync).forEach(text => expect(text).toBeTruthy())
+      expect(sync.online).toContain('{{number}}')
 
       const plurals = new Intl.PluralRules(language)
       for (let count = 2; count <= 31; count++) {

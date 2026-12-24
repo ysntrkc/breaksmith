@@ -544,5 +544,27 @@
     "later": "Later",
     "installing": "Bezig met bijwerken…",
     "failed": "De update kon niet worden geïnstalleerd. Je kunt hem ook zelf downloaden."
+  },
+  "sync": {
+    "title": "Synchronisatie",
+    "info": "Instellingen, statistieken en de pauzetimer blijven op al je computers gelijk. De gegevens zijn versleuteld, dus de server kan ze niet lezen.",
+    "turnOn": "Inschakelen met een nieuwe code",
+    "join": "De code van een andere computer gebruiken",
+    "joinInfo": "Deze computer neemt de instellingen van de andere over.",
+    "connect": "Verbinden",
+    "yourCode": "Synchronisatiecode",
+    "codeInfo": "Voer deze code in op je andere computers. Iedereen die hem heeft, kan je gesynchroniseerde gegevens zien en wijzigen.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "connected": "Verbonden",
+    "connecting": "Verbinden…",
+    "offline": "Geen verbinding. Pauzes gaan gewoon door.",
+    "online": "Andere computers online: {{number}}",
+    "local": "Monitoren, achtergrondafbeeldingen en starten bij inloggen blijven per computer apart.",
+    "replace": "Code vervangen",
+    "replaceInfo": "De huidige code werkt dan niet meer. De andere computers synchroniseren pas weer als je daar de nieuwe code invoert.",
+    "turnOff": "Uitschakelen op deze computer",
+    "unknown": "Deze code werkt niet. Controleer hem en probeer het opnieuw.",
+    "replaced": "De code is op een andere computer vervangen. Voer hier de nieuwe in."
   }
 }

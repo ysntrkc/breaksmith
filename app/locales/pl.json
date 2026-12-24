@@ -483,5 +483,27 @@
     "later": "Później",
     "installing": "Aktualizowanie…",
     "failed": "Nie udało się zainstalować aktualizacji. Możesz też pobrać ją samodzielnie."
+  },
+  "sync": {
+    "title": "Synchronizacja",
+    "info": "Ustawienia, statystyki i licznik przerw są takie same na wszystkich twoich komputerach. Dane są zaszyfrowane, więc serwer nie może ich odczytać.",
+    "turnOn": "Włącz z nowym kodem",
+    "join": "Użyj kodu z innego komputera",
+    "joinInfo": "Ten komputer przejmie ustawienia pozostałych.",
+    "connect": "Połącz",
+    "yourCode": "Kod synchronizacji",
+    "codeInfo": "Wpisz ten kod na swoich pozostałych komputerach. Każdy, kto go ma, może zobaczyć i zmienić twoje zsynchronizowane dane.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "connected": "Połączono",
+    "connecting": "Łączenie…",
+    "offline": "Brak połączenia. Przerwy działają jak zwykle.",
+    "online": "Inne komputery online: {{number}}",
+    "local": "Monitory, obrazy tła i uruchamianie przy logowaniu pozostają osobne na każdym komputerze.",
+    "replace": "Zmień kod",
+    "replaceInfo": "Obecny kod przestanie działać. Pozostałe komputery nie będą synchronizowane, dopóki nie wpiszesz na nich nowego kodu.",
+    "turnOff": "Wyłącz na tym komputerze",
+    "unknown": "Ten kod nie działa. Sprawdź go i spróbuj ponownie.",
+    "replaced": "Kod został zmieniony na innym komputerze. Wpisz tutaj nowy."
   }
 }
