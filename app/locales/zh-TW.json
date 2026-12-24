@@ -120,6 +120,17 @@
       "desc1": "實驗證實，在使用電腦時規律休息，對您的身心健康非常重要。",
       "desc2": "Breaksmith 免費使用。但您可以透過捐助給予我們支援，及幫我們繼續改進 Breaksmith 並釋出其他自由軟體。",
       "supportStretchly": "支持 Breaksmith"
+    },
+    "statistics": {
+      "title": "統計",
+      "taken": "已完成的休息",
+      "rate": "完成率",
+      "time": "休息時間",
+      "skipped": "已跳過",
+      "postponed": "已延後",
+      "away": "離開座位",
+      "awayInfo": "離開座位會讓休息計時重新開始，但這段時間不計入其他數字。",
+      "empty": "還沒有休息紀錄。下次休息後會顯示數據。"
     }
   },
   "advancedPreferences": {

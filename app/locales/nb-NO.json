@@ -173,7 +173,18 @@
       "schedule": "Timeplan",
       "settings": "Innstillinger"
     },
-    "title": "Breaksmith-innstillinger"
+    "title": "Breaksmith-innstillinger",
+    "statistics": {
+      "title": "Statistikk",
+      "taken": "Pauser tatt",
+      "rate": "Andel fullført",
+      "time": "Tid i pauser",
+      "skipped": "Hoppet over",
+      "postponed": "Utsatt",
+      "away": "Borte fra skrivebordet",
+      "awayInfo": "Tid borte fra skrivebordet starter nedtellingen til neste pause på nytt, men regnes ikke med i de andre tallene.",
+      "empty": "Ingen pauser er registrert ennå. Tallene vises etter neste pause."
+    }
   },
   "statusMessages": {
     "afterMiniBreak_one": "etter {{count}} minipause",

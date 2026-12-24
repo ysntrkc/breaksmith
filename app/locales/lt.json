@@ -122,6 +122,17 @@
       "desc2": "Breaksmith yra nemokama. Tačiau galite paremti aukodami ir padėti mums toliau tobulinti Breaksmith bei leisti kitą nemokamą programinę įrangą.",
       "desc1": "Moksliškai įrodyta, kad reguliarios pertraukos naudojantis kompiuteriu yra svarbios jūsų fizinei ir psichinei savijautai.",
       "loveStretchly": "Ar patinka Breaksmith?"
+    },
+    "statistics": {
+      "title": "Statistika",
+      "taken": "Padarytos pertraukos",
+      "rate": "Įvykdymo dalis",
+      "time": "Pertraukų laikas",
+      "skipped": "Praleista",
+      "postponed": "Atidėta",
+      "away": "Ne prie stalo",
+      "awayInfo": "Laikas ne prie stalo paleidžia pertraukų laikmatį iš naujo, bet į kitus skaičius neįtraukiamas.",
+      "empty": "Pertraukų dar neužfiksuota. Skaičiai atsiras po kitos pertraukos."
     }
   },
   "welcome": {

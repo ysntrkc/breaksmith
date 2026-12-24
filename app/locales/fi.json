@@ -120,6 +120,17 @@
       "desc1": "Säännöllisten taukojen pitäminen tietokonetta käyttäessä on tieteellisesti todistetusti tärkeää fyysisen ja henkisen hyvinvoinnin kannalta.",
       "desc2": "Breaksmith on ilmainen. Voit kuitenkin antaa tukesi lahjoittamalla tai auttamalla meitä kehittämään Breaksmithä ja julkaisemaan muita ilmaisia sovelluksia.",
       "supportStretchly": "Tue Breaksmithä"
+    },
+    "statistics": {
+      "title": "Tilastot",
+      "taken": "Pidetyt tauot",
+      "rate": "Toteutumisaste",
+      "time": "Aika tauoilla",
+      "skipped": "Ohitetut",
+      "postponed": "Lykätyt",
+      "away": "Poissa työpöydän äärestä",
+      "awayInfo": "Poissaolo työpöydän äärestä aloittaa taukoajastimen alusta, mutta sitä ei lasketa muihin lukuihin.",
+      "empty": "Taukoja ei ole vielä kirjattu. Luvut näkyvät seuraavan tauon jälkeen."
     }
   },
   "advancedPreferences": {

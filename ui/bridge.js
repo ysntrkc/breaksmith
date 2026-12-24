@@ -76,6 +76,8 @@ window.stretchly = {
   onDisplaysChanged: callback => listen('displays-changed', callback),
   getVersion: async () => version,
   getDisplays: question('displays'),
+  getStatistics: question('statistics'),
+  onStatisticsChanged: callback => listen('statistics-changed', callback),
   playSound: act('play-sound'),
   closeWindow: act('close-window'),
   wasAtDesk: act('was-at-desk'),

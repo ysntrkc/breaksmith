@@ -397,6 +397,11 @@ On Linux Wayland sessions, all break windows can open on one monitor. If you wan
 
 X11 does not fully fix global keyboard shortcuts. On GNOME, for example, they register but only work while an X11 window has focus.
 
+## Statistics file
+Breaks are remembered in `statistics.db`, an SQLite file in the same folder as the preferences file. "Restore defaults" does not touch it. To start over, quit *Breaksmith* and delete the file.
+
+A break that was postponed counts once, with how it ended. Time away from the desk (an unanswered "Are you at your desk?", or a locked screen for at least a minute) is counted separately; absences of more than 4 hours are not shown. Locking the screen during a break and staying away until its end counts as a taken break.
+
 ## Set automatic start from config file
 If you want autostart to work based on the value from config file, set `openAtLogin`.
 

@@ -97,7 +97,18 @@
       "schedule": "Jadwal",
       "settings": "Pengaturan"
     },
-    "title": "Preferensi Breaksmith"
+    "title": "Preferensi Breaksmith",
+    "statistics": {
+      "title": "Statistik",
+      "taken": "Istirahat diambil",
+      "rate": "Tingkat penyelesaian",
+      "time": "Waktu istirahat",
+      "skipped": "Dilewati",
+      "postponed": "Ditunda",
+      "away": "Jauh dari meja",
+      "awayInfo": "Waktu jauh dari meja memulai ulang pengatur waktu istirahat, tetapi tidak termasuk dalam angka lainnya.",
+      "empty": "Belum ada istirahat yang tercatat. Angka akan muncul setelah istirahat Anda berikutnya."
+    }
   },
   "statusMessages": {
     "resuming": "Melanjutkan",

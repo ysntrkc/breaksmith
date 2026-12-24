@@ -127,6 +127,17 @@
       "desc1": "Přestávky během práce s počítačem jsou vědecky ověřenou metodou na zlepšení fyzického i psychického zdraví.",
       "desc2": "Breaksmith je zdarma. Darováním času nebo peněz můžete podpořit další vývoj Breaksmith a dalších bezplatných programů.",
       "supportStretchly": "Podpořit Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistiky",
+      "taken": "Dodržené přestávky",
+      "rate": "Míra dodržení",
+      "time": "Čas přestávek",
+      "skipped": "Přeskočené",
+      "postponed": "Odložené",
+      "away": "Mimo stůl",
+      "awayInfo": "Čas strávený mimo stůl spustí odpočet do přestávky znovu, ale do ostatních čísel se nezapočítává.",
+      "empty": "Zatím nejsou zaznamenány žádné přestávky. Čísla se objeví po příští přestávce."
     }
   },
   "advancedPreferences": {

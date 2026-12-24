@@ -126,6 +126,17 @@
       "desc1": "A számítógép használat közben tartott rendszeres szünetek tudományosan bizonyítottan fontosak a testi és szellemi jólét fenntartásához.",
       "desc2": "A Breaksmith alkalmazás ingyenes, de támogathatsz minket, hogy továbbra is fejleszteni tudjuk a Breaksmitht és egyéb ingyenes szoftvereinket.",
       "supportStretchly": "A Breaksmith támogatása"
+    },
+    "statistics": {
+      "title": "Statisztika",
+      "taken": "Megtartott szünetek",
+      "rate": "Teljesítési arány",
+      "time": "Szünetekkel töltött idő",
+      "skipped": "Kihagyott",
+      "postponed": "Elhalasztott",
+      "away": "Távol az asztaltól",
+      "awayInfo": "Az asztaltól távol töltött idő újraindítja a szünetek időzítőjét, de a többi számba nem számít bele.",
+      "empty": "Még nincs rögzített szünet. A számok a következő szünet után jelennek meg."
     }
   },
   "advancedPreferences": {

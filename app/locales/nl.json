@@ -120,6 +120,17 @@
       "desc1": "Het is wetenschappelijk bewezen dat regelmatig pauzes nemen tijdens het gebruik van een computer belangrijk is voor je fysieke en mentale welzijn.",
       "desc2": "Breaksmith is gratis. Maar je kan ons ondersteunen door te doneren en ons daarmee te helpen om Breaksmith te verbeteren en andere gratis software uit te brengen.",
       "supportStretchly": "Steun Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistieken",
+      "taken": "Genomen pauzes",
+      "rate": "Percentage voltooid",
+      "time": "Tijd in pauzes",
+      "skipped": "Overgeslagen",
+      "postponed": "Uitgesteld",
+      "away": "Weg van het bureau",
+      "awayInfo": "Tijd weg van het bureau start de pauzetimer opnieuw, maar telt niet mee in de andere cijfers.",
+      "empty": "Nog geen pauzes geregistreerd. De cijfers verschijnen na je volgende pauze."
     }
   },
   "advancedPreferences": {

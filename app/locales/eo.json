@@ -120,6 +120,17 @@
       "desc1": "Fari oftajn paŭzojn dum vi uzas komputilon estas science montrata importi por via korpa kaj mensa sano.",
       "desc2": "Breaksmith estas senpaga. Sed, vi povas asisti per donaci kaj helpi nin daŭrigi plibonigi Breaksmith kaj eldoni aliajn senpagajn aplikaĵojn.",
       "supportStretchly": "Subtenu Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistiko",
+      "taken": "Faritaj paŭzoj",
+      "rate": "Procento de plenumo",
+      "time": "Tempo en paŭzoj",
+      "skipped": "Preterlasitaj",
+      "postponed": "Prokrastitaj",
+      "away": "For de la skribotablo",
+      "awayInfo": "Tempo for de la skribotablo rekomencas la paŭzan tempomezurilon, sed ne estas inkluzivita en la aliaj nombroj.",
+      "empty": "Ankoraŭ neniu paŭzo registrita. La nombroj aperos post via sekva paŭzo."
     }
   },
   "advancedPreferences": {

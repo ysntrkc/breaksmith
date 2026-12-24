@@ -255,6 +255,17 @@
       "heart": "Armastan Breaksmitht",
       "settings": "Seadistused",
       "about": "Info"
+    },
+    "statistics": {
+      "title": "Statistika",
+      "taken": "Peetud pausid",
+      "rate": "Täitmise määr",
+      "time": "Pauside aeg",
+      "skipped": "Vahele jäetud",
+      "postponed": "Edasi lükatud",
+      "away": "Laua tagant eemal",
+      "awayInfo": "Laua tagant eemal oldud aeg alustab pausi taimerit uuesti, kuid seda ei arvestata teistes numbrites.",
+      "empty": "Ühtegi pausi pole veel salvestatud. Numbrid ilmuvad pärast järgmist pausi."
     }
   },
   "advancedPreferences": {

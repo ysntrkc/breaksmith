@@ -217,7 +217,18 @@
       "secondaryMonitor": "Tikai otrais monitors",
       "monitorUnplugged": "nav pievienots"
     },
-    "title": "Breaksmith Iestatījumi"
+    "title": "Breaksmith Iestatījumi",
+    "statistics": {
+      "title": "Statistika",
+      "taken": "Ievērotie pārtraukumi",
+      "rate": "Izpildes īpatsvars",
+      "time": "Pārtraukumu laiks",
+      "skipped": "Izlaisti",
+      "postponed": "Atlikti",
+      "away": "Prom no galda",
+      "awayInfo": "Laiks prom no galda sāk pārtraukumu taimeri no jauna, bet netiek ieskaitīts pārējos skaitļos.",
+      "empty": "Vēl nav reģistrēts neviens pārtraukums. Skaitļi parādīsies pēc nākamā pārtraukuma."
+    }
   },
   "break": {
     "title": "Laiks pārtraukumam!",

@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- a Statistics page in Preferences shows for each week and day how many breaks were taken, skipped and postponed, the completion rate and the time in breaks; time away from the desk has its own number. Breaks are remembered in `statistics.db` next to the preferences file
+
+### Fixed
+- when the computer sleeps while its screen is locked, breaks wait until it is unlocked
+
 ## [2.0.0] - 2026-12-24
 First Breaksmith version, based on Stretchly 1.23.0. Entries below this one describe Stretchly.
 

@@ -43,6 +43,8 @@ Click the tray icon (right-click on Windows) to open Preferences. More options a
 
 A changed duration applies from the next scheduled break.
 
+The Statistics page shows the breaks of each week and day. They are kept only on your computer.
+
 ## Development
 
 The app is written in Rust with [Tauri](https://tauri.app) (`src-tauri`); its windows are HTML pages (`app`, `ui`). Use the Node.js version in `.nvmrc`, a stable [Rust](https://rustup.rs) and the [system libraries Tauri needs](https://tauri.app/start/prerequisites/). On Linux, also install `libasound2-dev`.

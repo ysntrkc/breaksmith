@@ -126,6 +126,17 @@
       "desc1": "Regelbundna pauser vid datorarbete är viktiga för både det fysiska och psykiska välbefinnandet.",
       "desc2": "Breaksmith är gratis. Du kan stödja utvecklingen genom att donera och hjälpa oss att fortsätta förbättra Breaksmith och utveckla annan fri programvara.",
       "supportStretchly": "Stöd Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistik",
+      "taken": "Tagna pauser",
+      "rate": "Andel genomförda",
+      "time": "Tid i pauser",
+      "skipped": "Överhoppade",
+      "postponed": "Uppskjutna",
+      "away": "Borta från skrivbordet",
+      "awayInfo": "Tid borta från skrivbordet börjar om nedräkningen till nästa paus, men räknas inte in i de andra siffrorna.",
+      "empty": "Inga pauser har registrerats än. Siffrorna visas efter din nästa paus."
     }
   },
   "advancedPreferences": {

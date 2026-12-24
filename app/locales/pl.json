@@ -122,6 +122,17 @@
       "desc1": "Stosowanie długich przerw podczas korzystania z komputera jest ważne dla twojego fizycznego i umysłowego zdrowia, co zostało dowiedzione naukowo.",
       "desc2": "Breaksmith jest darmowe. Możesz jednak je wesprzeć poprzez dotację, aby pomóc nam ulepszać Breaksmith i tworzyć inne darmowe oprogramowanie.",
       "supportStretchly": "Wesprzyj Breaksmith"
+    },
+    "statistics": {
+      "title": "Statystyki",
+      "taken": "Odbyte przerwy",
+      "rate": "Odsetek ukończonych",
+      "time": "Czas przerw",
+      "skipped": "Pominięte",
+      "postponed": "Przełożone",
+      "away": "Z dala od biurka",
+      "awayInfo": "Czas z dala od biurka uruchamia licznik przerw od nowa, ale nie wlicza się do pozostałych liczb.",
+      "empty": "Nie zapisano jeszcze żadnych przerw. Liczby pojawią się po następnej przerwie."
     }
   },
   "advancedPreferences": {
