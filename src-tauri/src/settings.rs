@@ -242,6 +242,7 @@ pub fn import_stretchly(config: &Path, user_data: &Path) -> Result<(), String> {
     let mut settings: Store = serde_json::from_str(&text).map_err(|error| error.to_string())?;
     settings.remove("disableAppUpdateFeatures");
     settings.remove("hideSyncPreferences");
+    settings.remove("forceX11OnWayland");
     settings.insert("isFirstRun".into(), json!(false));
     settings.insert("openAtLogin".into(), json!(false));
     settings.insert("_migratedOpenAtLogin".into(), json!(true));

@@ -33,13 +33,28 @@ To try the latest changes, open a [Windows build](https://github.com/ysntrkc/bre
 
 Breaksmith lives in the menu bar and has no Dock icon.
 
+## Install on Linux
+
+Download the package for your system from [Releases](https://github.com/ysntrkc/breaksmith/releases). Each is about 9 MB and for 64-bit Intel and AMD computers.
+
+- **Ubuntu 22.04, Debian 12, Linux Mint 21 and later:** `Breaksmith-*-linux-x64.deb`. Open it with the software app, or run `sudo apt install ./Breaksmith-*-linux-x64.deb` in its folder.
+- **Fedora:** `Breaksmith-*-linux-x64.rpm`. Run `sudo dnf install ./Breaksmith-*-linux-x64.rpm`.
+
+To try the latest changes, open a [Linux build](https://github.com/ysntrkc/breaksmith/actions/workflows/linux-build.yml) run and download `breaksmith-linux`.
+
+What is different on Linux:
+
+- GNOME shows tray icons only with the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/), which Ubuntu already has. Without it, open Breaksmith again from the app list to get to Preferences.
+- Shortcuts that should work in every app do not on Wayland; they only work while the active window uses X11. Use the tray menu instead.
+- On Wayland, the monitor "with the cursor" can be the wrong one, because apps are not told where the cursor is. Choose the primary or another monitor instead.
+
 ## Updates
 
-When a new version is out, Breaksmith asks whether to install it, marks its icon with a dot and adds an item to its menu. One click downloads the update, checks its signature, installs it and restarts Breaksmith. The portable version opens the download page instead.
+When a new version is out, Breaksmith asks whether to install it, marks its icon with a dot and adds an item to its menu. One click downloads the update, checks its signature, installs it and restarts Breaksmith. Linux asks for your password first. The portable version opens the download page instead.
 
 ## Settings
 
-Click the tray icon (right-click on Windows) to open Preferences. More options are described in [docs/configuration.md](docs/configuration.md). Run `breaksmith help` in a terminal for the command line options.
+Click the tray icon (right-click on Windows) and choose Preferences. More options are described in [docs/configuration.md](docs/configuration.md). Run `breaksmith help` in a terminal for the command line options.
 
 A changed duration applies from the next scheduled break.
 
@@ -60,7 +75,7 @@ npm run build       # build installers into src-tauri/target/release/bundle/
 
 ### Releases
 
-1. Set the same version in `package.json` and `src-tauri/Cargo.toml`, and push a `v*` tag. This builds the Windows and Mac versions and attaches them to a draft release.
+1. Set the same version in `package.json` and `src-tauri/Cargo.toml`, and push a `v*` tag. This builds the Windows, Mac and Linux versions and attaches them to a draft release.
 2. Try the draft, then publish it. Installed apps are offered the update from then on.
 
 Updates are signed. The private key is only in the repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` and with the maintainer; the public key is in `src-tauri/tauri.conf.json`. Installed apps accept no update signed with another key, so keep a backup of it.

@@ -1,0 +1,88 @@
+name: Linux build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+    secrets:
+      TAURI_SIGNING_PRIVATE_KEY:
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # An app built on an older system also runs on newer ones, but not the other way around.
+    runs-on: ubuntu-22.04
+    env:
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+    - name: Setup build environment
+      uses: ./.github/actions/setup-build
+    - name: Build packages
+      run: |
+        npx tauri build ${{ inputs.release && '--config src-tauri/release.conf.json' || '' }}
+        name=Breaksmith-$(node -p "require('./package.json').version")-linux-x64
+        mkdir -p out
+        cd src-tauri/target/release/bundle
+        for type in deb rpm; do
+          cp $type/*.$type "$GITHUB_WORKSPACE/out/$name.$type"
+          if [ -f $type/*.sig ]; then cp $type/*.sig "$GITHUB_WORKSPACE/out/$name.$type.sig"; fi
+        done
+        ls -lh "$GITHUB_WORKSPACE/out"
+    - name: Upload packages
+      uses: actions/upload-artifact@v6
+      with:
+        name: breaksmith-linux
+        path: out/*
+        if-no-files-found: error
+        retention-days: 30
+
+  try:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        system: ['ubuntu:22.04', 'ubuntu:24.04', 'debian:12', 'fedora:latest']
+      fail-fast: false
+    container: ${{ matrix.system }}
+    steps:
+    - name: Download packages
+      uses: actions/download-artifact@v6
+      with:
+        name: breaksmith-linux
+        path: out
+    - name: Install
+      run: |
+        if command -v apt-get; then
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./out/*.deb xvfb xauth dbus procps
+        else
+          dnf install -y ./out/*.rpm xorg-x11-server-Xvfb xorg-x11-xauth dbus-daemon procps-ng
+        fi
+    - name: Smoke test the installed app
+      env:
+        # Containers do not allow the sandbox of the web view.
+        WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: 1
+        XDG_CURRENT_DESKTOP: GNOME
+      run: |
+        export HOME=$(mktemp -d)
+        breaksmith version
+        dbus-run-session -- xvfb-run -a sh -c '
+          breaksmith & sleep 10
+          breaksmith preferences
+          sleep 5
+          pgrep -x breaksmith'
+        log=$HOME/.config/Breaksmith/logs/main.log
+        cat "$log"
+        grep -q 'loading default break ideas' "$log"
+        if grep '\[error\]' "$log"; then exit 1; fi

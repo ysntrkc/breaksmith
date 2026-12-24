@@ -1,4 +1,4 @@
-use super::{log_once, output_of};
+use super::{log_once, output_of, wayland};
 use crate::planner::Reading;
 use std::cell::OnceCell;
 use x11rb::connection::Connection as _;
@@ -14,6 +14,7 @@ thread_local! {
 #[derive(Default)]
 pub struct System {
     x11: OnceCell<Option<(RustConnection, u32)>>,
+    wayland: OnceCell<Option<wayland::Idle>>,
 }
 
 fn call<A, R>(name: &str, path: &str, interface: &str, method: &str, arguments: &A) -> Option<R>
@@ -37,13 +38,17 @@ impl System {
         Reading { idle: self.idle(), display_in_use: is_display_in_use(), locked: is_locked() }
     }
 
-    /// GNOME answers on Wayland and X11, the X11 extension on every other X11 desktop.
+    /// GNOME answers on Wayland and X11, Wayland on other desktops with it, and the X11 extension on
+    /// the rest. On Wayland the extension only knows about input into X11 windows, so it is no help.
     fn idle(&self) -> i64 {
         let monitor = "org.gnome.Mutter.IdleMonitor";
         if let Some(idle) =
             call::<_, u64>(monitor, "/org/gnome/Mutter/IdleMonitor/Core", monitor, "GetIdletime", &())
         {
             return idle as i64;
+        }
+        if is_wayland() {
+            return self.wayland.get_or_init(wayland::Idle::watch).as_ref().map_or(0, wayland::Idle::time);
         }
         let connection = self.x11.get_or_init(|| {
             let (connection, screen) = x11rb::connect(None).ok()?;
@@ -88,12 +93,22 @@ impl System {
     }
 }
 
+fn is_wayland() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").is_some_and(|name| !name.is_empty())
+}
+
 /// Video players and calls ask the desktop not to go idle while they play.
 fn is_display_in_use() -> bool {
     const IDLE: u32 = 8;
+    const CHANGE_SCREEN_SETTINGS: u32 = 4;
     let gnome = "org.gnome.SessionManager";
     let power = "org.freedesktop.PowerManagement";
     call(gnome, "/org/gnome/SessionManager", gnome, "IsInhibited", &IDLE)
+        .or_else(|| {
+            let name = "org.kde.Solid.PowerManagement";
+            let path = "/org/kde/Solid/PowerManagement/PolicyAgent";
+            call(name, path, "org.kde.Solid.PowerManagement.PolicyAgent", "HasInhibition", &CHANGE_SCREEN_SETTINGS)
+        })
         .or_else(|| {
             let path = "/org/freedesktop/PowerManagement/Inhibit";
             call(power, path, "org.freedesktop.PowerManagement.Inhibit", "HasInhibit", &())
@@ -105,6 +120,9 @@ pub fn is_locked() -> bool {
     [
         ("org.gnome.ScreenSaver", "/org/gnome/ScreenSaver"),
         ("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver"),
+        ("org.cinnamon.ScreenSaver", "/org/cinnamon/ScreenSaver"),
+        ("org.mate.ScreenSaver", "/org/mate/ScreenSaver"),
+        ("org.xfce.ScreenSaver", "/org/xfce/ScreenSaver"),
     ]
     .iter()
     .any(|(name, path)| call(name, path, name, "GetActive", &()).unwrap_or(false))
@@ -118,6 +136,8 @@ pub fn are_apps_dark() -> bool {
     setting("org.gnome.desktop.interface", "color-scheme").is_some_and(|scheme| scheme.contains("dark"))
 }
 
+/// The bar at the top of GNOME is dark even when the apps are light.
 pub fn is_taskbar_dark(apps_are_dark: bool) -> bool {
-    apps_are_dark
+    let desktop = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().to_lowercase();
+    apps_are_dark || desktop.contains("gnome") || desktop.contains("unity")
 }

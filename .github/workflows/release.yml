@@ -16,8 +16,12 @@ jobs:
     uses: ./.github/workflows/mac-build.yml
     with: { release: true }
     secrets: inherit
+  linux:
+    uses: ./.github/workflows/linux-build.yml
+    with: { release: true }
+    secrets: inherit
   publish:
-    needs: [windows, mac]
+    needs: [windows, mac, linux]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout

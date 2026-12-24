@@ -574,6 +574,6 @@
  "longBreakManualFinish": false,
  "breakHealthMode": false,
  "openAtLogin": false,
- "forceX11OnWayland": false,
+ "forceX11OnWayland": true,
  "_migratedOpenAtLogin": false
 }

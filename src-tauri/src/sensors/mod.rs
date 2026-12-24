@@ -3,6 +3,8 @@
 #[cfg(target_os = "linux")]
 #[path = "linux.rs"]
 mod system;
+#[cfg(target_os = "linux")]
+mod wayland;
 #[cfg(target_os = "macos")]
 #[path = "macos.rs"]
 mod system;
