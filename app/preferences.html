@@ -349,10 +349,6 @@
           <input type="checkbox" role="switch" value="openAtLogin" id="openAtLogin">
         </div>
         <div class="row">
-          <label data-i18next="preferences.settings.showIdeas" for="showIdeas"></label>
-          <input type="checkbox" role="switch" value="ideas" id="showIdeas">
-        </div>
-        <div class="row">
           <label data-i18next="preferences.settings.monitorIdleTime" for="monitorIdleTime"></label>
           <input type="checkbox" role="switch" value="naturalBreaks" id="monitorIdleTime">
         </div>
@@ -360,6 +356,26 @@
           <label data-i18next="preferences.settings.monitorDnd" for="monitorDnd"></label>
           <input type="checkbox" role="switch" class="negative" value="monitorDnd" id="monitorDnd">
         </div>
+      </div>
+      <div class="group">
+        <div class="row">
+          <span id="breakTextTitle" data-i18next="preferences.settings.breakText"></span>
+          <div class="choices" role="radiogroup" aria-labelledby="breakTextTitle">
+            <label class="choice" for="breakTextOn">
+              <input type="radio" value="on" name="breakText" id="breakTextOn">
+              <span data-i18next="preferences.settings.breakTextOn"></span>
+            </label>
+            <label class="choice" for="breakTextOff">
+              <input type="radio" value="off" name="breakText" id="breakTextOff">
+              <span data-i18next="preferences.settings.breakTextOff"></span>
+            </label>
+            <label class="choice" for="breakTextFixed">
+              <input type="radio" value="fixed" name="breakText" id="breakTextFixed">
+              <span data-i18next="preferences.settings.breakTextFixed"></span>
+            </label>
+          </div>
+        </div>
+        <textarea id="fixedText" rows="3" maxlength="500" dir="auto" aria-labelledby="breakTextTitle"></textarea>
       </div>
       <div class="group">
         <div class="row">

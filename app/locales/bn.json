@@ -58,14 +58,18 @@
       "window": "উইন্ডো হিসেবে",
       "fullscreen": "পুরো স্ক্রিন জুড়ে",
       "showBreaksIn": "বিরতিগুলো দেখাবে:",
-      "showIdeas": "বিরতির সময় ব্যায়ামের টিপস দেখান",
       "allScreens": "সব মনিটরে বিরতি দেখান",
       "monitorDnd": "দু নট ডিসটার্ব মোড চালু থাকলেও বিরতি দেখান",
       "language": "ভাষা বাছুন:",
       "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন",
       "allMonitors": "সব মনিটর",
       "secondaryMonitor": "শুধু দ্বিতীয় মনিটর",
-      "monitorUnplugged": "সংযুক্ত নেই"
+      "monitorUnplugged": "সংযুক্ত নেই",
+      "breakText": "বিরতির লেখা",
+      "breakTextOn": "চালু",
+      "breakTextOff": "বন্ধ",
+      "breakTextFixed": "নির্দিষ্ট লেখা",
+      "breakTextInfo": "বিরতির সময় যে লেখা দেখাবে তা লিখুন"
     },
     "theme": {
       "appearance": "চেহারা:",

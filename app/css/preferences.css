@@ -660,6 +660,10 @@ input[type="radio"] {
   padding: 3px;
 }
 
+.row:has(> .choices) {
+  flex-wrap: wrap;
+}
+
 .row > .choices {
   align-self: center;
 }
@@ -885,6 +889,20 @@ button:active {
   text-transform: uppercase;
 }
 
+#fixedText {
+  background: var(--field-bg);
+  border: 0;
+  border-radius: 9px;
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+  margin: 4px 0;
+  padding: 10px 14px;
+  resize: vertical;
+  width: 100%;
+}
+
+#fixedText::placeholder,
 #syncCode::placeholder {
   color: var(--muted-color);
   opacity: 0.6;
@@ -944,6 +962,7 @@ input[type="checkbox"]:focus-visible,
 .choice:has(:focus-visible),
 .swatch:has(:focus-visible)::before,
 .stepper input:focus-visible,
+#fixedText:focus-visible,
 #syncCode:focus-visible,
 select:focus-visible,
 a:focus-visible {

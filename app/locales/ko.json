@@ -41,7 +41,6 @@
       "showBreaksIn": "휴식 표시 방법:",
       "window": "창",
       "fullscreen": "전체 화면",
-      "showIdeas": "휴식 중 운동 팁 표시",
       "allScreens": "모든 모니터에 휴식 표시",
       "monitorIdleTime": "시스템 유휴 시간 모니터링 (시스템이 유휴 상태일 경우 휴식 일시 중지).",
       "monitorDnd": "방해금지 모드에서도 휴식 표시",
@@ -49,7 +48,12 @@
       "restoreDefaults": "기본값 복원",
       "allMonitors": "모든 모니터",
       "secondaryMonitor": "보조 모니터만",
-      "monitorUnplugged": "연결되지 않음"
+      "monitorUnplugged": "연결되지 않음",
+      "breakText": "휴식 문구",
+      "breakTextOn": "켜기",
+      "breakTextOff": "끄기",
+      "breakTextFixed": "고정 문구",
+      "breakTextInfo": "휴식 중에 표시할 문구를 입력하세요"
     },
     "schedule": {
       "miniBreaks": "짧은 휴식:",

@@ -41,7 +41,6 @@
       "showBreaksIn": "Mostra le pause:",
       "window": "In finestra",
       "fullscreen": "A tutto schermo",
-      "showIdeas": "Mostra suggerimenti per gli esercizi durante le pause",
       "allScreens": "Mostra la pausa su tutti i monitor",
       "monitorIdleTime": "Monitoraggio del tempo di inattività del sistema (le pause vengono interrotte se il sistema è inattivo).",
       "monitorDnd": "Mostra le pause anche in modalità Non disturbare",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Ripristina impostazioni",
       "allMonitors": "Tutti i monitor",
       "secondaryMonitor": "Solo il monitor secondario",
-      "monitorUnplugged": "non collegato"
+      "monitorUnplugged": "non collegato",
+      "breakText": "Testo della pausa",
+      "breakTextOn": "Attivo",
+      "breakTextOff": "Disattivato",
+      "breakTextFixed": "Testo fisso",
+      "breakTextInfo": "Scrivi il testo da mostrare durante le pause"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausa:",

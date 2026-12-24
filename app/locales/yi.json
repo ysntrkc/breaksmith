@@ -13,7 +13,12 @@
       "fullscreen": "אויף די גאַנצע פאַרשטעלן",
       "allMonitors": "אַלע מאָניטאָרן",
       "secondaryMonitor": "נאָר דער צווייטער מאָניטאָר",
-      "monitorUnplugged": "נישט פֿאַרבונדן"
+      "monitorUnplugged": "נישט פֿאַרבונדן",
+      "breakText": "ברעכנער טעקסט",
+      "breakTextOn": "אָן",
+      "breakTextOff": "אויס",
+      "breakTextFixed": "פֿעסטער טעקסט",
+      "breakTextInfo": "שרײַבט דעם טעקסט צו ווײַזן בעת די ברעכנער"
     },
     "title": "Breaksmith־אָפּציעס",
     "schedule": {

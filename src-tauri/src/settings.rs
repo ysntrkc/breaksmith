@@ -16,6 +16,8 @@ pub struct Settings {
     values: Store,
     path: Option<PathBuf>,
     modified: Option<SystemTime>,
+    /// Not in the file when the app started, usually because an older version wrote it.
+    pub added: Vec<String>,
 }
 
 pub fn defaults() -> &'static Store {
@@ -31,10 +33,11 @@ pub fn defaults() -> &'static Store {
 
 impl Settings {
     pub fn load(path: PathBuf) -> Self {
-        let mut settings = Self { values: Store::new(), path: Some(path), modified: None };
+        let mut settings = Self { values: Store::new(), path: Some(path), modified: None, added: vec![] };
         let mut saved = settings.read().unwrap_or_default();
         migrate(&mut saved);
         replace_removed_sounds(&mut saved, &paths::user_data().join("audio"));
+        settings.added = defaults().keys().filter(|key| !saved.contains_key(*key)).cloned().collect();
         settings.values = defaults().clone();
         settings.values.extend(saved);
         settings.save();
@@ -45,7 +48,7 @@ impl Settings {
     pub fn for_test(changes: Value) -> Self {
         let mut values = defaults().clone();
         values.extend(changes.as_object().unwrap().clone());
-        Self { values, path: None, modified: None }
+        Self { values, path: None, modified: None, added: vec![] }
     }
 
     fn read(&self) -> Option<Store> {
@@ -138,6 +141,15 @@ impl Settings {
 
     pub fn text(&self, key: &str) -> &str {
         self.get(key).as_str().unwrap_or("")
+    }
+
+    /// The user's own text for all breaks, if they chose that. Break pages show HTML, this is plain text.
+    pub fn fixed_text(&self) -> Option<String> {
+        let escaped = || {
+            let text = self.text("fixedText").trim().replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+            text.lines().collect::<Vec<_>>().join("<br>")
+        };
+        (self.flag("ideas") && self.flag("useFixedText")).then(escaped)
     }
 }
 
@@ -324,6 +336,16 @@ mod tests {
         assert!(settings.refresh());
         assert_eq!(settings.number("volume"), 0.25);
         assert_eq!(settings.ms("miniBreakDuration"), 20000);
+    }
+
+    #[test]
+    fn shows_the_fixed_text_as_it_was_written() {
+        let text = |changes| Settings::for_test(changes).fixed_text();
+        let own = " a < b & <b>c</b>\r\n\nd\n";
+        assert_eq!(text(json!({ "fixedText": own })), None);
+        assert_eq!(text(json!({ "fixedText": own, "useFixedText": true, "ideas": false })), None);
+        let shown = "a &lt; b &amp; &lt;b&gt;c&lt;/b&gt;<br><br>d";
+        assert_eq!(text(json!({ "fixedText": own, "useFixedText": true })).as_deref(), Some(shown));
     }
 
     #[test]

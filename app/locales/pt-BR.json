@@ -41,7 +41,6 @@
       "showBreaksIn": "Mostrar as pausas em:",
       "window": "Janela",
       "fullscreen": "Tela Cheia",
-      "showIdeas": "Mostrar dicas de exercícios durante as pausas",
       "allScreens": "Mostrar pausas em todos os monitores",
       "monitorIdleTime": "Monitorar tempo ocioso do sistema (pausas são desabilitadas se o sistema estiver ocioso).",
       "monitorDnd": "Mostrar pausas mesmo quando no modo Não Perturbe",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Restaurar padrões",
       "allMonitors": "Todos os monitores",
       "secondaryMonitor": "Somente o monitor secundário",
-      "monitorUnplugged": "não conectado"
+      "monitorUnplugged": "não conectado",
+      "breakText": "Texto da pausa",
+      "breakTextOn": "Ativado",
+      "breakTextOff": "Desativado",
+      "breakTextFixed": "Texto fixo",
+      "breakTextInfo": "Escreva o texto que será mostrado durante as pausas"
     },
     "schedule": {
       "miniBreaks": "Mini Pausas:",

@@ -42,7 +42,6 @@
       "showBreaksIn": "Shows breaks in:",
       "window": "Window",
       "fullscreen": "Full screen",
-      "showIdeas": "Show exercise tips during breaks",
       "allScreens": "Shows breaks on all monitors",
       "monitorIdleTime": "Monitor system idle time (breaks are paused if system is idle)",
       "monitorDnd": "Show breaks even in Do Not Disturb mode",
@@ -50,7 +49,12 @@
       "restoreDefaults": "Restore defaults",
       "allMonitors": "All monitors",
       "secondaryMonitor": "Secondary monitor only",
-      "monitorUnplugged": "not connected"
+      "monitorUnplugged": "not connected",
+      "breakText": "Break text",
+      "breakTextOn": "On",
+      "breakTextOff": "Off",
+      "breakTextFixed": "Fixed text",
+      "breakTextInfo": "Write the text to show during breaks"
     },
     "schedule": {
       "miniBreaks": "Mini breaks:",

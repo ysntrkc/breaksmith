@@ -220,14 +220,18 @@
       "monitorDnd": "Prikaz premorov tudi v načinu Ne moti",
       "monitorIdleTime": "Nadzoruj mirovanje sistema (premori so zaustavljeni, ko sistem miruje)",
       "allScreens": "Prikaz premorov na vseh zaslonih",
-      "showIdeas": "Prikaz vadbenih nasvetov med premori",
       "fullscreen": "Cel zaslon",
       "window": "Okno",
       "showBreaksIn": "Prikaz premora:",
       "openAtLogin": "Zaženi Breaksmith ob vpisu v sistem",
       "allMonitors": "Vsi zasloni",
       "secondaryMonitor": "Samo sekundarni zaslon",
-      "monitorUnplugged": "ni povezan"
+      "monitorUnplugged": "ni povezan",
+      "breakText": "Besedilo premora",
+      "breakTextOn": "Vklopljeno",
+      "breakTextOff": "Izklopljeno",
+      "breakTextFixed": "Stalno besedilo",
+      "breakTextInfo": "Napišite besedilo, ki naj se prikaže med premori"
     },
     "nav": {
       "heart": "Ljubim Breaksmith",

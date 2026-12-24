@@ -208,14 +208,18 @@
       "monitorDnd": "Rādīt pārtraukumus arī \"Do Not Disturb\" režīmā",
       "monitorIdleTime": "Iepauzēt pārtraukumus, kamēr dators netiek lietots.",
       "allScreens": "Rādīt pārtraukumus uz visiem ekrāniem",
-      "showIdeas": "Rādīt vingrošanas ieteikumus pārtraukumos",
       "fullscreen": "Pa visu ekrānu",
       "window": "Logā",
       "showBreaksIn": "Parādīt pātraukumus:",
       "openAtLogin": "Ieslēgt Breaksmith automātiski",
       "allMonitors": "Visi monitori",
       "secondaryMonitor": "Tikai otrais monitors",
-      "monitorUnplugged": "nav pievienots"
+      "monitorUnplugged": "nav pievienots",
+      "breakText": "Pārtraukuma teksts",
+      "breakTextOn": "Ieslēgts",
+      "breakTextOff": "Izslēgts",
+      "breakTextFixed": "Nemainīgs teksts",
+      "breakTextInfo": "Ierakstiet tekstu, ko rādīt pārtraukumos"
     },
     "title": "Breaksmith Iestatījumi",
     "statistics": {

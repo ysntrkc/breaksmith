@@ -99,7 +99,6 @@
       "language": "Pasirinkite kalbą:",
       "monitorDnd": "Rodyti pertraukėles „netrukdymo“ veiksenoje",
       "allScreens": "Rodyti pertraukėles per visus ekranus",
-      "showIdeas": "Rodyti pratimus pertraukų metu",
       "fullscreen": "Pilnu ekranu",
       "window": "Langu",
       "showBreaksIn": "Rodo pertraukėles po:",
@@ -107,7 +106,12 @@
       "monitorIdleTime": "Stebėti sistemos neveikimo laiką (pertraukos pristabdomos, jei sistema neveikia).",
       "allMonitors": "Visi ekranai",
       "secondaryMonitor": "Tik antrinis ekranas",
-      "monitorUnplugged": "neprijungtas"
+      "monitorUnplugged": "neprijungtas",
+      "breakText": "Pertraukos tekstas",
+      "breakTextOn": "Įjungta",
+      "breakTextOff": "Išjungta",
+      "breakTextFixed": "Pastovus tekstas",
+      "breakTextInfo": "Įrašykite tekstą, kuris bus rodomas per pertraukas"
     },
     "nav": {
       "heart": "Prisidėk / paremk",

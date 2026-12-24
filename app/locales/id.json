@@ -81,14 +81,18 @@
       "monitorDnd": "Tampilkan istirahat meskipun dalam mode Jangan Ganggu",
       "monitorIdleTime": "Pantau waktu idle sistem (istirahat dijeda jika sistem tidak aktif).",
       "allScreens": "Tampilkan istirahat di semua monitor",
-      "showIdeas": "Tampilkan tips olahraga saat istirahat",
       "fullscreen": "Layar penuh",
       "window": "Jendela",
       "showBreaksIn": "Tampilkan istirahat di:",
       "openAtLogin": "Jalankan Breaksmith secara otomatis saat masuk",
       "allMonitors": "Semua monitor",
       "secondaryMonitor": "Hanya monitor kedua",
-      "monitorUnplugged": "tidak terhubung"
+      "monitorUnplugged": "tidak terhubung",
+      "breakText": "Teks istirahat",
+      "breakTextOn": "Aktif",
+      "breakTextOff": "Nonaktif",
+      "breakTextFixed": "Teks tetap",
+      "breakTextInfo": "Tulis teks yang ditampilkan saat istirahat"
     },
     "nav": {
       "heart": "Suka Breaksmith",

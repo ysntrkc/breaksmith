@@ -168,6 +168,16 @@ impl Sync {
         !self.server.is_empty()
     }
 
+    /// What other computers chose for settings that the version used here before did not know.
+    /// Without this, their defaults would look like a change made on this computer.
+    pub fn take_added(&self, settings: &mut Settings) {
+        for key in std::mem::take(&mut settings.added) {
+            if let Some(setting) = self.state.settings.get(&key).filter(|setting| is_usable(&key, &setting.value)) {
+                settings.set(&key, setting.value.clone());
+            }
+        }
+    }
+
     /// For the page.
     pub fn describe(&self) -> Value {
         let status = match self.status {

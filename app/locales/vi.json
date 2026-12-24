@@ -39,7 +39,6 @@
       "openAtLogin": "Tự động chạy Breaksmith khi khởi động máy tính",
       "showBreaksIn": "Màn hình Giải lao sẽ xuất hiện dưới dạng:",
       "fullscreen": "Toàn màn hình",
-      "showIdeas": "Hiển thị những gợi ý vận động trong lúc giải lao",
       "allScreens": "Hiển thị nội dung giải lao ở tất cả các màn hình",
       "monitorIdleTime": "Khi hệ thống nhàn dỗi (Tạm dừng giải lao nếu hệ thống không hoạt động).",
       "monitorDnd": "Hiển thị Giải lao ngay cả trong chế độ Không làm phiền",
@@ -48,7 +47,12 @@
       "window": "Cửa sổ",
       "allMonitors": "Tất cả màn hình",
       "secondaryMonitor": "Chỉ màn hình phụ",
-      "monitorUnplugged": "chưa kết nối"
+      "monitorUnplugged": "chưa kết nối",
+      "breakText": "Nội dung khi giải lao",
+      "breakTextOn": "Bật",
+      "breakTextOff": "Tắt",
+      "breakTextFixed": "Văn bản cố định",
+      "breakTextInfo": "Viết nội dung sẽ hiển thị trong lúc giải lao"
     },
     "schedule": {
       "enableMiniBreaks": "Kích hoạt Giải lao ngắn",

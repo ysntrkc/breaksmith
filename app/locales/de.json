@@ -42,7 +42,6 @@
       "showBreaksIn": "Pausen anzeigen in:",
       "window": "Fenster",
       "fullscreen": "Vollbild",
-      "showIdeas": "Bewegungstipps in den Pausen anzeigen",
       "allScreens": "Pausen auf allen Monitoren anzeigen",
       "monitorIdleTime": "Abwesenheit vom Gerät berücksichtigen (Zeit, wenn das System inaktiv ist, wird nicht mitgezählt).",
       "monitorDnd": "Pausen auch im Modus \"Nicht stören\" anzeigen",
@@ -50,7 +49,12 @@
       "restoreDefaults": "Standardeinstellungen wiederherstellen",
       "allMonitors": "Alle Monitore",
       "secondaryMonitor": "Nur Zweitmonitor",
-      "monitorUnplugged": "nicht verbunden"
+      "monitorUnplugged": "nicht verbunden",
+      "breakText": "Pausentext",
+      "breakTextOn": "An",
+      "breakTextOff": "Aus",
+      "breakTextFixed": "Fester Text",
+      "breakTextInfo": "Text eingeben, der in den Pausen angezeigt wird"
     },
     "schedule": {
       "miniBreaks": "Mini-Pausen:",

@@ -64,6 +64,7 @@ for (const [type, loadRenderer] of [
         style.textContent = breakStyles
         document.head.append(style)
         dom.reconfigure({ url: `file:///app/${type}.html${blank ? '?blank=1' : ''}` })
+        window.ResizeObserver = class { observe () {} }
         window.runtime = { platform: () => 'win32', windowsStore: () => false, windowsPortable: () => false }
         window.breaks = {
           getBreakData: async () => [type === 'miniBreak' ? 'Stretch' : ['Stretch', 'Look away'], Date.now(), 20000, false, false, 0, '#ffffff', 0, false, imageUrl],

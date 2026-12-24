@@ -41,7 +41,6 @@
       "showBreaksIn": "માં વિરામ બતાવો:",
       "window": "વિંડો",
       "fullscreen": "ફૂલ સ્ક્રીન",
-      "showIdeas": "વિરામ દરમિયાન કસરતના નુસ્ખા બતાવો",
       "allScreens": "બધા મોનિટર પર વિરામ બતાવો",
       "monitorIdleTime": "નિષ્ક્રિય સિસ્ટમ સમયનું નિરીક્ષણ કરો (સિસ્ટમ નિષ્ક્રિય હોય તો વિરામ થોભાવવામાં આવે છે)",
       "monitorDnd": "ખલેલ પાડશો નહીં પ્રકારમાં પણ વિરામ બતાવો",
@@ -49,7 +48,12 @@
       "restoreDefaults": "મૂળભૂત અવસ્થામાં પૂર્વવત કરો",
       "allMonitors": "બધા મોનિટર",
       "secondaryMonitor": "ફક્ત બીજું મોનિટર",
-      "monitorUnplugged": "જોડાયેલ નથી"
+      "monitorUnplugged": "જોડાયેલ નથી",
+      "breakText": "વિરામનું લખાણ",
+      "breakTextOn": "ચાલુ",
+      "breakTextOff": "બંધ",
+      "breakTextFixed": "નિશ્ચિત લખાણ",
+      "breakTextInfo": "વિરામ દરમિયાન બતાવવાનું લખાણ લખો"
     },
     "schedule": {
       "miniBreaks": "લઘુ વિરામો:",

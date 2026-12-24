@@ -41,7 +41,6 @@
       "showBreaksIn": "用什麼方式顯示休息畫面：",
       "window": "視窗",
       "fullscreen": "全螢幕",
-      "showIdeas": "休息時顯示運動提示",
       "allScreens": "在所有顯示器顯示休息畫面",
       "monitorIdleTime": "監控系統的閒置時間（系統閒置時暫停計時）。",
       "monitorDnd": "就算處於「請勿打擾」模式，仍顯示休息畫面",
@@ -49,7 +48,12 @@
       "restoreDefaults": "還原至預設值",
       "allMonitors": "所有顯示器",
       "secondaryMonitor": "僅次要顯示器",
-      "monitorUnplugged": "未連接"
+      "monitorUnplugged": "未連接",
+      "breakText": "休息文字",
+      "breakTextOn": "開啟",
+      "breakTextOff": "關閉",
+      "breakTextFixed": "固定文字",
+      "breakTextInfo": "輸入休息時顯示的文字"
     },
     "schedule": {
       "miniBreaks": "小休息：",

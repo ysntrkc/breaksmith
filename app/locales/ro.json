@@ -96,11 +96,15 @@
       "monitorIdleTime": "Monitorizați timpul de inactivitate a sistemului (pauzele sunt întrerupte dacă sistemul este inactiv).",
       "language": "Selectează limba:",
       "restoreDefaults": "Restabiliți setările de bază",
-      "showIdeas": "Afișați sfaturi de exerciții în timpul pauzelor",
       "monitorDnd": "Afișează pauzele chiar și în modul Nu deranja",
       "allMonitors": "Toate monitoarele",
       "secondaryMonitor": "Doar monitorul secundar",
-      "monitorUnplugged": "neconectat"
+      "monitorUnplugged": "neconectat",
+      "breakText": "Textul pauzei",
+      "breakTextOn": "Pornit",
+      "breakTextOff": "Oprit",
+      "breakTextFixed": "Text fix",
+      "breakTextInfo": "Scrieți textul afișat în timpul pauzelor"
     },
     "schedule": {
       "miniBreaks": "Pauze scurte:",

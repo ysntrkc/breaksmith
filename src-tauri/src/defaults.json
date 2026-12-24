@@ -40,6 +40,8 @@
  "naturalBreaksAnswerTime": 20000,
  "allScreens": true,
  "useIdeasFromSettings": false,
+ "useFixedText": false,
+ "fixedText": "",
  "language": "en",
  "notifyNewVersion": true,
  "isFirstRun": true,

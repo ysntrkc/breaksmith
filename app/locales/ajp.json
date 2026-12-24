@@ -109,7 +109,6 @@
     "settings": {
       "openAtLogin": "بدء تشغيل Breaksmith تلقائياً عند الدخول للنظام",
       "showBreaksIn": "إظهار الإستراحة خلال:",
-      "showIdeas": "إظهار معلومات عن تمارين خلال الإستراحات",
       "allScreens": "إظهار الإستراحات على جميع الشاشات",
       "window": "نافذة",
       "fullscreen": "شاشة عرض كاملة",
@@ -119,7 +118,12 @@
       "restoreDefaults": "إستعادة الوضع الإفتراضي",
       "allMonitors": "جميع الشاشات",
       "secondaryMonitor": "الشاشة الثانوية فقط",
-      "monitorUnplugged": "غير متصلة"
+      "monitorUnplugged": "غير متصلة",
+      "breakText": "نص الإستراحة",
+      "breakTextOn": "تشغيل",
+      "breakTextOff": "إيقاف",
+      "breakTextFixed": "نص ثابت",
+      "breakTextInfo": "اكتب النص الذي سيظهر خلال الإستراحات"
     },
     "statistics": {
       "title": "إحصائيات",

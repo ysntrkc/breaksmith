@@ -27,14 +27,18 @@
       "monitorDnd": "نمایش استراحت‌ها حتی در حالت «مزاحم نشوید»",
       "monitorIdleTime": "بررسی زمان بیکاری سیستم (وقتی سیستم بیکار است استراحت‌ها متوقف می‌شوند).",
       "allScreens": "نمایش استراحت‌ها در همهٔ نمایشگرها",
-      "showIdeas": "نمایش ورزش‌های پیشنهادی در طول استراحت‌ها",
       "fullscreen": "تمام‌صفحه",
       "window": "پنجره‌ای",
       "showBreaksIn": "نمایش استراحت‌ها به‌شکل:",
       "openAtLogin": "اجرای Breaksmith به صورت خودکار در زمان ورود به سیستم",
       "allMonitors": "همهٔ نمایشگرها",
       "secondaryMonitor": "فقط نمایشگر دوم",
-      "monitorUnplugged": "متصل نیست"
+      "monitorUnplugged": "متصل نیست",
+      "breakText": "متن استراحت",
+      "breakTextOn": "روشن",
+      "breakTextOff": "خاموش",
+      "breakTextFixed": "متن ثابت",
+      "breakTextInfo": "متنی را که هنگام استراحت نمایش داده شود بنویسید"
     },
     "nav": {
       "heart": "ابراز علاقه به Breaksmith",

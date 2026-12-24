@@ -41,7 +41,6 @@
       "showBreaksIn": "ਵਿੱਚ ਬਰੇਕ ਵਿਖਾਓ:",
       "window": "ਵਿੰਡੋ",
       "fullscreen": "ਪੂਰਾ ਸਕਰੀਨ",
-      "showIdeas": "ਬਰੇਕ ਦੇ ਦੌਰਾਨ ਕਸਰਤ ਦੇ ਸੁਝਾਅ ਦਿਖਾਓ",
       "allScreens": "ਸਾਰੇ ਮਾਨੀਟਰਾਂ ਤੇ ਬਰੇਕ ਦਿਖਾਓ",
       "monitorIdleTime": "ਸਿਸਟਮ ਵਿਹਲੇ ਸਮੇਂ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ (ਜੇ ਸਿਸਟਮ ਵਿਹਲਾ ਹੈ ਤਾਂ ਬਰੇਕਾਂ ਨੂੰ ਰੋਕਿਆ ਜਾਂਦਾ ਹੈ).",
       "monitorDnd": "ਪਰੇਸ਼ਾਨ ਨਾ ਕਰੋ ਕਿਸਮ ਵਿੱਚ ਵੀ ਇੱਕ ਬਰੇਕ ਦਿਖਾਓ",
@@ -49,7 +48,12 @@
       "restoreDefaults": "ਡਿਫੌਲਟਸ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ",
       "allMonitors": "ਸਾਰੇ ਮਾਨੀਟਰ",
       "secondaryMonitor": "ਸਿਰਫ਼ ਦੂਜਾ ਮਾਨੀਟਰ",
-      "monitorUnplugged": "ਜੁੜਿਆ ਨਹੀਂ"
+      "monitorUnplugged": "ਜੁੜਿਆ ਨਹੀਂ",
+      "breakText": "ਬਰੇਕ ਦੀ ਲਿਖਤ",
+      "breakTextOn": "ਚਾਲੂ",
+      "breakTextOff": "ਬੰਦ",
+      "breakTextFixed": "ਪੱਕੀ ਲਿਖਤ",
+      "breakTextInfo": "ਬਰੇਕ ਦੇ ਦੌਰਾਨ ਦਿਖਾਉਣ ਲਈ ਲਿਖਤ ਲਿਖੋ"
     },
     "schedule": {
       "miniBreaks": "ਛੋਟੇ ਬਰੇਕ:",

@@ -42,7 +42,6 @@
       "showBreaksIn": "休息界面显示方式：",
       "window": "窗口",
       "fullscreen": "全屏",
-      "showIdeas": "休息时显示放松与锻炼提示",
       "allScreens": "在所有显示器上显示休息界面",
       "monitorIdleTime": "监控系统闲置时间（系统闲置时暂停休息计时）",
       "monitorDnd": "处于勿扰模式时仍显示休息界面",
@@ -50,7 +49,12 @@
       "restoreDefaults": "还原至默认值",
       "allMonitors": "所有显示器",
       "secondaryMonitor": "仅副显示器",
-      "monitorUnplugged": "未连接"
+      "monitorUnplugged": "未连接",
+      "breakText": "休息文字",
+      "breakTextOn": "开启",
+      "breakTextOff": "关闭",
+      "breakTextFixed": "固定文字",
+      "breakTextInfo": "输入休息时显示的文字"
     },
     "schedule": {
       "miniBreaks": "小憩：",
