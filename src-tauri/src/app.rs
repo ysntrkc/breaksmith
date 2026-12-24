@@ -189,6 +189,10 @@ impl App {
             let monitors = Monitors::read(&self.handle);
             let window = self.look().welcome(&self.handle, &monitors);
             self.report(window);
+        } else if !paths::web_view_data().exists() {
+            // The first web view on a computer takes seconds, which no break should have to wait for.
+            let window = self.look().warm_up(&self.handle);
+            self.report(window);
         }
     }
 
@@ -355,6 +359,7 @@ impl App {
         let is_from_break = self.running.as_ref().is_some_and(|running| running.windows.iter().any(|name| name == label));
         match action {
             "loaded" if label.starts_with("break-") => self.show_break(label),
+            "loaded" if label == windows::WARM_UP => windows::close(&self.handle, label),
             "loaded" => {
                 let Some(window) = self.handle.get_webview_window(label) else { return };
                 if label == windows::PRESENCE || label == windows::UPDATE {

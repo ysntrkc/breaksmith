@@ -14,6 +14,8 @@ pub const WELCOME: &str = "welcome";
 /// The small window in the corner that asks if the user is at the desk.
 pub const PRESENCE: &str = "presence";
 pub const UPDATE: &str = "update";
+/// Never seen: it only makes the system prepare its web view.
+pub const WARM_UP: &str = "warm-up";
 
 pub struct Look<'a> {
     pub settings: &'a Settings,
@@ -48,6 +50,7 @@ impl Look<'_> {
             .initialization_script(format!("window.__APP__ = {start};\n{BRIDGE}"))
             .title("Breaksmith")
             .theme(theme(self.settings))
+            .data_directory(crate::paths::web_view_data())
             .visible(false)
     }
 
@@ -71,6 +74,10 @@ impl Look<'_> {
         let window = self.builder(app, WELCOME, "welcome.html").inner_size(1000.0, 750.0).build()?;
         self.center(&window, monitors, (1000.0, 750.0));
         Ok(window)
+    }
+
+    pub fn warm_up(&self, app: &AppHandle) -> tauri::Result<WebviewWindow> {
+        self.builder(app, WARM_UP, "presence.html?state=asking").skip_taskbar(true).focused(false).build()
     }
 
     fn center(&self, window: &WebviewWindow, monitors: &Monitors, (width, height): (f64, f64)) {

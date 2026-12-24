@@ -41,6 +41,15 @@ pub fn user_data() -> PathBuf {
     portable_data().unwrap_or_else(|| app_data().join("Breaksmith"))
 }
 
+/// Where Windows and Linux keep the cache of the web view.
+pub fn web_view_data() -> PathBuf {
+    if let Some(data) = portable_data() {
+        return data.join("WebView");
+    }
+    let local = if cfg!(windows) { std::env::var_os("LOCALAPPDATA").map(PathBuf::from) } else { None };
+    local.map_or_else(|| user_data().join("WebView"), |local| local.join("Breaksmith WebView"))
+}
+
 pub fn log_file() -> PathBuf {
     if cfg!(target_os = "macos") {
         home().join("Library/Logs/Breaksmith/main.log")
