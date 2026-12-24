@@ -7,10 +7,11 @@ use crate::i18n::{Count, Texts};
 use crate::icon;
 use crate::images::{self, Backgrounds};
 use crate::monitors::{self, Monitors};
-use crate::planner::{Event, Kind, Planner, Step};
+use crate::planner::{self, Event, Kind, Planner, Step};
 use crate::sensors::{self, Sensors};
 use crate::settings::{self, Settings};
 use crate::shuffled::Shuffled;
+use crate::sync::{Connection, Report, Sync};
 use crate::tray::{self, Offer, Tray};
 use crate::update::{self, Found};
 use crate::windows::{self, Look};
@@ -32,6 +33,8 @@ const UPDATE_POLL: i64 = 48 * 3_600_000;
 /// Right after login there may be no network yet.
 const UPDATE_RETRY: i64 = 10 * 60_000;
 const RETURNED_TIME: i64 = 15_000;
+/// How long to wait for the other computers to say if the user was there instead of away.
+const ABSENCE_WAIT: i64 = 60_000;
 
 /// During a strict break nothing may close its windows or the app.
 pub static IS_LOCKED: AtomicBool = AtomicBool::new(false);
@@ -48,6 +51,8 @@ pub enum Message {
     Do(String),
     Looked(Found, Option<Sender<Value>>),
     InstallFailed,
+    /// The sync server said something, or the connection changed.
+    Sync(u64, Report),
 }
 
 pub fn now() -> i64 {
@@ -100,6 +105,10 @@ pub struct App {
     postponed: Option<(Kind, String)>,
     /// Time away, until it is clear that the user really was away.
     absence: Option<(i64, i64)>,
+    /// Times away that wait for a connection to the other computers, and until when.
+    unchecked_absences: Vec<(i64, i64, i64)>,
+    sync: Sync,
+    sync_status: Value,
     planner: Planner,
     sensors: Sensors,
     texts: Texts,
@@ -157,6 +166,7 @@ impl App {
             if now() - deadline > 10_000 {
                 // The computer slept. The next look at the lock screen tells if someone is back.
                 app.lock(deadline);
+                app.sync.check();
                 app.was_locked = true;
                 app.next_poll = 0;
             }
@@ -166,6 +176,7 @@ impl App {
                 Err(RecvTimeoutError::Disconnected) => return,
             }
             app.tick();
+            app.share();
         }
     }
 
@@ -174,10 +185,20 @@ impl App {
         crate::info!("loading preferences");
         let settings = Settings::load(paths::user_data().join("config.json"));
         let locale = locale(&handle, &settings);
+        let reports = sender.clone();
+        let sync = Sync::load(paths::user_data().join("sync.json"), &settings, Box::new(move |session, target| {
+            let reports = reports.clone();
+            Some(Connection::open(target, move |report| {
+                let _ = reports.send(Message::Sync(session, report));
+            }))
+        }));
         Self {
             history: History::load(&paths::user_data().join("statistics.db")),
             postponed: None,
             absence: None,
+            unchecked_absences: vec![],
+            sync,
+            sync_status: Value::Null,
             planner: Planner::new(&settings, now()),
             sensors: Sensors::default(),
             texts: texts(&locale),
@@ -289,7 +310,49 @@ impl App {
         self.offer_update();
     }
 
+    /// Follows the counter of other computers or tells them about this one.
+    fn share(&mut self) {
+        let time = now();
+        let is_in_break = self.running.as_ref().is_some_and(|running| running.started.is_some());
+        let mut is_following = false;
+        if let Some(group) = &mut self.sync.group {
+            group.set_in_break(is_in_break);
+            is_following = group.update(&mut self.planner, &self.settings, time, self.paused_for_lock);
+        }
+        if is_following {
+            crate::info!("sync: following the breaks of another computer");
+            self.leave_break();
+            self.handle_events();
+            self.update_tray();
+        }
+        self.check_absences(time);
+        self.sync.work(&self.settings, &self.history, time);
+        let status = self.sync.describe();
+        if status != self.sync_status {
+            self.emit("sync-changed", &status);
+            self.sync_status = status;
+        }
+    }
+
+    fn take_report(&mut self, session: u64, report: Report) {
+        let news = self.sync.take(session, report, &self.settings, &self.history, now());
+        if news.has_records {
+            self.emit("statistics-changed", ());
+        }
+        if !news.settings.is_empty() {
+            for (key, value) in news.settings {
+                self.apply_setting(&key, value);
+            }
+            self.emit("render-settings", self.settings.all());
+            self.update_tray();
+        }
+    }
+
     fn poll(&mut self, time: i64) {
+        if let Some(group) = &mut self.sync.group {
+            group.look(&self.settings, time, planner::Sensors::read(&mut self.sensors));
+        }
+        self.sync.save();
         let is_locked = sensors::is_locked();
         if is_locked != self.was_locked {
             self.was_locked = is_locked;
@@ -328,13 +391,32 @@ impl App {
     fn handle_event(&mut self, event: Event) {
         match event {
             Event::Notify(kind) => {
-                let seconds = self.settings.ms(&kind.setting("NotificationInterval")) / 1000;
-                let key = if kind == Kind::Mini { "main.miniBreakIn" } else { "main.longBreakIn" };
-                self.notify(&self.texts.with(key, "seconds", Count::Number(seconds)));
+                if self.shows_breaks() {
+                    let seconds = self.settings.ms(&kind.setting("NotificationInterval")) / 1000;
+                    let key = if kind == Kind::Mini { "main.miniBreakIn" } else { "main.longBreakIn" };
+                    self.notify(&self.texts.with(key, "seconds", Count::Number(seconds)));
+                }
                 self.planner.next_break_after_notification(&self.settings, now());
                 self.update_tray();
             }
+            Event::Start(kind) if !self.shows_breaks() => {
+                crate::info!("{} break is on another computer", kind.name());
+                self.close_presence();
+                self.planner.break_started(&self.settings, now(), kind);
+                self.update_tray();
+            }
             Event::Start(kind) => self.start_break(kind),
+            Event::Finish(kind) if self.running.is_none() => {
+                if let Some(group) = &mut self.sync.group {
+                    if group.is_break_elsewhere(now()) {
+                        self.planner.wait_for_the_end(now(), kind);
+                        return;
+                    }
+                    group.went_on_alone();
+                }
+                self.planner.next_break(&self.settings, now());
+                self.update_tray();
+            }
             Event::Finish(kind) => {
                 if let Some(running) = &mut self.running {
                     running.outcome = Some(Outcome::Completed);
@@ -354,7 +436,7 @@ impl App {
                 self.close_break();
                 self.update_tray();
             }
-            Event::Resume => self.resume(true),
+            Event::Resume => self.resume(self.shows_breaks()),
             Event::UpdateTray => self.update_tray(),
             Event::AskingStarted => {
                 if !self.settings.flag("silentNotifications") {
@@ -364,6 +446,7 @@ impl App {
                 self.open_presence(&format!("state=asking&duration={duration}"));
             }
             Event::AskingFinished => self.close_presence(),
+            Event::Returned { away } if self.is_going_on_elsewhere(now() - away) => {}
             Event::Returned { away } => {
                 if self.settings.flag("naturalBreaksAsk") {
                     self.open_presence(&format!("state=returned&duration={RETURNED_TIME}&awayTime={away}"));
@@ -375,6 +458,15 @@ impl App {
                 }
             }
         }
+    }
+
+    fn shows_breaks(&self) -> bool {
+        self.sync.group.as_ref().is_none_or(|group| group.shows_breaks(now()))
+    }
+
+    /// The user left this computer for another one with the same counter.
+    fn is_going_on_elsewhere(&self, left: i64) -> bool {
+        self.sync.group.as_ref().is_some_and(|group| group.is_going_on(&self.settings, now(), left))
     }
 
     fn handle(&mut self, message: Message) {
@@ -396,6 +488,7 @@ impl App {
                 self.open_update("failed");
                 self.update_tray();
             }
+            Message::Sync(session, report) => self.take_report(session, report),
         }
         self.handle_events();
     }
@@ -439,6 +532,18 @@ impl App {
             "open-preferences" => self.open_preferences(""),
             "restore-defaults" => self.ask_to_restore_defaults(),
             "install-update" => self.install_update(),
+            "start-sync" => {
+                self.sync.create(&self.history);
+                self.planner.started_over = Some(0);
+            }
+            "join-sync" => {
+                self.sync.join(value.as_str().unwrap_or_default(), &self.history);
+                self.planner.started_over = Some(0);
+                // The page waits for an answer, also when the code is as wrong as the last one.
+                self.sync_status = Value::Null;
+            }
+            "stop-sync" => self.sync.stop(),
+            "replace-sync-code" => self.ask_to_replace_code(),
             _ => {}
         }
     }
@@ -450,6 +555,7 @@ impl App {
                 let day = |index: usize| value[index].as_i64().unwrap_or_default().clamp(-100_000, 100_000);
                 self.history.between(day(0), day(1))
             }
+            "sync" => self.sync.describe(),
             "displays" => {
                 self.displays = Monitors::read(&self.handle).describe();
                 self.displays.clone()
@@ -513,7 +619,9 @@ impl App {
         self.play_break_sound(kind, "StartSound");
 
         let is_postponed = self.planner.postpones > 0;
+        let shared_id = self.sync.group.as_ref().and_then(|group| group.break_id());
         let break_id = match self.postponed.take() {
+            _ if shared_id.is_some() => shared_id.unwrap_or_default(),
             Some((postponed, id)) if is_postponed && postponed == kind => id,
             _ => self.history.new_id(),
         };
@@ -682,14 +790,42 @@ impl App {
         }
     }
 
-    fn save_break(&self, rest: &Rest) {
+    /// Another computer already knows how this break ended.
+    fn leave_break(&mut self) {
+        if let Some(running) = self.running.as_mut().filter(|running| running.outcome.is_none()) {
+            running.started = None;
+        }
+        self.close_break();
+    }
+
+    fn save_break(&mut self, rest: &Rest) {
         self.history.add_break(rest);
+        self.sync.has_new_records();
         self.emit("statistics-changed", ());
     }
 
     fn save_absence(&mut self) {
         if let Some((started, ended)) = self.absence.take() {
-            self.history.add_absence(started, ended);
+            self.unchecked_absences.push((started, ended, now() + ABSENCE_WAIT));
+            self.check_absences(now());
+        }
+    }
+
+    /// Who was at another computer was not away.
+    fn check_absences(&mut self, time: i64) {
+        if self.unchecked_absences.is_empty() {
+            return;
+        }
+        let group = self.sync.group.as_ref();
+        let is_known = group.is_none_or(|group| group.is_connected);
+        let last_seen = group.map_or(0, |group| group.last_seen_elsewhere(time));
+        let (ready, waiting) = std::mem::take(&mut self.unchecked_absences)
+            .into_iter()
+            .partition::<Vec<_>, _>(|(_, _, until)| is_known || *until <= time);
+        self.unchecked_absences = waiting;
+        for (started, ended, _) in ready {
+            self.history.add_absence(started.max(last_seen.min(ended)), ended);
+            self.sync.has_new_records();
             self.emit("statistics-changed", ());
         }
     }
@@ -831,6 +967,7 @@ impl App {
             self.absence = Some((since, time));
             self.save_absence();
             self.resume(false);
+            self.planner.started_over = Some(self.locked_since);
         }
     }
 
@@ -853,6 +990,7 @@ impl App {
             "pause" => self.pause(detail.parse().ok()),
             "end-break" => self.end_break(),
             "restore-defaults" => self.restore_defaults(),
+            "replace-sync-code" => self.sync.replace(),
             "preferences" => self.open_preferences(detail),
             "update" => self.install_update(),
             "quit" => {
@@ -861,6 +999,8 @@ impl App {
                 } else {
                     self.close_break();
                     self.save_absence();
+                    self.check_absences(i64::MAX);
+                    self.sync.save();
                     self.handle.exit(0);
                 }
             }
@@ -914,6 +1054,17 @@ impl App {
     }
 
     fn save_setting(&mut self, key: &str, value: Value) {
+        self.apply_setting(key, value.clone());
+        match key {
+            "longBreakEndSound" => self.settings.set("miniBreakEndSound", value),
+            "longBreakColor" => self.settings.set("miniBreakColor", value),
+            _ => {}
+        }
+        self.emit("settings", self.settings.all());
+        self.update_tray();
+    }
+
+    fn apply_setting(&mut self, key: &str, value: Value) {
         let time = now();
         self.settings.set(key, value.clone());
         match key {
@@ -926,14 +1077,15 @@ impl App {
                     platform::color_caption(&window, windows::is_dark(&self.settings));
                 }
             }
-            "longBreakEndSound" => self.settings.set("miniBreakEndSound", value),
-            "longBreakColor" => self.settings.set("miniBreakColor", value),
+            "useIdeasFromSettings" | "miniBreakIdeas" | "longBreakIdeas" => self.load_ideas(),
+            key if key.ends_with("Shortcut") || key == "pauseBreaksDurations" => {
+                shortcuts::unregister_all(&self.handle);
+                self.register_shortcuts();
+            }
             "openAtLogin" => autostart::set(value == true),
             "breakHealthMode" if value == false => self.danger = 0,
             _ => {}
         }
-        self.emit("settings", self.settings.all());
-        self.update_tray();
     }
 
     fn change_language(&mut self) {
@@ -1087,17 +1239,25 @@ impl App {
     }
 
     fn ask_to_restore_defaults(&self) {
+        self.ask_before("restore-defaults", "main.restoreDefaults", "main.warning");
+    }
+
+    fn ask_to_replace_code(&self) {
+        self.ask_before("replace-sync-code", "sync.replace", "sync.replaceInfo");
+    }
+
+    fn ask_before(&self, action: &'static str, title: &str, warning: &str) {
         let sender = self.sender.clone();
         let t = |key: &str| self.texts.t(key);
         self.handle
             .dialog()
-            .message(t("main.warning"))
-            .title(t("main.restoreDefaults"))
+            .message(t(warning))
+            .title(t(title))
             .kind(MessageDialogKind::Warning)
             .buttons(MessageDialogButtons::OkCancelCustom(t("main.continue"), t("main.cancel")))
             .show(move |is_sure| {
                 if is_sure {
-                    let _ = sender.send(Message::Do("restore-defaults".into()));
+                    let _ = sender.send(Message::Do(action.into()));
                 }
             });
     }

@@ -3,6 +3,7 @@
 use crate::paths;
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 use std::time::SystemTime;
 
 const DEFAULTS: &str = include_str!("defaults.json");
@@ -17,12 +18,15 @@ pub struct Settings {
     modified: Option<SystemTime>,
 }
 
-pub fn defaults() -> Store {
-    let mut defaults: Store = serde_json::from_str(DEFAULTS).expect("defaults.json is valid");
-    if paths::is_portable() {
-        defaults.insert("disableAppUpdateFeatures".into(), json!(true));
-    }
-    defaults
+pub fn defaults() -> &'static Store {
+    static STORE: OnceLock<Store> = OnceLock::new();
+    STORE.get_or_init(|| {
+        let mut defaults: Store = serde_json::from_str(DEFAULTS).expect("defaults.json is valid");
+        if paths::is_portable() {
+            defaults.insert("disableAppUpdateFeatures".into(), json!(true));
+        }
+        defaults
+    })
 }
 
 impl Settings {
@@ -31,7 +35,7 @@ impl Settings {
         let mut saved = settings.read().unwrap_or_default();
         migrate(&mut saved);
         replace_removed_sounds(&mut saved, &paths::user_data().join("audio"));
-        settings.values = defaults();
+        settings.values = defaults().clone();
         settings.values.extend(saved);
         settings.save();
         settings
@@ -39,7 +43,7 @@ impl Settings {
 
     #[cfg(test)]
     pub fn for_test(changes: Value) -> Self {
-        let mut values = defaults();
+        let mut values = defaults().clone();
         values.extend(changes.as_object().unwrap().clone());
         Self { values, path: None, modified: None }
     }
@@ -69,7 +73,7 @@ impl Settings {
         }
         self.modified = time;
         let Some(saved) = self.read() else { return false };
-        let mut values = defaults();
+        let mut values = defaults().clone();
         values.extend(saved);
         let changed = values != self.values;
         self.values = values;
@@ -107,7 +111,7 @@ impl Settings {
 
     pub fn restore_defaults(&mut self) {
         let internal = self.values.get("__internal__").cloned();
-        self.values = defaults();
+        self.values = defaults().clone();
         self.values.insert("isFirstRun".into(), json!(false));
         if let Some(internal) = internal {
             self.values.insert("__internal__".into(), internal);
@@ -266,7 +270,7 @@ mod tests {
     #[test]
     fn keeps_current_preferences_as_they_are() {
         let defaults = defaults();
-        assert_eq!(migrated(Value::Object(defaults.clone())), defaults);
+        assert_eq!(&migrated(Value::Object(defaults.clone())), defaults);
     }
 
     #[test]

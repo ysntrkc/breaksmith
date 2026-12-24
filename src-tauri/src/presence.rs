@@ -1,6 +1,6 @@
 //! "Are you at your desk?": tells a person who left from one who watches a video or reads.
 
-use crate::planner::Reading;
+use crate::planner::{Elsewhere, Reading};
 use crate::settings::Settings;
 
 const ASKING_CHECK_INTERVAL: i64 = 500;
@@ -50,6 +50,14 @@ impl Presence {
         events
     }
 
+    /// The user went on at another computer. Returns true if this one was asking.
+    pub fn join(&mut self, now: i64) -> bool {
+        let was_asking = matches!(self.state, State::Asking { .. });
+        self.state = State::Present;
+        self.last_present = now;
+        was_asking
+    }
+
     pub fn is_away(&self) -> bool {
         self.state == State::Away
     }
@@ -73,9 +81,10 @@ impl Presence {
         now: i64,
         is_counting: bool,
         reading: Reading,
+        elsewhere: Elsewhere,
     ) -> Vec<PresenceEvent> {
         let mut events = vec![];
-        self.look(settings, now, is_counting, reading, &mut events);
+        self.look(settings, now, is_counting, reading, elsewhere, &mut events);
         self.next_check = Some(now + match self.state {
             State::Asking { .. } => ASKING_CHECK_INTERVAL,
             _ => settings.ms("naturalBreaksCheckInterval").max(ASKING_CHECK_INTERVAL),
@@ -89,6 +98,7 @@ impl Presence {
         now: i64,
         is_counting: bool,
         reading: Reading,
+        elsewhere: Elsewhere,
         events: &mut Vec<PresenceEvent>,
     ) {
         let had_input = reading.idle < self.last_idle;
@@ -108,6 +118,13 @@ impl Presence {
         if reading.display_in_use {
             self.stop_asking(events);
             self.last_present = now;
+            return;
+        }
+
+        // Going to another computer is not leaving. Its last moment counts as one of this computer.
+        self.last_present = self.last_present.max(elsewhere.last_present.min(now));
+        if elsewhere.in_use {
+            self.stop_asking(events);
             return;
         }
 
@@ -153,6 +170,7 @@ mod tests {
         settings: Settings,
         presence: Presence,
         reading: Reading,
+        elsewhere: Elsewhere,
         is_counting: bool,
         now: i64,
         events: Vec<PresenceEvent>,
@@ -166,6 +184,7 @@ mod tests {
                 settings: Settings::for_test(settings),
                 presence,
                 reading: Reading::default(),
+                elsewhere: Elsewhere::default(),
                 is_counting: true,
                 now: 0,
                 events: vec![],
@@ -178,7 +197,7 @@ mod tests {
                 self.now += 500;
                 self.reading.idle = if is_idle { self.reading.idle + 500 } else { 0 };
                 let events =
-                    self.presence.check(&self.settings, self.now, self.is_counting, self.reading);
+                    self.presence.check(&self.settings, self.now, self.is_counting, self.reading, self.elsewhere);
                 self.events.extend(events.iter().filter(|event| **event != Away { just_left: false }));
             }
         }
@@ -246,6 +265,22 @@ mod tests {
         let mut desk = Desk::new(json!({ "naturalBreaksAsk": false }));
         desk.pass(5 * MINUTE + 1000, true);
         assert_eq!(desk.events, [Away { just_left: true }]);
+    }
+
+    #[test]
+    fn counts_from_the_last_moment_at_any_computer() {
+        let mut desk = Desk::new(json!({}));
+        desk.elsewhere = Elsewhere { last_present: 60 * MINUTE, in_use: true };
+        desk.pass(62 * MINUTE, true);
+        assert_eq!(desk.events, []);
+        desk.elsewhere.in_use = false;
+        desk.pass(3 * MINUTE, true);
+        assert_eq!(desk.events, []);
+        desk.pass(5000, true);
+        assert_eq!(desk.events, [AskingStarted]);
+        desk.elsewhere = Elsewhere { last_present: 65 * MINUTE, in_use: true };
+        desk.pass(500, true);
+        assert_eq!(desk.events, [AskingStarted, AskingFinished]);
     }
 
     #[test]
