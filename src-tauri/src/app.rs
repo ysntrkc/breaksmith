@@ -183,8 +183,7 @@ impl App {
     fn new(handle: AppHandle, sender: Sender<Message>) -> Self {
         crate::info!("initializing...");
         crate::info!("loading preferences");
-        let settings = Settings::load(paths::user_data().join("config.json"));
-        let locale = locale(&handle, &settings);
+        let mut settings = Settings::load(paths::user_data().join("config.json"));
         let reports = sender.clone();
         let sync = Sync::load(paths::user_data().join("sync.json"), &settings, Box::new(move |session, target| {
             let reports = reports.clone();
@@ -192,6 +191,8 @@ impl App {
                 let _ = reports.send(Message::Sync(session, report));
             }))
         }));
+        sync.take_added(&mut settings);
+        let locale = locale(&handle, &settings);
         Self {
             history: History::load(&paths::user_data().join("statistics.db")),
             postponed: None,
@@ -607,8 +608,11 @@ impl App {
         crate::info!("starting {} break", kind.name());
         self.close_presence();
         let time = now();
+        let given = self.next_idea.clone();
         let idea = self.pick_idea(kind);
-        self.last_break = Some((kind, idea.clone()));
+        // The same break again shows the fixed text as it is then.
+        let repeated = if self.settings.fixed_text().is_some() { given } else { idea.clone() };
+        self.last_break = Some((kind, repeated));
         let limit = self.settings.ms(&kind.setting("PostponesLimit"));
         let number = self.planner.break_number;
         let position = rhythm::position(&self.settings, number);
@@ -682,16 +686,19 @@ impl App {
     fn pick_idea(&mut self, kind: Kind) -> Value {
         let has_ideas = self.settings.flag("ideas");
         let given = self.next_idea.take();
+        let fixed = self.settings.fixed_text();
         match kind {
             Kind::Mini => {
                 if given.as_str().is_some_and(|text| !text.is_empty()) {
                     return given;
                 }
-                let idea = if has_ideas { self.mini_ideas.next() } else { None };
+                let own = fixed.map(Value::from);
+                let idea = own.or_else(|| if has_ideas { self.mini_ideas.next() } else { None });
                 idea.unwrap_or_else(|| json!([""]))
             }
             Kind::Long => {
-                let idea = if has_ideas { self.long_ideas.next() } else { None };
+                let own = fixed.map(|text| json!([text, ""]));
+                let idea = own.or_else(|| if has_ideas { self.long_ideas.next() } else { None });
                 let idea = idea.unwrap_or_else(|| json!(["", ""]));
                 let part = |index: usize| {
                     let part = given[index].as_str().filter(|text| !text.is_empty());

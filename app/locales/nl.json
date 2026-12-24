@@ -41,7 +41,6 @@
       "showBreaksIn": "Toon pauzes in:",
       "window": "Venster",
       "fullscreen": "Volledig Scherm",
-      "showIdeas": "Toon tips voor oefeningen tijdens de pauzes",
       "allScreens": "Toon pauzes op alle monitoren",
       "monitorIdleTime": "Controleer inactieve tijd van het systeem (aftellen wordt gepauzeerd als het systeem inactief is).",
       "monitorDnd": "Toon pauzes in Niet Storen modus",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Standaardinstellingen herstellen",
       "allMonitors": "Alle monitoren",
       "secondaryMonitor": "Alleen de secundaire monitor",
-      "monitorUnplugged": "niet verbonden"
+      "monitorUnplugged": "niet verbonden",
+      "breakText": "Pauzetekst",
+      "breakTextOn": "Aan",
+      "breakTextOff": "Uit",
+      "breakTextFixed": "Vaste tekst",
+      "breakTextInfo": "Schrijf de tekst die tijdens de pauzes wordt getoond"
     },
     "schedule": {
       "miniBreaks": "Mini pauzes:",

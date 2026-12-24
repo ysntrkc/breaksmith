@@ -435,6 +435,22 @@ fn keeps_what_it_was_doing_after_a_restart() {
 }
 
 #[test]
+fn an_update_takes_over_settings_that_the_others_already_use() {
+    let mut world = World::joined(json!({}), 2);
+    world.computers[0].settings.set("fixedText", json!("Drink water"));
+    world.pass(SECOND);
+    let updated = &mut world.computers[1];
+    // The older version kept the value it does not know in the state of sync only.
+    updated.settings.set("fixedText", json!(""));
+    updated.settings.added = vec!["fixedText".into(), "useFixedText".into()];
+    updated.sync.take_added(&mut updated.settings);
+    world.pass(SECOND);
+    for computer in &world.computers {
+        assert_eq!(computer.settings.text("fixedText"), "Drink water");
+    }
+}
+
+#[test]
 fn has_one_counter_and_shows_breaks_where_the_user_is() {
     let mut world = World::joined(json!({}), 3);
     world.assert_together();

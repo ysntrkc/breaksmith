@@ -130,14 +130,18 @@
       "monitorDnd": "แสดงการพักแม้ว่าจะอยู่ในโหมดห้ามรบกวน",
       "monitorIdleTime": "ดูเวลาเครื่องหลับ (การพักจะหยุดชั่วคราวถ้าอุปกรณ์ของคุณหลับอยู่)",
       "allScreens": "แสดงการพักบนจอภาพทุกตัว",
-      "showIdeas": "แสดงเคล็ดลับการออกกำลังระหว่างพัก",
       "fullscreen": "เต็มจอ",
       "window": "หน้าต่าง",
       "showBreaksIn": "แสดงการพักในรูปแบบ:",
       "openAtLogin": "เริ่ม Breaksmith อัตโนมัติเมื่อล็อกอิน",
       "allMonitors": "ทุกจอภาพ",
       "secondaryMonitor": "เฉพาะจอภาพรอง",
-      "monitorUnplugged": "ไม่ได้เชื่อมต่อ"
+      "monitorUnplugged": "ไม่ได้เชื่อมต่อ",
+      "breakText": "ข้อความระหว่างพัก",
+      "breakTextOn": "เปิด",
+      "breakTextOff": "ปิด",
+      "breakTextFixed": "ข้อความคงที่",
+      "breakTextInfo": "พิมพ์ข้อความที่จะแสดงระหว่างพัก"
     },
     "nav": {
       "heart": "รัก Breaksmith จัง",

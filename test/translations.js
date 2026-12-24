@@ -41,11 +41,15 @@ describe('Translations files', () => {
     it(`${language} has the texts added by Breaksmith`, () => {
       const { preferences, advancedPreferences, welcome, presence, update, sync } = translation(language)
       const { title, taken, rate, time, skipped, postponed, away, awayInfo, empty } = preferences.statistics
-      const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
+      const {
+        allMonitors, secondaryMonitor, monitorUnplugged,
+        breakText, breakTextOn, breakTextOff, breakTextFixed, breakTextInfo
+      } = preferences.settings
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
       const texts = [
         allMonitors, secondaryMonitor, monitorUnplugged, license, basedOn, supportOriginal, uiDesignBy,
         advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
+        breakText, breakTextOn, breakTextOff, breakTextFixed, breakTextInfo,
         presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
         presence.askFirst, update.details, update.install, update.later, update.installing, update.failed,
         title, taken, rate, time, skipped, postponed, away, awayInfo, empty,

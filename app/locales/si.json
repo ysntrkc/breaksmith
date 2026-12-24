@@ -40,7 +40,6 @@
       "openAtLogin": "පිවිසීමේදී ස්වයංක්රීයව Breaksmith ආරම්භ කරන්න",
       "showBreaksIn": "විවේක පෙන්වන්න:",
       "fullscreen": "සම්පූර්ණ තිරය",
-      "showIdeas": "විවේක කාලය තුළ ව්යායාම ඉඟි පෙන්වන්න",
       "monitorDnd": "බාධා නොකරන්න මාදිලියේ පවා විවේක පෙන්වන්න",
       "language": "භාෂාව තෝරන්න:",
       "restoreDefaults": "පෙරනිමි යථා තත්වයට පත් කරන්න",
@@ -49,7 +48,12 @@
       "window": "කවුළුව",
       "allMonitors": "සියලු මොනිටර",
       "secondaryMonitor": "දෙවන මොනිටරය පමණයි",
-      "monitorUnplugged": "සම්බන්ධ කර නැත"
+      "monitorUnplugged": "සම්බන්ධ කර නැත",
+      "breakText": "විවේක පෙළ",
+      "breakTextOn": "සක්‍රියයි",
+      "breakTextOff": "අක්‍රියයි",
+      "breakTextFixed": "ස්ථිර පෙළ",
+      "breakTextInfo": "විවේක කාලය තුළ පෙන්විය යුතු පෙළ ලියන්න"
     },
     "schedule": {
       "miniBreaks": "කුඩා විවේක:",

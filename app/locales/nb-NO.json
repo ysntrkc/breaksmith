@@ -157,14 +157,18 @@
       "monitorDnd": "Viser pauser selv i \"Ikke forstyrr\"-modus",
       "monitorIdleTime": "Følg med på når maskinen ikke er i bruk (utsetter pauser hvis maskinen ikke brukes).",
       "allScreens": "Vis pauser på alle skjermer",
-      "showIdeas": "Vis treningstips i pausene",
       "fullscreen": "Fullskjerm",
       "window": "Vindu",
       "showBreaksIn": "Viser pauser i:",
       "openAtLogin": "Start Breaksmith automatisk ved innlogging",
       "allMonitors": "Alle skjermer",
       "secondaryMonitor": "Kun den andre skjermen",
-      "monitorUnplugged": "ikke tilkoblet"
+      "monitorUnplugged": "ikke tilkoblet",
+      "breakText": "Pausetekst",
+      "breakTextOn": "På",
+      "breakTextOff": "Av",
+      "breakTextFixed": "Fast tekst",
+      "breakTextInfo": "Skriv teksten som skal vises i pausene"
     },
     "nav": {
       "heart": "Elsker Breaksmith",

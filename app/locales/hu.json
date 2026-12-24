@@ -42,7 +42,6 @@
       "showBreaksIn": "Szünetek megjelenítése:",
       "window": "Ablakban",
       "fullscreen": "Teljes képernyőn",
-      "showIdeas": "Gyakorlati tippek megjelenítése szünetek alatt",
       "allScreens": "Szünetek megjelenítése az összes monitoron",
       "monitorIdleTime": "Távollét figyelése (szünetek felfüggesztve, amíg a rendszer tétlen).",
       "monitorDnd": "Szünetek megjelenítése Ne Zavarjanak Módban is",
@@ -50,7 +49,12 @@
       "restoreDefaults": "Alapértelmezések visszaállítása",
       "allMonitors": "Az összes monitoron",
       "secondaryMonitor": "Csak a másodlagos monitoron",
-      "monitorUnplugged": "nincs csatlakoztatva"
+      "monitorUnplugged": "nincs csatlakoztatva",
+      "breakText": "Szünet szövege",
+      "breakTextOn": "Be",
+      "breakTextOff": "Ki",
+      "breakTextFixed": "Saját szöveg",
+      "breakTextInfo": "Írja be a szünetek alatt megjelenő szöveget"
     },
     "schedule": {
       "miniBreaks": "Rövid szünetek:",

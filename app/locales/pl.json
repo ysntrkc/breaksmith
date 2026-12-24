@@ -41,7 +41,6 @@
       "showBreaksIn": "Pokaż przerwy za:",
       "window": "Okno",
       "fullscreen": "Pełny ekran",
-      "showIdeas": "Pokaż ćwiczenia podczas przerw",
       "allScreens": "Pokaż przerwy na wszystkich monitorach",
       "monitorIdleTime": "Monitoruj nieaktywność systemu (odliczanie jest wstrzymane gdy brak aktywności).",
       "monitorDnd": "Pokaż przerwy nawet w trybie Nie przeszkadzać",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Przywróć domyślne",
       "allMonitors": "Wszystkie monitory",
       "secondaryMonitor": "Tylko dodatkowy monitor",
-      "monitorUnplugged": "niepodłączony"
+      "monitorUnplugged": "niepodłączony",
+      "breakText": "Tekst przerwy",
+      "breakTextOn": "Włączony",
+      "breakTextOff": "Wyłączony",
+      "breakTextFixed": "Stały tekst",
+      "breakTextInfo": "Wpisz tekst wyświetlany podczas przerw"
     },
     "schedule": {
       "miniBreaks": "Mikroprzerwy:",

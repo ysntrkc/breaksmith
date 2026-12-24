@@ -64,7 +64,12 @@
     "settings": {
       "allMonitors": "Сви монитори",
       "secondaryMonitor": "Само други монитор",
-      "monitorUnplugged": "није повезан"
+      "monitorUnplugged": "није повезан",
+      "breakText": "Текст паузе",
+      "breakTextOn": "Укључено",
+      "breakTextOff": "Искључено",
+      "breakTextFixed": "Сталан текст",
+      "breakTextInfo": "Напишите текст који ће се приказивати током пауза"
     },
     "about": {
       "license": "Лиценца:",

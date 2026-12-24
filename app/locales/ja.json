@@ -56,14 +56,18 @@
       "openAtLogin": "Breaksmithをログイン時に自動起動する",
       "showBreaksIn": "休憩画面の表示:",
       "fullscreen": "全画面",
-      "showIdeas": "休憩中のエクササイズのヒントを表示する",
       "allScreens": "すべてのモニターに休憩画面を表示する",
       "monitorDnd": "Do Not Disturbモードでも休憩画面を表示する",
       "language": "言語選択:",
       "restoreDefaults": "デフォルト設定に戻す",
       "allMonitors": "すべてのモニター",
       "secondaryMonitor": "セカンダリモニターのみ",
-      "monitorUnplugged": "未接続"
+      "monitorUnplugged": "未接続",
+      "breakText": "休憩中のテキスト",
+      "breakTextOn": "オン",
+      "breakTextOff": "オフ",
+      "breakTextFixed": "固定テキスト",
+      "breakTextInfo": "休憩中に表示するテキストを入力"
     },
     "theme": {
       "ticToc": "チクタク",

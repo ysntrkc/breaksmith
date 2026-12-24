@@ -9,10 +9,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - Linux version as `.deb` and `.rpm` packages of about 9 MB, with updates from the app. Breaks wait for videos and calls, a locked screen counts as time away, and windows go to the chosen monitor on Wayland too
 - on Linux, opening Breaksmith while it runs shows Preferences, for desktops without tray icons
+- the text of breaks can be your own: `Break text` in Preferences is on (the texts of the app), off, or a fixed text (`useFixedText`, `fixedText`)
 
 ### Changed
 - on Linux, `forceX11OnWayland` is on by default, because Wayland does not let apps place their windows
 - the bar on the break screen fills smoothly instead of in small jumps; with reduced motion turned on in the system it moves once a second
+- long break texts get smaller letters instead of a scroll bar
+
+### Fixed
+- after an update, a computer with sync takes over new settings that the others already chose, instead of sending its defaults
 
 ## [2.2.0] - 2026-12-24
 

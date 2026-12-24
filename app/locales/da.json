@@ -41,7 +41,6 @@
       "showBreaksIn": "Viser pauser i:",
       "window": "Vindue",
       "fullscreen": "Fuld skærm",
-      "showIdeas": "Vis træningstips i pauserne",
       "allScreens": "Vis pause på alle skærme",
       "monitorIdleTime": "Hold øje med om computeren bliver brugt eller ej (Nedtælling til pause stoppes)",
       "monitorDnd": "Vis pauser også selvom du er i 'Ikke forstyr tilstand'",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Nulstil til standardindstillinger",
       "allMonitors": "Alle skærme",
       "secondaryMonitor": "Kun den sekundære skærm",
-      "monitorUnplugged": "ikke tilsluttet"
+      "monitorUnplugged": "ikke tilsluttet",
+      "breakText": "Pausetekst",
+      "breakTextOn": "Til",
+      "breakTextOff": "Fra",
+      "breakTextFixed": "Fast tekst",
+      "breakTextInfo": "Skriv den tekst, der skal vises i pauserne"
     },
     "schedule": {
       "miniBreaks": "Mini pauser:",

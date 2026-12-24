@@ -41,7 +41,6 @@
       "showBreaksIn": "Montri paŭzojn:",
       "window": "En fenestro",
       "fullscreen": "Tutekrane",
-      "showIdeas": "Montri ekzercajn konsilojn dum paŭzoj",
       "allScreens": "Montri paŭzojn en ĉiuj ekranoj",
       "monitorIdleTime": "Observi senokupan tempon (Paŭzigi paŭzojn se sistemo estas senokupa).",
       "monitorDnd": "Montri paŭzojn eĉ en senĝena reĝimo",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Restaŭri la defaŭltojn",
       "allMonitors": "Ĉiuj ekranoj",
       "secondaryMonitor": "Nur la dua ekrano",
-      "monitorUnplugged": "ne konektita"
+      "monitorUnplugged": "ne konektita",
+      "breakText": "Teksto de paŭzo",
+      "breakTextOn": "Ŝaltita",
+      "breakTextOff": "Malŝaltita",
+      "breakTextFixed": "Fiksa teksto",
+      "breakTextInfo": "Skribu la tekston por montri dum paŭzoj"
     },
     "schedule": {
       "miniBreaks": "Paŭzetoj:",

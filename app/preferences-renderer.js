@@ -5,6 +5,7 @@ import { planBreaks, timelineLength, formatClock } from './utils/rhythm.js'
 
 import createStatistics from './utils/statisticsView.js'
 import createSyncView from './utils/syncView.js'
+import createBreakTextView from './utils/breakTextView.js'
 import './platform.js'
 
 window.onload = async (e) => {
@@ -199,7 +200,7 @@ window.onload = async (e) => {
       }
     })
 
-    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    document.querySelectorAll('input[type="radio"]:not([name="breakText"])').forEach(radio => {
       let value
       switch (radio.value) {
         case 'true':
@@ -244,6 +245,7 @@ window.onload = async (e) => {
     })
 
     renderMonitorChoice(settings)
+    renderBreakText(settings)
 
     Object.keys(durationSettings).forEach(name => { shownDurations[name] = toShown(name, settings[name]) })
     document.querySelectorAll('[data-duration]').forEach(stepper => renderDuration(stepper, settings))
@@ -307,6 +309,8 @@ window.onload = async (e) => {
 
   const renderStatistics = createStatistics(document.querySelector('.statistics'), () => shownSettings.language)
   const renderSync = createSyncView(document.querySelector('.sync'), document.querySelector('[data-section="sync"]'))
+
+  const renderBreakText = createBreakTextView(document)
 
   const initialSettings = await window.settings.currentSettings()
   renderSettings(initialSettings, true)

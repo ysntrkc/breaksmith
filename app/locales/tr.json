@@ -79,7 +79,6 @@
     },
     "settings": {
       "allScreens": "Molaları tüm monitörlerde göster",
-      "showIdeas": "Molalarda egzersiz ipuçları göster",
       "fullscreen": "Tam Ekran",
       "window": "Pencere",
       "showBreaksIn": "Mola görünümü:",
@@ -90,7 +89,12 @@
       "monitorIdleTime": "Sistemin boşta olduğu zamanı gözlemle (sistem boşta iken molalar durdurulur).",
       "allMonitors": "Tüm ekranlarda",
       "secondaryMonitor": "Yalnızca ikincil ekranda",
-      "monitorUnplugged": "bağlı değil"
+      "monitorUnplugged": "bağlı değil",
+      "breakText": "Mola metni",
+      "breakTextOn": "Açık",
+      "breakTextOff": "Kapalı",
+      "breakTextFixed": "Sabit metin",
+      "breakTextInfo": "Molalarda görünecek metni yazın"
     },
     "nav": {
       "heart": "Breaksmith'i Seviyor Musun",

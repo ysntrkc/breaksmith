@@ -2,6 +2,7 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
+import fitText from './utils/fitText.js'
 import createBreakProgress from './utils/breakProgress.js'
 import { renderBreakSegments, formatCountdown } from './utils/breakView.js'
 import './platform.js'
@@ -60,6 +61,8 @@ window.onload = async (event) => {
       img.remove()
     }
   })
+
+  fitText(document.querySelector('.ideas'))
 
   const progressTime = document.querySelector('#progress-time')
   const progressClock = document.querySelector('#progress-clock')

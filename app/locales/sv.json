@@ -42,7 +42,6 @@
       "showBreaksIn": "Visa pauser i:",
       "window": "Fönster",
       "fullscreen": "Helskärm",
-      "showIdeas": "Visa pausidéer under pauser",
       "allScreens": "Visa pauser på alla skärmar",
       "monitorIdleTime": "Övervaka systemets inaktivitetstid (nedräkningen pausas när systemet är inaktivt)",
       "monitorDnd": "Visa pauser även när Stör ej är aktiverat",
@@ -50,7 +49,12 @@
       "restoreDefaults": "Återställ till standardvärden",
       "allMonitors": "Alla skärmar",
       "secondaryMonitor": "Endast sekundär bildskärm",
-      "monitorUnplugged": "inte ansluten"
+      "monitorUnplugged": "inte ansluten",
+      "breakText": "Paustext",
+      "breakTextOn": "På",
+      "breakTextOff": "Av",
+      "breakTextFixed": "Fast text",
+      "breakTextInfo": "Skriv texten som ska visas under pauserna"
     },
     "schedule": {
       "miniBreaks": "Korta pauser:",

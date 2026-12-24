@@ -41,7 +41,6 @@
       "showBreaksIn": "Näytä tauot:",
       "window": "Ikkunassa",
       "fullscreen": "Koko näytöllä",
-      "showIdeas": "Näytä taukojen aikana liikuntavinkkejä.",
       "allScreens": "Näytä tauot kaikilla näytöillä.",
       "monitorIdleTime": "Seuraa järjestelmän käyttöä (tauot pysäytetään, jos järjestelmää ei käytetä).",
       "monitorDnd": "Näytä tauot myös Älä häiritse tilassa",
@@ -49,7 +48,12 @@
       "restoreDefaults": "Palauta oletusasetukset",
       "allMonitors": "Kaikki näytöt",
       "secondaryMonitor": "Vain toissijainen näyttö",
-      "monitorUnplugged": "ei yhdistetty"
+      "monitorUnplugged": "ei yhdistetty",
+      "breakText": "Tauon teksti",
+      "breakTextOn": "Päällä",
+      "breakTextOff": "Pois",
+      "breakTextFixed": "Oma teksti",
+      "breakTextInfo": "Kirjoita taukojen aikana näytettävä teksti"
     },
     "schedule": {
       "miniBreaks": "Minitauot:",

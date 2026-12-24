@@ -201,14 +201,18 @@
       "monitorDnd": "Mostrar pausas mesmo quando no modo Não Perturbe",
       "monitorIdleTime": "Monitor do sistema em tempo inativo (pausas são desativadas se o sistema estiver inativo).",
       "allScreens": "Mostrar pausas em todos os monitores",
-      "showIdeas": "Mostrar dicas de exercícios durante as pausas",
       "fullscreen": "Ecrã Cheio",
       "window": "Janela",
       "showBreaksIn": "Mostrar as pausas em:",
       "openAtLogin": "Iniciar Breaksmith automaticamente quando fizer login",
       "allMonitors": "Todos os monitores",
       "secondaryMonitor": "Apenas o monitor secundário",
-      "monitorUnplugged": "não ligado"
+      "monitorUnplugged": "não ligado",
+      "breakText": "Texto da pausa",
+      "breakTextOn": "Ligado",
+      "breakTextOff": "Desligado",
+      "breakTextFixed": "Texto fixo",
+      "breakTextInfo": "Escreva o texto a mostrar durante as pausas"
     },
     "nav": {
       "heart": "Amo Breaksmith",

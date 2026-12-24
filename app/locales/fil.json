@@ -71,7 +71,6 @@
       "monitorIdleTime": "Subaybayan ang nakatigil na oras ng system (naka-pause ang mga pahinga kung nakatigil ang system).",
       "openAtLogin": "Awtomatikong simulan ang Breaksmith kapag naglogin",
       "fullscreen": "Buong screen",
-      "showIdeas": "Ipakita ang mga tip sa pag ehersisyo kapag nasa pahinga",
       "allScreens": "Ipakita ang pahinga sa lahat na mga monitor",
       "monitorDnd": "Ipakita ang pahinga kahit nasa Do Not Disturb na pamamaraan",
       "language": "Pumili ng wika:",
@@ -80,7 +79,12 @@
       "window": "Bintana",
       "allMonitors": "Lahat ng monitor",
       "secondaryMonitor": "Pangalawang monitor lang",
-      "monitorUnplugged": "hindi nakakonekta"
+      "monitorUnplugged": "hindi nakakonekta",
+      "breakText": "Teksto sa pahinga",
+      "breakTextOn": "Bukas",
+      "breakTextOff": "Sarado",
+      "breakTextFixed": "Nakapirming teksto",
+      "breakTextInfo": "Isulat ang tekstong ipapakita kapag nasa pahinga"
     },
     "heart": {
       "loveStretchly": "Mahal mo ang iyong Breaksmith?",

@@ -36,7 +36,9 @@ Here are the preferences editable in Preferences. If values in Preferences do no
 - `longBreakEndSound` - sound at the end of Long breaks
 - `miniBreakEndSound` - sound at the end of Mini breaks
 - `fullscreen` - show breaks in fullscreen mode
-- `ideas` - show break ideas
+- `ideas` - show a text in breaks: break ideas, or your own text if `useFixedText` is on
+- `useFixedText` - show `fixedText` in all breaks instead of break ideas
+- `fixedText` - your own text for breaks, as plain text
 - `naturalBreaks` - monitor idle time
 - `naturalBreaksAsk` - ask whether you are at your desk before idle time counts as a break
 - `allScreens` and `screen` - which monitors show breaks, see [below](#monitor-to-show-breaks-on)

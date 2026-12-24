@@ -42,7 +42,6 @@
       "showBreaksIn": "Zobraziť prestávky ako:",
       "window": "Okno",
       "fullscreen": "Celá obrazovka",
-      "showIdeas": "Zobraziť tipy na cvičenie počas prestávok",
       "allScreens": "Zobraziť prestávky na všetkých monitoroch",
       "monitorIdleTime": "Sledovať čas neaktivity (prestávky sa počas neaktivity pozastavia)",
       "monitorDnd": "Zobraziť prestávky aj v režime Nerušiť",
@@ -50,7 +49,12 @@
       "restoreDefaults": "Obnoviť pôvodné nastavenia",
       "allMonitors": "Všetky monitory",
       "secondaryMonitor": "Iba vedľajší monitor",
-      "monitorUnplugged": "nepripojený"
+      "monitorUnplugged": "nepripojený",
+      "breakText": "Text prestávky",
+      "breakTextOn": "Zapnutý",
+      "breakTextOff": "Vypnutý",
+      "breakTextFixed": "Vlastný text",
+      "breakTextInfo": "Napíšte text, ktorý sa má zobrazovať počas prestávok"
     },
     "schedule": {
       "miniBreaks": "Krátke prestávky:",

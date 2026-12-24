@@ -242,12 +242,16 @@
       "restoreDefaults": "Taasta vaikeseadistused",
       "monitorIdleTime": "Jälgib süsteemi passiivset aega (pausid on peatatud, kui süsteem on passiivne)",
       "openAtLogin": "Käivita Breaksmith automaatselt sisselogimisel",
-      "showIdeas": "Näita pauside ajal harjutuste soovitusi",
       "fullscreen": "Täisekraanil",
       "showBreaksIn": "Pause näidatakse:",
       "allMonitors": "Kõigil monitoridel",
       "secondaryMonitor": "Ainult teisel monitoril",
-      "monitorUnplugged": "pole ühendatud"
+      "monitorUnplugged": "pole ühendatud",
+      "breakText": "Pausi tekst",
+      "breakTextOn": "Sees",
+      "breakTextOff": "Väljas",
+      "breakTextFixed": "Kindel tekst",
+      "breakTextInfo": "Kirjuta tekst, mida pauside ajal näidata"
     },
     "nav": {
       "theme": "Kujundus",

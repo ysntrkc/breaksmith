@@ -67,6 +67,7 @@ body.break-health-mode {
   flex: 1;
   max-width: 980px;
   max-height: 100%;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   padding-bottom: 0.5em;
 }
@@ -84,15 +85,15 @@ body.break-health-mode {
 }
 
 .mini-break-idea {
-  font-size: clamp(28px, 4vw, 72px);
+  font-size: calc(clamp(28px, 4vw, 72px) * var(--text-scale, 1));
 }
 
 .long-break-idea {
-  font-size: clamp(32px, 4.6vw, 88px);
+  font-size: calc(clamp(32px, 4.6vw, 88px) * var(--text-scale, 1));
 }
 
 .long-break-text {
-  font-size: clamp(18px, 1.8vw, 32px);
+  font-size: max(16px, calc(clamp(18px, 1.8vw, 32px) * var(--text-scale, 1)));
   line-height: 1.45;
   margin-top: 2.5vh;
   max-width: 34em;
