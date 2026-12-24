@@ -23,7 +23,7 @@ First Breaksmith version, based on Stretchly 1.23.0. Entries below this one desc
 - when a new version is out, Breaksmith asks whether to install it, and one click installs it and restarts; the tray or menu bar menu has an item for it and the icon a dot
 
 ### Changed
-- Breaksmith is written in Rust instead of using Electron: on Windows the installer is about 7 MB instead of 105, the installed app 16 MB instead of 344, and it needs about 4 MB of memory between breaks instead of 100; settings are kept, and the Windows installer removes the Electron version
+- Breaksmith is written in Rust instead of using Electron: on Windows the installer is about 7 MB instead of 105, the installed app 16 MB instead of 344, and it needs about 4 MB of memory between breaks instead of 100; settings are kept, and the Windows installer removes the Electron version. A specific monitor picked when more than two are connected has to be picked again
 - new name, icons and application id, so Breaksmith can be installed next to Stretchly with its own settings
 - the texts added by Breaksmith are translated into every selectable language, and no language calls the app Stretchly anymore
 - new look for Preferences and break windows, in light and dark
