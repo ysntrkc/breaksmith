@@ -60,6 +60,26 @@ sleep 6
 check 'starts again' 'pgrep -x Breaksmith'
 check 'signature is still valid' "codesign --verify --deep --strict $app"
 check 'nothing else is offered' '[ $(count) = 0 ]'
+
+echo "== Memory in the menu bar"
+ps -axo rss,comm | grep -iE "Breaksmith|WebKit"; du -sh $app
+footprint -p Breaksmith 2>/dev/null | grep -i "footprint" | head -3
+
+echo "== Desk question"
+node -e '
+  const fs = require("fs"), file = process.argv[1]
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file)), naturalBreaksInactivityResetTime: 12000, naturalBreaksAnswerTime: 6000 }))' "$config"
+input() { osascript -e 'tell application "System Events" to key code 123'; }
+input
+check 'asks when there is no input' 'until_true "[ \$(count) = 1 ]" 25'
+input
+check 'input closes the question' 'until_true "[ \$(count) = 0 ]" 4'
+check 'asks again' 'until_true "[ \$(count) = 1 ]" 25'
+show asking
+check 'counts no answer as a break' 'until_true "[ \$(count) = 0 ]" 10'
+sleep 5; input
+check 'tells it on return' 'until_true "[ \$(count) = 1 ]" 8'
+sleep 1; show returned
 kill $server; cat server.txt
 pkill -x Breaksmith; cat "$log"
 grep '\[error\]' "$log" | grep -v 'DND detection error' && failed=$((failed+1))

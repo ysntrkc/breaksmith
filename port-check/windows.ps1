@@ -131,6 +131,26 @@ Check 'nothing else is offered' (@(Windows).Count -eq 0)
 Show 'after'
 Get-Content server.txt
 
+"== Memory in the tray"
+$perf = @(Get-CimInstance Win32_PerfRawData_PerfProc_Process | Where-Object Name -match 'Breaksmith|msedgewebview2')
+$perf | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.WorkingSetPrivate / 1MB) }
+'Installed: {0:N1} MB' -f ((Get-ChildItem "$env:LOCALAPPDATA/Breaksmith" -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+
+"== Desk question"
+$text = (Get-Content -Raw $config | ConvertFrom-Json)
+foreach ($pair in @{ naturalBreaksInactivityResetTime = 12000; naturalBreaksAnswerTime = 6000 }.GetEnumerator()) { $text | Add-Member -Force $pair.Key $pair.Value }
+$text | ConvertTo-Json -Depth 9 | Set-Content $config
+[Win]::Move()
+Check 'asks when there is no input' (Wait { @(Windows).Count -eq 1 } 25)
+[Win]::Move()
+Check 'input closes the question' (Wait { @(Windows).Count -eq 0 } 4)
+Check 'asks again' (Wait { @(Windows).Count -eq 1 } 25)
+Show 'asking'
+Check 'counts no answer as a break' (Wait { @(Windows).Count -eq 0 } 10)
+Start-Sleep 5; [Win]::Move()
+Check 'tells it on return' (Wait { @(Windows).Count -eq 1 } 8)
+Start-Sleep 1; Show 'returned'
+
 "== Lock"
 rundll32.exe user32.dll,LockWorkStation; Start-Sleep 6
 Check 'notices the lock screen' ((Get-Content -Raw $log) -match 'suspend or lock')
