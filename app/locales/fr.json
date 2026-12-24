@@ -126,6 +126,17 @@
       "desc1": "Il est scientifiquement prouvé que prendre régulièrement des pauses lorsqu'on travaille sur un ordinateur est important pour la santé et le bien-être physique et mental.",
       "desc2": "Breaksmith est gratuit, mais vous pouvez nous montrer votre soutien en faisant un don, pour nous aider à continuer à améliorer Breaksmith et développer d'autres logiciels libres.",
       "supportStretchly": "Soutenir Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistiques",
+      "taken": "Pauses effectuées",
+      "rate": "Taux de réalisation",
+      "time": "Temps de pause",
+      "skipped": "Ignorées",
+      "postponed": "Reportées",
+      "away": "Loin du bureau",
+      "awayInfo": "Le temps passé loin du bureau relance le minuteur des pauses, mais n'est pas compris dans les autres chiffres.",
+      "empty": "Aucune pause enregistrée pour l'instant. Les chiffres apparaîtront après votre prochaine pause."
     }
   },
   "advancedPreferences": {

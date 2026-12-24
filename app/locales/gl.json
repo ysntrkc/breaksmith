@@ -126,6 +126,17 @@
       "desc1": "Comprobouse con método científico que acougar con regularidade cando usas un computador é importante para o benestar físico e mental.",
       "desc2": "Breaksmith é gratuito. Podes apoiar o proxecto donando e axudándonos a continuar mellorando Breaksmith e lanzando outro software gratuíto.",
       "supportStretchly": "Apoiar Breaksmith"
+    },
+    "statistics": {
+      "title": "Estatísticas",
+      "taken": "Descansos feitos",
+      "rate": "Porcentaxe completada",
+      "time": "Tempo en descansos",
+      "skipped": "Omitidos",
+      "postponed": "Aprazados",
+      "away": "Fóra do escritorio",
+      "awayInfo": "O tempo fóra do escritorio reinicia o temporizador de descansos, pero non se inclúe nos demais números.",
+      "empty": "Aínda non hai descansos rexistrados. Os números aparecerán despois do próximo descanso."
     }
   },
   "advancedPreferences": {

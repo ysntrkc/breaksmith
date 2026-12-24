@@ -127,6 +127,17 @@
       "desc1": "Taking regular breaks when using a computer is scientifically proven to be important for your physical and mental well-being.",
       "desc2": "Breaksmith is free. But you can lend your support by donating and help us continue to improve Breaksmith and release other free software.",
       "supportStretchly": "Support Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistics",
+      "taken": "Breaks taken",
+      "rate": "Completion rate",
+      "time": "Time in breaks",
+      "skipped": "Skipped",
+      "postponed": "Postponed",
+      "away": "Away from desk",
+      "awayInfo": "Time away from your desk restarts the break timer, but is not included in the other numbers.",
+      "empty": "No breaks recorded yet. The numbers appear after your next break."
     }
   },
   "advancedPreferences": {

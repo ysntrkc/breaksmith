@@ -116,6 +116,17 @@
       "settings": "Mga Setting",
       "schedule": "Talakdaan",
       "about": "Tungkol"
+    },
+    "statistics": {
+      "title": "Estadistika",
+      "taken": "Mga ginawang pahinga",
+      "rate": "Porsiyento ng natapos",
+      "time": "Oras ng pahinga",
+      "skipped": "Nilaktawan",
+      "postponed": "Ipinagpaliban",
+      "away": "Wala sa mesa",
+      "awayInfo": "Ang oras na wala ka sa mesa ay nagsisimula ulit sa timer ng pahinga, pero hindi ito kasama sa ibang mga bilang.",
+      "empty": "Wala pang naitalang pahinga. Lalabas ang mga bilang pagkatapos ng susunod mong pahinga."
     }
   },
   "advancedPreferences": {

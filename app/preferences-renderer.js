@@ -3,6 +3,7 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import { durationSettings, clamp, snapToStep, nextStep, toShown, toSaved } from './utils/durationSettings.js'
 import { planBreaks, timelineLength, formatClock } from './utils/rhythm.js'
 
+import createStatistics from './utils/statisticsView.js'
 import './platform.js'
 
 window.onload = async (e) => {
@@ -247,6 +248,7 @@ window.onload = async (e) => {
     document.querySelectorAll('[data-duration]').forEach(stepper => renderDuration(stepper, settings))
 
     renderRhythm()
+    renderStatistics()
     new HtmlTranslate(document).translate()
   }
 
@@ -301,9 +303,13 @@ window.onload = async (e) => {
     }
   }
 
+  const renderStatistics = createStatistics(document.querySelector('.statistics'), () => shownSettings.language)
+
   const initialSettings = await window.settings.currentSettings()
   renderSettings(initialSettings, true)
   window.settings.onRenderSettings(renderSettings)
+  window.stretchly.onStatisticsChanged(renderStatistics)
+  window.onfocus = renderStatistics
 
   document.querySelector('.version').innerHTML = await window.stretchly.getVersion()
 

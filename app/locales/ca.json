@@ -115,7 +115,18 @@
       "schedule": "Horari",
       "theme": "Tema"
     },
-    "title": "Preferències de Breaksmith"
+    "title": "Preferències de Breaksmith",
+    "statistics": {
+      "title": "Estadístiques",
+      "taken": "Pauses fetes",
+      "rate": "Percentatge completat",
+      "time": "Temps en pausa",
+      "skipped": "Omeses",
+      "postponed": "Ajornades",
+      "away": "Fora de l'escriptori",
+      "awayInfo": "El temps fora de l'escriptori reinicia el temporitzador de pauses, però no s'inclou en els altres números.",
+      "empty": "Encara no hi ha cap pausa registrada. Els números apareixeran després de la pròxima pausa."
+    }
   },
   "advancedPreferences": {
     "0": "Primer monitor",

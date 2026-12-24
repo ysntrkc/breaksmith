@@ -302,6 +302,223 @@ section > .columns > .group {
   padding-top: 8px;
 }
 
+.statistics header {
+  align-items: center;
+}
+
+.week {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.week output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+  unicode-bidi: plaintext;
+}
+
+.week button {
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  box-shadow: none;
+  height: 32px;
+  padding: 0;
+  width: 36px;
+}
+
+.week button:disabled {
+  opacity: 0.4;
+}
+
+.week button::before {
+  border-block: 5px solid transparent;
+  border-inline-end: 8px solid currentColor;
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.week .next::before {
+  border-inline-end: 0;
+  border-inline-start: 8px solid currentColor;
+}
+
+.tiles,
+.counts,
+.tiles dd,
+.counts dd {
+  margin: 0;
+}
+
+.tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tiles dt {
+  color: var(--muted-color);
+}
+
+.tiles dd {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.tiles dd,
+.counts dd {
+  unicode-bidi: plaintext;
+}
+
+body[dir=rtl] .tiles dd {
+  text-align: right;
+}
+
+.days {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 18px 0 14px;
+}
+
+.day {
+  align-items: center;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 6px;
+  height: auto;
+  padding: 8px 4px;
+}
+
+.day:hover,
+.day[aria-pressed="true"] {
+  background: var(--field-bg);
+}
+
+.day .amount {
+  font-weight: 600;
+  min-height: 18px;
+}
+
+.day .weekday {
+  color: var(--muted-color);
+}
+
+.day[aria-pressed="true"] .weekday {
+  color: var(--main-color);
+  font-weight: 600;
+}
+
+.stack {
+  border-bottom: 2px solid var(--hr-bg-color);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 120px;
+  justify-content: flex-end;
+  width: 28px;
+}
+
+.stack span {
+  background: var(--mini-color);
+  box-sizing: border-box;
+  min-height: 3px;
+}
+
+.stack span:first-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.stack .long {
+  background: var(--long-color);
+}
+
+.stack .skipped,
+.bar.skipped {
+  background: transparent;
+  border: 2px solid var(--mini-color);
+  box-sizing: border-box;
+}
+
+.bar.long.skipped {
+  border-color: var(--long-color);
+}
+
+.timeline {
+  margin: 14px 0;
+}
+
+.bar.away {
+  background: var(--off-color);
+  border-radius: 0;
+  height: 8px;
+  margin: 0;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.counts div {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+
+.counts dt {
+  color: var(--muted-color);
+}
+
+.counts dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.counts .mini::before,
+.counts .long::before,
+.counts .skipped::before,
+.of-day .counts .away::before {
+  background: var(--mini-color);
+  border-radius: 2px;
+  box-sizing: border-box;
+  content: "";
+  height: 12px;
+  width: 8px;
+}
+
+.counts .long::before {
+  background: var(--long-color);
+}
+
+.counts .skipped::before {
+  background: transparent;
+  border: 2px solid var(--mini-color);
+}
+
+.of-day .counts .away::before {
+  background: var(--off-color);
+  height: 8px;
+  width: 14px;
+}
+
+.of-day > .tiles {
+  margin-top: 6px;
+}
+
+.group.of-day > p {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+
 .row.duration {
   display: grid;
   gap: 6px 12px;

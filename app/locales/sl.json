@@ -236,7 +236,18 @@
       "schedule": "Urnik",
       "settings": "Nastavitve"
     },
-    "title": "Nastavitve Breaksmith"
+    "title": "Nastavitve Breaksmith",
+    "statistics": {
+      "title": "Statistika",
+      "taken": "Opravljeni premori",
+      "rate": "Delež opravljenih",
+      "time": "Čas premorov",
+      "skipped": "Preskočeni",
+      "postponed": "Odloženi",
+      "away": "Stran od mize",
+      "awayInfo": "Čas stran od mize začne odštevanje do premora znova, vendar ni vštet v druge številke.",
+      "empty": "Zabeleženih premorov še ni. Številke se bodo pokazale po naslednjem premoru."
+    }
   },
   "break": {
     "title": "Čas za premor!",

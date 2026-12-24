@@ -5,6 +5,7 @@ mod autostart;
 mod commands;
 mod dnd;
 mod exclusions;
+mod history;
 mod i18n;
 mod icon;
 mod images;

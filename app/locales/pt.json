@@ -217,7 +217,18 @@
       "schedule": "Agenda",
       "settings": "Configurações"
     },
-    "title": "Preferências do Breaksmith"
+    "title": "Preferências do Breaksmith",
+    "statistics": {
+      "title": "Estatísticas",
+      "taken": "Pausas feitas",
+      "rate": "Taxa de conclusão",
+      "time": "Tempo em pausas",
+      "skipped": "Ignoradas",
+      "postponed": "Adiadas",
+      "away": "Longe da secretária",
+      "awayInfo": "O tempo longe da secretária reinicia o temporizador de pausas, mas não é incluído nos outros números.",
+      "empty": "Ainda não há pausas registadas. Os números aparecem depois da próxima pausa."
+    }
   },
   "break": {
     "title": "É hora de fazer uma pausa!",

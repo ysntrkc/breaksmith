@@ -40,6 +40,7 @@ describe('Translations files', () => {
   for (const [, language] of languages) {
     it(`${language} has the texts added by Breaksmith`, () => {
       const { preferences, advancedPreferences, welcome, presence, update } = translation(language)
+      const { title, taken, rate, time, skipped, postponed, away, awayInfo, empty } = preferences.statistics
       const { allMonitors, secondaryMonitor, monitorUnplugged } = preferences.settings
       const { license, basedOn, supportOriginal, uiDesignBy } = preferences.about
       const texts = [
@@ -47,6 +48,7 @@ describe('Translations files', () => {
         advancedPreferences.primary, advancedPreferences.cursor, welcome.importStretchly, welcome.importFailed,
         presence.question, presence.howToAnswer, presence.counted, presence.restarted, presence.wasAtDesk,
         presence.askFirst, update.details, update.install, update.later, update.installing, update.failed,
+        title, taken, rate, time, skipped, postponed, away, awayInfo, empty,
         ...sounds.map(sound => preferences.theme[sound])
       ]
       texts.forEach(text => expect(text).toBeTruthy())

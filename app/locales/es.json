@@ -126,6 +126,17 @@
       "desc1": "Está científicamente comprobado que tomar descansos regulares al usar una computadora es importante para su bienestar físico y mental.",
       "desc2": "Breaksmith es gratis. Pero puedes brindar tu apoyo donando y ayudándonos a continuar mejorando Breaksmith y lanzando otro software gratuito.",
       "supportStretchly": "Apoyar a Breaksmith"
+    },
+    "statistics": {
+      "title": "Estadísticas",
+      "taken": "Descansos hechos",
+      "rate": "Porcentaje completado",
+      "time": "Tiempo en descansos",
+      "skipped": "Omitidos",
+      "postponed": "Pospuestos",
+      "away": "Fuera del escritorio",
+      "awayInfo": "El tiempo fuera del escritorio reinicia el temporizador de descansos, pero no se incluye en los demás números.",
+      "empty": "Aún no hay descansos registrados. Los números aparecerán después del próximo descanso."
     }
   },
   "advancedPreferences": {

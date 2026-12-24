@@ -120,6 +120,17 @@
       "desc1": "At tage pauser ofte når man bruger en computer er påvist videnskabligt bevist, at det vigtigt for din fysiske og mentale helbred.",
       "desc2": "Breaksmith er gratis. Men du kan blive sponsor ved, at donere og hjælpe os med at forberede Breaksmith og publisere andet gratis software.",
       "supportStretchly": "Støt Breaksmith"
+    },
+    "statistics": {
+      "title": "Statistik",
+      "taken": "Holdte pauser",
+      "rate": "Andel gennemført",
+      "time": "Tid i pauser",
+      "skipped": "Sprunget over",
+      "postponed": "Udskudt",
+      "away": "Væk fra skrivebordet",
+      "awayInfo": "Tid væk fra skrivebordet starter nedtællingen til næste pause forfra, men tælles ikke med i de andre tal.",
+      "empty": "Ingen pauser registreret endnu. Tallene vises efter din næste pause."
     }
   },
   "advancedPreferences": {

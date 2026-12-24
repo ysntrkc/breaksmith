@@ -120,7 +120,18 @@
       "desc2": "Breaksmithは無料で利用可能です。しかし、我々がBreaksmithや他のフリーソフトウェアをよりよいものにし続けるためにも、ご寄付を頂けると幸いです。",
       "supportStretchly": "Breaksmith を支援"
     },
-    "title": "Breaksmithの設定"
+    "title": "Breaksmithの設定",
+    "statistics": {
+      "title": "統計",
+      "taken": "取った休憩",
+      "rate": "達成率",
+      "time": "休憩時間",
+      "skipped": "スキップ",
+      "postponed": "延期",
+      "away": "離席",
+      "awayInfo": "離席すると休憩タイマーは最初からやり直しになりますが、その時間は他の数字には含まれません。",
+      "empty": "まだ休憩の記録がありません。次の休憩の後に表示されます。"
+    }
   },
   "advancedPreferences": {
     "newVersionNotification": "アプリの更新がある場合に通知する",

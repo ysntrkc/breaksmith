@@ -125,6 +125,17 @@
       "desc2": "Breaksmith ücretsiz. Ama Breaksmith'i geliştirmeye devam etmemiz veya diğer özgür yazılımları geliştirmemize katkı sağlamak için bize bağış yapabilirsiniz.",
       "desc1": "Bilgisayar kullanırken düzenli mola vermenin fiziksel ve zihinsel iyiliğiniz için yararlı olduğu bilimsel olarak kanıtlanmıştır.",
       "loveStretchly": "Breaksmith'i seviyor musunuz?"
+    },
+    "statistics": {
+      "title": "İstatistikler",
+      "taken": "Yapılan mola",
+      "rate": "Tamamlama oranı",
+      "time": "Molada geçen süre",
+      "skipped": "Atlanan",
+      "postponed": "Ertelenen",
+      "away": "Masadan uzakta",
+      "awayInfo": "Masadan uzakta geçen süre mola sayacını baştan başlatır ama diğer sayılara dahil edilmez.",
+      "empty": "Henüz kayıtlı mola yok. Sayılar bir sonraki molandan sonra burada görünür."
     }
   },
   "welcome": {

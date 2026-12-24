@@ -120,6 +120,17 @@
       "desc1": "Nghỉ giải lao thường xuyên khi sử dụng máy tính đã được khoa học chứng minh là rất quan trọng đối với sức khỏe thể chất và tinh thần của bạn.",
       "desc2": "Breaksmith hoàn toàn miễn phí. Nhưng bạn có thể hỗ trợ bằng cách quyên góp và giúp chúng tôi tiếp tục cải thiện Breaksmith và phát hành phần mềm miễn phí khác.",
       "supportStretchly": "Ủng hộ Breaksmith"
+    },
+    "statistics": {
+      "title": "Thống kê",
+      "taken": "Số lần giải lao",
+      "rate": "Tỷ lệ hoàn thành",
+      "time": "Thời gian giải lao",
+      "skipped": "Đã bỏ qua",
+      "postponed": "Đã hoãn",
+      "away": "Rời khỏi bàn",
+      "awayInfo": "Thời gian rời khỏi bàn làm bộ đếm giải lao bắt đầu lại từ đầu, nhưng không được tính vào các con số khác.",
+      "empty": "Chưa ghi nhận lần giải lao nào. Các con số sẽ xuất hiện sau lần giải lao tiếp theo."
     }
   },
   "advancedPreferences": {

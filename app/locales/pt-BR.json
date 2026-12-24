@@ -120,6 +120,17 @@
       "desc1": "Fazer pausas regulares ao usar um computador é cientificamente provado ser importante para o seu bem-estar físico e mental.",
       "desc2": "Breaksmith é gratuito. Mas você pode dar seu apoio doando e nos ajudar a continuar aperfeiçoando o Breaksmith e a lançar outros softwares gratuitos.",
       "supportStretchly": "Apoiar o Breaksmith"
+    },
+    "statistics": {
+      "title": "Estatísticas",
+      "taken": "Pausas feitas",
+      "rate": "Taxa de conclusão",
+      "time": "Tempo em pausas",
+      "skipped": "Puladas",
+      "postponed": "Adiadas",
+      "away": "Longe da mesa",
+      "awayInfo": "O tempo longe da mesa reinicia o temporizador de pausas, mas não é incluído nos outros números.",
+      "empty": "Ainda não há pausas registradas. Os números aparecem depois da próxima pausa."
     }
   },
   "advancedPreferences": {

@@ -17,6 +17,7 @@
 <body>
   <nav class="navigation">
     <button type="button" data-section="schedule" data-i18next="preferences.nav.schedule"></button>
+    <button type="button" data-section="statistics" data-i18next="preferences.statistics.title"></button>
     <button type="button" data-section="theme" data-i18next="preferences.nav.theme"></button>
     <button type="button" data-section="settings" data-i18next="preferences.nav.settings"></button>
     <button type="button" data-section="advanced" data-i18next="advancedPreferences.title"></button>
@@ -117,6 +118,32 @@
             <input type="checkbox" role="switch" value="longBreakStrictMode" id="enableStrictLong">
           </div>
         </div>
+      </div>
+    </section>
+    <section class="statistics hidden">
+      <header>
+        <h1 data-i18next="preferences.statistics.title"></h1>
+        <div class="week hidden">
+          <button type="button" class="previous"></button>
+          <output></output>
+          <button type="button" class="next"></button>
+        </div>
+      </header>
+      <p class="empty hidden" data-i18next="preferences.statistics.empty"></p>
+      <div class="group of-week hidden">
+        <dl class="tiles"></dl>
+        <div class="days"></div>
+        <dl class="counts"></dl>
+      </div>
+      <div class="group of-day hidden">
+        <h2></h2>
+        <dl class="tiles"></dl>
+        <div class="timeline" aria-hidden="true">
+          <div class="bars"></div>
+          <div class="hours"></div>
+        </div>
+        <dl class="counts"></dl>
+        <p data-i18next="preferences.statistics.awayInfo"></p>
       </div>
     </section>
     <section class="theme hidden">

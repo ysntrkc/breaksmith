@@ -2,6 +2,7 @@
 //! menu, shortcuts and the command line only send messages.
 
 use crate::commands::{parse_duration, Command};
+use crate::history::{History, Outcome, Rest};
 use crate::i18n::{Count, Texts};
 use crate::icon;
 use crate::images::{self, Backgrounds};
@@ -67,12 +68,38 @@ struct Break {
     windows: Vec<String>,
     shown: Vec<String>,
     shortcut: String,
+    /// For the statistics.
+    break_id: String,
+    duration: i64,
+    /// Known before the windows close when the time is over or the break is put off.
+    outcome: Option<Outcome>,
+}
+
+impl Break {
+    /// What the statistics keep of a break that ends now. Without a start nobody saw it.
+    fn rest(&self, time: i64) -> Option<Rest> {
+        let started = self.started?;
+        let is_over = time - started >= self.duration;
+        Some(Rest {
+            break_id: self.break_id.clone(),
+            kind: self.kind,
+            outcome: self.outcome.unwrap_or(if is_over { Outcome::Completed } else { Outcome::Skipped }),
+            started,
+            ended: time.max(started),
+            planned: self.duration,
+        })
+    }
 }
 
 pub struct App {
     handle: AppHandle,
     sender: Sender<Message>,
     settings: Settings,
+    history: History,
+    /// The break that was put off, to recognize it when it comes back.
+    postponed: Option<(Kind, String)>,
+    /// Time away, until it is clear that the user really was away.
+    absence: Option<(i64, i64)>,
     planner: Planner,
     sensors: Sensors,
     texts: Texts,
@@ -88,6 +115,9 @@ pub struct App {
     danger: i64,
     was_locked: bool,
     paused_for_lock: bool,
+    locked_since: i64,
+    /// The break that was running when the screen was locked.
+    left_break: Option<Rest>,
     displays: Value,
     presence_until: Option<i64>,
     next_poll: i64,
@@ -125,8 +155,10 @@ impl App {
             let deadline = app.next_deadline().clamp(before, before + POLL);
             let message = receiver.recv_timeout(Duration::from_millis((deadline - before) as u64));
             if now() - deadline > 10_000 {
-                app.lock();
-                app.unlock();
+                // The computer slept. The next look at the lock screen tells if someone is back.
+                app.lock(deadline);
+                app.was_locked = true;
+                app.next_poll = 0;
             }
             match message {
                 Ok(message) => app.handle(message),
@@ -143,6 +175,9 @@ impl App {
         let settings = Settings::load(paths::user_data().join("config.json"));
         let locale = locale(&handle, &settings);
         Self {
+            history: History::load(&paths::user_data().join("statistics.db")),
+            postponed: None,
+            absence: None,
             planner: Planner::new(&settings, now()),
             sensors: Sensors::default(),
             texts: texts(&locale),
@@ -158,6 +193,8 @@ impl App {
             danger: 0,
             was_locked: false,
             paused_for_lock: false,
+            locked_since: 0,
+            left_break: None,
             displays: Value::Null,
             presence_until: None,
             next_poll: 0,
@@ -257,7 +294,7 @@ impl App {
         if is_locked != self.was_locked {
             self.was_locked = is_locked;
             if is_locked {
-                self.lock();
+                self.lock(time);
             } else {
                 self.unlock();
             }
@@ -299,6 +336,9 @@ impl App {
             }
             Event::Start(kind) => self.start_break(kind),
             Event::Finish(kind) => {
+                if let Some(running) = &mut self.running {
+                    running.outcome = Some(Outcome::Completed);
+                }
                 IS_LOCKED.store(false, Ordering::Relaxed);
                 if self.settings.flag(&kind.setting("ManualFinish")) {
                     self.play_break_sound(kind, "EndSound");
@@ -328,6 +368,10 @@ impl App {
                 if self.settings.flag("naturalBreaksAsk") {
                     self.open_presence(&format!("state=returned&duration={RETURNED_TIME}&awayTime={away}"));
                     self.presence_until = Some(now() + RETURNED_TIME);
+                }
+                self.absence = Some((now() - away, now()));
+                if self.presence_until.is_none() {
+                    self.save_absence();
                 }
             }
         }
@@ -388,6 +432,7 @@ impl App {
             }
             "close-window" => windows::close(&self.handle, label),
             "was-at-desk" => {
+                self.absence = None;
                 self.close_presence();
                 self.planner.restore_interrupted();
             }
@@ -401,6 +446,10 @@ impl App {
     fn answer(&mut self, label: &str, question: &str, value: &Value) -> Value {
         match question {
             "break" => self.break_data(label),
+            "statistics" => {
+                let day = |index: usize| value[index].as_i64().unwrap_or_default().clamp(-100_000, 100_000);
+                self.history.between(day(0), day(1))
+            }
             "displays" => {
                 self.displays = Monitors::read(&self.handle).describe();
                 self.displays.clone()
@@ -463,6 +512,12 @@ impl App {
         self.break_starts.insert(position, time);
         self.play_break_sound(kind, "StartSound");
 
+        let is_postponed = self.planner.postpones > 0;
+        let break_id = match self.postponed.take() {
+            Some((postponed, id)) if is_postponed && postponed == kind => id,
+            _ => self.history.new_id(),
+        };
+
         let monitors = Monitors::read(&self.handle);
         let is_regular = self.settings.flag("showBreaksAsRegularWindows");
         let chosen = monitors.chosen(&self.settings);
@@ -484,6 +539,9 @@ impl App {
             windows: chosen.iter().map(|index| label(*index)).collect(),
             shown: vec![],
             shortcut: String::new(),
+            break_id,
+            duration: self.settings.ms(&kind.setting("Duration")),
+            outcome: None,
         });
         IS_LOCKED.store(self.settings.flag(&kind.setting("StrictMode")), Ordering::Relaxed);
 
@@ -608,6 +666,9 @@ impl App {
     fn close_break(&mut self) {
         IS_LOCKED.store(false, Ordering::Relaxed);
         let Some(running) = self.running.take() else { return };
+        if let Some(rest) = running.rest(now()) {
+            self.save_break(&rest);
+        }
         shortcuts::unregister(&self.handle, &running.shortcut);
         for label in &running.windows {
             windows::close(&self.handle, label);
@@ -618,6 +679,18 @@ impl App {
         }
         if is_kiosk || self.settings.flag("showBreaksAsRegularWindows") {
             platform::give_back_focus(&self.handle);
+        }
+    }
+
+    fn save_break(&self, rest: &Rest) {
+        self.history.add_break(rest);
+        self.emit("statistics-changed", ());
+    }
+
+    fn save_absence(&mut self) {
+        if let Some((started, ended)) = self.absence.take() {
+            self.history.add_absence(started, ended);
+            self.emit("statistics-changed", ());
         }
     }
 
@@ -638,6 +711,10 @@ impl App {
 
     fn postpone_break(&mut self) {
         self.change_danger(1);
+        if let Some(running) = &mut self.running {
+            running.outcome = Some(Outcome::Postponed);
+            self.postponed = Some((running.kind, running.break_id.clone()));
+        }
         self.close_break();
         self.planner.postpone(&self.settings, now());
         crate::info!("postponing the break");
@@ -724,7 +801,7 @@ impl App {
     }
 
     /// The screen was locked or the computer went to sleep.
-    fn lock(&mut self) {
+    fn lock(&mut self, since: i64) {
         crate::info!("System: suspend or lock");
         let is_waiting = self.planner.is_paused
             || self.planner.dnd.is_on
@@ -732,6 +809,12 @@ impl App {
             || self.planner.exclusions.is_blocking();
         if self.settings.flag("pauseForSuspendOrLock") && !is_waiting {
             self.paused_for_lock = true;
+            self.locked_since = since;
+            // Whether it was skipped shows when the user is back.
+            self.left_break = self.running.as_ref().and_then(|running| running.rest(since));
+            if let Some(running) = &mut self.running {
+                running.started = None;
+            }
             self.pause(None);
         }
     }
@@ -739,6 +822,14 @@ impl App {
     fn unlock(&mut self) {
         crate::info!("System: resume or unlock");
         if std::mem::take(&mut self.paused_for_lock) {
+            let time = now();
+            let mut since = self.locked_since;
+            if let Some(rest) = self.left_break.take().map(|rest| rest.after_leaving(time)) {
+                since = since.max(rest.ended);
+                self.save_break(&rest);
+            }
+            self.absence = Some((since, time));
+            self.save_absence();
             self.resume(false);
         }
     }
@@ -768,6 +859,8 @@ impl App {
                 if IS_LOCKED.load(Ordering::Relaxed) {
                     crate::info!("preventing app closure (in break with strict mode)");
                 } else {
+                    self.close_break();
+                    self.save_absence();
                     self.handle.exit(0);
                 }
             }
@@ -979,6 +1072,7 @@ impl App {
     }
 
     fn open_presence(&mut self, query: &str) {
+        self.save_absence();
         self.presence_until = None;
         let monitors = Monitors::read(&self.handle);
         let page = format!("presence.html?{query}");
@@ -987,6 +1081,7 @@ impl App {
     }
 
     fn close_presence(&mut self) {
+        self.save_absence();
         self.presence_until = None;
         windows::close(&self.handle, windows::PRESENCE);
     }

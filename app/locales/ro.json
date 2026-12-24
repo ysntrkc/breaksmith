@@ -122,6 +122,17 @@
       "longBreaksInfo": "Pauzele lungi sunt luate mai puțin regulat, dar au o durată mai mare, permițându-vă să luați o pauză prelungită de la muncă.",
       "breaksApart_few": "pauze",
       "breaksApart_other": "de pauze"
+    },
+    "statistics": {
+      "title": "Statistici",
+      "taken": "Pauze făcute",
+      "rate": "Rata de finalizare",
+      "time": "Timp în pauze",
+      "skipped": "Sărite",
+      "postponed": "Amânate",
+      "away": "Departe de birou",
+      "awayInfo": "Timpul departe de birou repornește temporizatorul pauzelor, dar nu este inclus în celelalte cifre.",
+      "empty": "Nu există încă pauze înregistrate. Cifrele vor apărea după următoarea pauză."
     }
   },
   "welcome": {

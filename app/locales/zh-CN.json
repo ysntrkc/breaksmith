@@ -126,6 +126,17 @@
       "desc1": "科学研究表明，使用电脑时定时休息有利于身心健康。",
       "desc2": "Breaksmith 完全免费，但你可以通过捐赠来支持我们，帮助我们持续改进 Breaksmith 并开发更多免费软件。",
       "supportStretchly": "支持 Breaksmith"
+    },
+    "statistics": {
+      "title": "统计",
+      "taken": "已完成的休息",
+      "rate": "完成率",
+      "time": "休息时长",
+      "skipped": "已跳过",
+      "postponed": "已延后",
+      "away": "离开座位",
+      "awayInfo": "离开座位会让休息计时重新开始，但这段时间不计入其他数字。",
+      "empty": "还没有休息记录。下次休息后会显示数据。"
     }
   },
   "advancedPreferences": {
