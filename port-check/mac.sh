@@ -70,6 +70,10 @@ node -e '
   const fs = require("fs"), file = process.argv[1]
   fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file)), naturalBreaksInactivityResetTime: 12000, naturalBreaksAnswerTime: 6000 }))' "$config"
 input() { osascript -e 'tell application "System Events" to key code 123'; }
+pmset -g assertions
+check 'video keeps the question away (something here keeps the display on)' '! until_true "[ \$(count) = 1 ]" 20'
+for id in $(pmset -g assertions | grep -E "PreventUserIdleDisplaySleep|NoDisplaySleep" | sed -nE 's/.*pid ([0-9]+)\(.*/\1/p' | sort -u); do ps -p $id -o comm=; sudo kill $id; done
+sleep 1; pmset -g assertions | head -14
 input
 check 'asks when there is no input' 'until_true "[ \$(count) = 1 ]" 25'
 input
