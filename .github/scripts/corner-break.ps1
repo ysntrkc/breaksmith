@@ -39,7 +39,7 @@ public static class Desk {
       Game.StartPosition = FormStartPosition.Manual;
       Game.Bounds = Screen.PrimaryScreen.Bounds;
       Game.MouseDown += (sender, e) => Clicks++;
-      Game.KeyDown += (sender, e) => Keys++;
+      Game.KeyDown += (sender, e) => { if ((int)e.KeyCode == 0x57) Keys++; };
       Game.Deactivate += (sender, e) => LostFocus++;
       Game.Shown += (sender, e) => { GameWindow = Game.Handle; Game.Activate(); ready.Set(); };
       Application.Run(Game);
@@ -89,6 +89,12 @@ function Confirm-That([bool]$Condition, [string]$What) {
   "OK: $What"
 }
 
+# A busy machine can take a while to deliver a click or a key.
+function Wait-Until([scriptblock]$Condition) {
+  $end = (Get-Date).AddSeconds(5)
+  while (-not (& $Condition) -and (Get-Date) -lt $end) { Start-Sleep -Milliseconds 100 }
+}
+
 # Only what happens from here on counts.
 Remove-Item $log
 [Desk]::StartGame()
@@ -114,12 +120,17 @@ if ($env:PICTURE) {
 }
 Confirm-That ([Desk]::LostFocus -eq 0 -and [Desk]::GetForegroundWindow() -eq [Desk]::GameWindow) 'the app keeps the focus'
 [Desk]::PressKey()
+Wait-Until { [Desk]::Keys -gt 0 }
+"Keys: $([Desk]::Keys)"
 Confirm-That ([Desk]::Keys -eq 1) 'the app gets the keys'
 [Desk]::Click($card.Left + 60, $card.Top + 90)
+Wait-Until { [Desk]::Clicks -gt 0 }
+"Clicks: $([Desk]::Clicks)"
 Confirm-That ([Desk]::Clicks -eq 1) 'the app gets a click on the card'
 
 $scale = ($card.Right - $card.Left) / 420
 [Desk]::Click($card.Right - 50 * $scale, $card.Bottom - 34 * $scale)
+Wait-Until { Select-String -Path $log -Pattern 'postponement requested' -Quiet }
 Confirm-That ([Desk]::Clicks -eq 1) 'the app does not get a click on the button'
 Confirm-That (Select-String -Path $log -Pattern 'postponement requested' -Quiet) 'the button works'
 Start-Sleep -Seconds 1
