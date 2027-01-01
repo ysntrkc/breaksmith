@@ -5,6 +5,9 @@ inputs:
   target:
     description: Another processor to build for
     default: ''
+  cache:
+    description: Name of the Rust cache. Jobs that compile with other settings need their own
+    default: tests
 
 runs:
   using: composite
@@ -22,8 +25,10 @@ runs:
       if: inputs.target != ''
       shell: bash
     - name: Cache Rust dependencies
-      uses: Swatinem/rust-cache@v2
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
+        # Without it, the tests and the builds share one cache, and the builds find no release libraries in it.
+        key: ${{ inputs.cache }}
         workspaces: src-tauri
     - name: Install dependencies
       run: npm ci
