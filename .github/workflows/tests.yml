@@ -3,14 +3,22 @@ name: Run tests
 on:
   push:
     branches: [main]
+    paths-ignore: &unrelated ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/**']
   pull_request:
+    paths-ignore: *unrelated
 
 permissions:
   contents: read
 
+# A new push to a pull request replaces its older run. Runs on main always finish.
+concurrency:
+  group: tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
 
     strategy:
       matrix:
